@@ -1,0 +1,10 @@
+GTFS U: calendar_dates exceptions not modelled (D-15): 1962 rows
+GTFS E: calendar_dates exceptions not modelled (D-15): 2963 rows
+Stop: 3973 (wheelchair true/false/unknown: 379/520/3074)
+Route: 165, TransportMode: 3, Trip: 6896, ServiceCalendar: 128, StopTime: 163251 (no time: 33, after midnight: 98)
+  wrote stop.csv  (3973 rows, columns: identifier, name, latitude, longitude, wheelchair_boarding)
+  wrote route.csv  (165 rows, columns: identifier, short_name, long_name, transport_mode)
+  wrote transport_mode.csv  (3 rows, columns: identifier, name)
+  wrote trip.csv  (6896 rows, columns: identifier, route, service_calendar, headsign, direction)
+  wrote stop_time.csv  (163251 rows, columns: trip, stop, stop_sequence, arrival_time, departure_time)
+  wrote service_calendar.csv  (128 rows, columns: identifier, monday, tuesday, wednesday, thursday, friday, saturday, sunday, start_date, end_date)
