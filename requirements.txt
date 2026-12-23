@@ -1,4 +1,5 @@
-pandas
-shapely
+geopandas
 openpyxl
+pandas
 rdflib
+shapely

@@ -13,13 +13,18 @@ Scope: Territory part only (D-21).
 
 ```mermaid
 erDiagram
+    %% Key attribute additions/updates
     MUNICIPALITY {
         string istatCode PK
         string name
+        string altName
         string province
+        float areaKm2
         string geometry
         float centroidLat
         float centroidLon
+        string wikidataId
+        date referenceDate
     }
     HEALTH_FACILITY {
         string facilityId PK
@@ -28,65 +33,37 @@ erDiagram
         string cap
         float latitude
         float longitude
-    }
-    HOSPITAL {
-        string facilityId PK "FK to Health Facility"
-        string aslCode
-        string hospitalType
+        boolean isHospitalOverlapCandidate
     }
     DISPENSARY {
         string facilityId PK "FK to Health Facility"
+        string dispensaryCategory
         string dispensaryType
         string vatId
         date startDate
-    }
-    CARE_STRUCTURE {
-        string facilityId PK "FK to Health Facility"
-        string careType
-    }
-    REHABILITATION_STRUCTURE {
-        string facilityId PK "FK to Health Facility"
-        string aslCode
+        string hamlet
     }
     CONTACT_INFORMATION {
-        string contactId
+        string contactId PK
         string facilityId FK
         string phone
+        string fax
         string email
         string website
-    }
-    CARE_SERVICE {
-        string serviceCode PK
-        string serviceName
-    }
-    MANAGEMENT_TYPE {
-        string managementTypeCode PK
-        string label
-    }
-    POPULATION_STATISTICS {
-        string istatCode FK
-        int referenceYear
-        int residentPopulation
+        boolean emailRedacted
     }
     CAPACITY_STATISTICS {
         string facilityId FK
         string serviceCode FK
+        string careSetting
         int referenceYear
         int numBeds
         int numUsers
-        int numAdmissions
-        int numDischarges
+        int numAdmissions "nullable (residential only)"
+        int numDischarges "nullable (residential only)"
         int numAssistanceDays
     }
 
-    HEALTH_FACILITY          }o--|| MUNICIPALITY             : has_municipality
-    HOSPITAL                 |o--|| HEALTH_FACILITY          : subClassOf
-    DISPENSARY               |o--|| HEALTH_FACILITY          : subClassOf
-    CARE_STRUCTURE           |o--|| HEALTH_FACILITY          : subClassOf
-    REHABILITATION_STRUCTURE |o--|| HEALTH_FACILITY          : subClassOf
-    HEALTH_FACILITY          ||--o| CONTACT_INFORMATION      : has_contact_information
-    HEALTH_FACILITY          }o--o{ CARE_SERVICE             : has_care_service
-    HEALTH_FACILITY          }o--|| MANAGEMENT_TYPE          : has_management_type
-    MUNICIPALITY             ||--o{ POPULATION_STATISTICS    : has_population_statistics
-    CARE_STRUCTURE           ||--o{ CAPACITY_STATISTICS      : has_capacity_statistics
-    CAPACITY_STATISTICS      }o--o| CARE_SERVICE             : has_care_service
+    %% Changed cardinality (T4 & T5_riabilitazione have no management type)
+    HEALTH_FACILITY }o--o| MANAGEMENT_TYPE : has_management_type
+```

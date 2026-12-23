@@ -1,5 +1,9 @@
 # Large raw downloaded archives
 Transportation/Information Gathering/raw/*.zip
+Territory/Information Gathering/*
+!Territory/Information Gathering/Sources.md
+!Territory/Information Gathering/scripts
+
 
 # Externally downloaded ontologies (documented in knowledge_resources/SOURCE.md)
 # Comment these out if you need the repo to be self-contained / offline-ready
