@@ -1,12 +1,9 @@
 {
   "phase": "Phase 1 — Information Gathering (Transportation GTFS)",
-  "generated_at_utc": "2026-12-24T06:06:15+00:00",
-  "raw_dir": "/home/truongchd/projects/KG-2026-UniTn/Phase 1 - Purpose Definition/Information Gathering/raw/transportation",
-  "out_dir": "/home/truongchd/projects/KG-2026-UniTn/Phase 1 - Purpose Definition/Information Gathering/cleaned/transportation",
+  "generated_at_utc": "2026-12-24T06:41:24+00:00",
   "flags": {
     "drop_unvisited_stops": false,
-    "drop_out_of_bbox": false,
-    "include_shapes": false
+    "drop_out_of_bbox": false
   },
   "datasets": {
     "agency": {
@@ -29,16 +26,8 @@
       "exact_duplicates_removed": 0,
       "rows_after": 3973,
       "coords_swapped_fixed": 0,
-      "missing_coords": 0,
       "out_of_bbox": 0,
-      "removed_out_of_bbox": 0,
-      "unvisited_stops": 0,
-      "removed_unvisited": 0,
-      "wheelchair_boarding_counts": {
-        "nan": 3074,
-        "2": 520,
-        "1": 379
-      }
+      "unvisited_stops": 0
     },
     "stop_times": {
       "rows_before": 163251,
@@ -47,8 +36,6 @@
       "invalid_arrival_times": 0,
       "invalid_departure_times": 0,
       "post_midnight_departures": 98,
-      "orphan_trip_refs": 0,
-      "orphan_stop_refs": 0,
       "orphans_removed": 0
     },
     "calendar": {
@@ -62,13 +49,7 @@
     "calendar_dates": {
       "rows_before": 4925,
       "exact_duplicates_removed": 0,
-      "rows_after": 4925,
-      "invalid_dates": 0
-    },
-    "transfers": {
-      "rows_before": 2821,
-      "exact_duplicates_removed": 0,
-      "rows_after": 2821
+      "rows_after": 4925
     }
   },
   "raw_id_overlaps_between_feeds": {
@@ -76,5 +57,11 @@
     "route_id": 4,
     "trip_id": 0,
     "service_id": 0
+  },
+  "excluded_tables": {
+    "calendar_dates": {
+      "rows": 4925,
+      "reason": "Exceptions not modelled in core KG (D-15); cleaned copy kept for audit."
+    }
   }
 }

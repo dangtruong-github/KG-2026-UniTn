@@ -9,17 +9,16 @@ In this directory we store all material considered for the **Purpose Definition*
 | `04_Competency_Questions.md` | CQs table (Scenario, Persona, CQ, Common / Core / Contextual entities) |
 | `05_Concept_Identification.csv` | Purpose Formalization sheet (PFsheet): Entities, Properties, Focus |
 | `06_ER_Model.md` | ER model (Common / Core / Contextual) |
-| `Information Gathering/knowledge_resources/` | Course KG / KnowDive resources (`LTLO-KG.owl`, `KTLO-KG.owl`, `GTFS.n3`, `time.n3`, `place-schema-org.owl`, `intangible-schema-org.owl`), `SOURCE.md`, and `DOWNLOAD_DATE.txt` |
-| `Information Gathering/raw/territory/` | Unmodified Territory datasets (ISTAT, Demo ISTAT, APSS, OSM), `ckan_apss_catalog.json`, `ckan_discovered/`, `download_manifest.json`, and `DOWNLOAD_DATE.txt` |
-| `Information Gathering/raw/transportation/` | Unmodified Transportation GTFS archives (`gtfs_urbano.zip`, `gtfs_extraurbano.zip`) and `DOWNLOAD_DATE.txt` |
-| `Information Gathering/scripts/` | Reproducible download scripts (`download_kg_resources.py`, `download_territory.py`, `download_transportation.py`) and profiling scripts (`profile_territory.py`, `profile_transportation.py`) |
-| `Information Gathering/profiling/` | Profiling outputs (`profiling_territory.txt`, `profiling_transportation.txt`) |
+| `knowledge_resources/` | Course KG / KnowDive resources (`LTLO-KG.owl`, `KTLO-KG.owl`, `GTFS.n3`, `time.n3`, `place-schema-org.owl`, `intangible-schema-org.owl`), `SOURCE.md`, and `DOWNLOAD_DATE.txt` |
+| `raw/territory/` | Unmodified Territory datasets (ISTAT, Demo ISTAT, APSS, OSM), `ckan_apss_catalog.json`, `ckan_discovered/`, `download_manifest.json`, and `DOWNLOAD_DATE.txt` |
+| `raw/transportation/` | Unmodified Transportation GTFS archives (`gtfs_urbano.zip`, `gtfs_extraurbano.zip`) and `DOWNLOAD_DATE.txt` |
+| `scripts/` | Reproducible download scripts (`download_kg_resources.py`, `download_territory.py`, `download_transportation.py`) and profiling scripts (`profile_territory.py`, `profile_transportation.py`) |
+| `profiling/` | Profiling outputs (`profiling_territory.txt`, `profiling_transportation.txt`) |
 
 All steps and decisions are logged in `../PROCESS_LOG.md`.
 
 ## Information Gathering Layout
 ```text
-Information Gathering/
 ├── knowledge_resources/   # Course ontologies & schema fragments (SOURCE.md, DOWNLOAD_DATE.txt)
 ├── profiling/             # Profiling outputs for territory & transportation
 ├── raw/
