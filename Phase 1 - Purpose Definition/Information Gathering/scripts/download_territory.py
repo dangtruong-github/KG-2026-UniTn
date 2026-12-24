@@ -393,7 +393,6 @@ def write_logs(out_dir: Path, records: list[dict[str, Any]], timestamp_iso: str)
 
     lines = [
         f"Download timestamp (UTC): {timestamp_iso}",
-        f"Output directory: {out_dir}",
         "",
         "FILES",
         "-----",
@@ -423,7 +422,9 @@ def write_logs(out_dir: Path, records: list[dict[str, Any]], timestamp_iso: str)
 
 
 def parse_args() -> argparse.Namespace:
-    default_out = Path(__file__).resolve().parent.parent / "raw"
+    _HERE = Path(__file__).resolve().parent.parent
+    DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
+    default_out = DEFAULT_BASE_DIR / "raw/territory"
     parser = argparse.ArgumentParser(
         description="Download raw Territory datasets (T1-T5) for the Trentino KG project."
     )

@@ -1,7 +1,0 @@
-Scenarios,Personas,Competency Questions,Entities,Properties,Focus,Identifying attribute,Dataset,Notes
-"1,2,3,4,5","1,2,3,4,5","2,3,4,5,6,7,8,9,10,13,14",Stop,"stopId, name, latitude, longitude, wheelchairBoarding",Core,stopId with feed prefix U_/E_ (D-09),D1,wheelchairBoarding only in urbano feed; lat/lon kept for the join with the Territory KG (D-21)
-"1,2,3,4,5","1,2,3,4,5","1,2,3,4,5,6,9,10,11,12,13",Route,"routeId, shortName, longName",Core,routeId with feed prefix (D-11),D1,
-"1,2","1,2","1,5",Transport Mode,"routeTypeCode, name (bus / train / cable car)",Contextual,GTFS route_type code,D1,derived from route_type 3 / 2 / 5
-"1,2,3,4,5","1,2,3,4,5","2,3,4,5,6,7,8,9,10,11,12,13,14",Trip,"tripId, headsign, directionId",Contextual,tripId with feed prefix,D1,
-"1,2,3,4,5","1,2,3,4,5","2,3,4,5,6,7,8,9,10,13,14",Stop Time,"arrivalTime, departureTime, stopSequence",Contextual,identifying set (tripId + stopSequence),D1,163k rows; possible filtering in Phase 4
-"2,3,4,5","2,3,4,5","7,9,10,11,12,14",Service Calendar,"serviceId, monday … sunday, startDate, endDate",Contextual,serviceId with feed prefix,D1,calendar_dates exceptions not modelled (D-15)

@@ -14,15 +14,15 @@ import sys
 import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
-from typing import Any
 
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / "raw"
+_HERE = Path(__file__).resolve().parent.parent
+DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
+RAW_DIR = DEFAULT_BASE_DIR / "raw/territory"
 CKAN_DIR = RAW_DIR / "ckan_discovered"
-OUT_DIR = BASE_DIR / "profiling"
-OUT_TXT = OUT_DIR / "profiling_output.txt"
+OUT_DIR = DEFAULT_BASE_DIR / "profiling"
+OUT_TXT = OUT_DIR / "profiling_territory.txt"
 
 OBSOLETE_ISTAT = {
     "022041": "Carano -> Ville di Fiemme",
@@ -296,8 +296,6 @@ def main() -> int:
 
     with redirect_stdout(buf):
         print("TERRITORY KG — RAW DATASET PROFILING REPORT")
-        print(f"Base dir: {BASE_DIR}")
-        print(f"Raw dir:  {RAW_DIR}")
 
         # 1. T1 & T2
         tn_istat = profile_t1_istat(RAW_DIR / "istat_limiti_2026_g.zip")

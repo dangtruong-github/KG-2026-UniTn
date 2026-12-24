@@ -1,0 +1,6 @@
+raw/**
+!raw/**/
+!raw/**/DOWNLOAD_DATE.txt
+knowledge_resources/**
+!knowledge_resources/SOURCE.md
+!knowledge_resources/DOWNLOAD_DATE.txt

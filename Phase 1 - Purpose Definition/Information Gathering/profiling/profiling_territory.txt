@@ -1,0 +1,562 @@
+TERRITORY KG — RAW DATASET PROFILING REPORT
+
+================================================================================
+T1: ISTAT BOUNDARIES (istat_limiti_2026_g.zip)
+================================================================================
+  ZIP members (19 total); municipality SHPs: ['Com01012026_g/Com01012026_g_WGS84.shp']
+  CRS: EPSG:32632 | Italy municipalities: 7896
+  Columns: ['OBJECTID', 'COD_RIP', 'COD_REG', 'COD_PROV', 'COD_CM', 'COD_UTS', 'PRO_COM', 'PRO_COM_T', 'COMUNE', 'COMUNE_A', 'CC_UTS', 'Shape_Leng', 'Shape_Le_1', 'Shape_Area', 'geometry']
+  Trentino (COD_PROV=022) municipalities: 166
+  Sample: [{'PRO_COM_T': '022001', 'COMUNE': 'Ala'}, {'PRO_COM_T': '022002', 'COMUNE': 'Albiano'}, {'PRO_COM_T': '022003', 'COMUNE': 'Aldeno'}, {'PRO_COM_T': '022005', 'COMUNE': 'Andalo'}, {'PRO_COM_T': '022006', 'COMUNE': 'Arco'}]
+
+================================================================================
+T1-OSM: OVERPASS MUNICIPALITIES (osm_comuni_trentino.json)
+================================================================================
+  Elements: 166
+  Unique ref:ISTAT=166 | missing_istat=0 | missing_population=0 | missing_wikidata=0
+
+================================================================================
+T1 CROSS-CHECK: ISTAT 2026 vs OSM
+================================================================================
+  In ISTAT only: []
+  In OSM only:   []
+
+================================================================================
+T2: DEMO ISTAT POSAS (demo_istat_posas_2025_comuni.zip)
+================================================================================
+  ZIP members: ['POSAS_2025_it_Comuni.csv']
+  Reading POSAS_2025_it_Comuni.csv | skipped=1 banner line(s) | enc=utf-8-sig | sep=';' | shape=(805392, 20)
+  Columns: ['Codice comune', 'Comune', 'Età', 'Celibi', 'Coniugati', 'Divorziati', 'Vedovi', 'Uniti civilmente', 'Maschi già in unione civile (per scioglimento unione)', 'Maschi già in unione civile (per decesso del partner)', 'Totale maschi', 'Nubili', 'Coniugate', 'Divorziate', 'Vedove', 'Unite civilmente', 'Femmine già in unione civile (per scioglimento unione)', 'Femmine già in unione civile (per decesso del partner)', 'Totale femmine', 'Totale']
+  Detected code_col=Codice comune, age_col=Età, pop_col=Totale
+  Rows starting with 022: 16932 | unique municipalities: 166
+  Sample Età values: ['0', '1', '2', '3', '4', '5', '6', '7'] ... tail: ['97', '98', '99', '100', '999']
+  Total-age rows: 166 | unique munis: 166 | sum(Totale)=546,573 | min=134 | max=118,640 | non_numeric=0
+  vs T1: in_T1_only=[] | in_T2_only=[]
+
+================================================================================
+DATASET: T3_ospedali (apss_ospedali.csv, 3,921 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 13 rows x 20 cols
+  Columns: ['COD_OSP_OD', 'COD_OSP', 'COD_REGIONE', 'COD_ASL', 'OSPEDALE', 'COD_COMUNE', 'COMUNE', 'INDIRIZZO', 'CAP', 'TELEFONO', 'COD_TIPO_OSP', 'TIPO_OSP', 'PARTITA_IVA', 'FAX', 'SITO_WEB', 'E_MAIL', 'LATITUDINE_P', 'LONGITUDINE_P', 'LATITUDINE_V', 'LONGITUDINE_V']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_OSP_OD               | non-null=  13 (  0.0% null) | uniq=  13 | sample=['OSP042101042001', 'OSP042101042004', 'OSP042101042005', 'OSP042101042006']
+    - COD_OSP                  | non-null=  13 (  0.0% null) | uniq=  13 | sample=['042001', '042004', '042005', '042006']
+    - COD_REGIONE              | non-null=  13 (  0.0% null) | uniq=   1 | sample=['042']
+    - COD_ASL                  | non-null=  13 (  0.0% null) | uniq=   1 | sample=['101']
+    - OSPEDALE                 | non-null=  13 (  0.0% null) | uniq=  13 | sample=['OSPEDALE DI TRENTO', 'PRESIDIO OSPEDALIERO DI BORGO VALSUGANA', 'PRESIDIO OSPEDALIERO DI CLES', 'OSPEDALE DI ROVERETO']
+    - COD_COMUNE               | non-null=  13 (  0.0% null) | uniq=   7 | sample=['022205', '022022', '022062', '022161']
+    - COMUNE                   | non-null=  13 (  0.0% null) | uniq=   7 | sample=['TRENTO', 'BORGO VALSUGANA', 'CLES', 'ROVERETO']
+    - INDIRIZZO                | non-null=  13 (  0.0% null) | uniq=  13 | sample=['LARGO MEDAGLIE D ORO, 9', 'VIALE VICENZA 9', 'VIALE DEGASPERI, 31', 'CORSO VERONA, 4']
+    - CAP                      | non-null=  13 (  0.0% null) | uniq=   7 | sample=['38122', '38051', '38023', '38068']
+    - TELEFONO                 | non-null=  13 (  0.0% null) | uniq=  13 | sample=['0461903015', '0461755210', '0463660226', '0464403208']
+    - COD_TIPO_OSP             | non-null=  13 (  0.0% null) | uniq=   3 | sample=['01', '04', '05']
+    - TIPO_OSP                 | non-null=  13 (  0.0% null) | uniq=   3 | sample=['OSPEDALE A GESTIONE DIRETTA', 'OSPEDALE CLASSIFICATO O ASSIMILATO AI SENSI DELL`ART.1, ULTIMO COMMA, DELLA LEGGE 132/1968', 'CASA DI CURA PRIVATA']
+    - PARTITA_IVA              | non-null=  13 (  0.0% null) | uniq=   7 | sample=['01429410226', '01008231001', '01148190547', '00681710224']
+    - FAX                      | non-null=  13 (  0.0% null) | uniq=  13 | sample=['0461903574', '0461755104', '0463660226', '0464403309']
+    - SITO_WEB                 | non-null=  13 (  0.0% null) | uniq=   7 | sample=['www.apss.tn.it', 'www.sancamillo.com', 'www.ospedalesanpancrazio.it', 'www.eremoarco.it']
+    - E_MAIL                   | non-null=  13 (  0.0% null) | uniq=  11 | sample=['mario.grattarola@apss.tn.it', 'pierantonio.scappini@apss.tn.it', 'fernando.ianeselli@apss.tn.it', 'luca.fabbri@apss.tn.it']
+    - LATITUDINE_P             | non-null=  13 (  0.0% null) | uniq=  13 | sample=['46.0560', '46.0568', '46.3608', '45.8818']
+    - LONGITUDINE_P            | non-null=  13 (  0.0% null) | uniq=  13 | sample=['11.1340', '11.4646', '11.0323', '11.0407']
+    - LATITUDINE_V             | non-null=  13 (  0.0% null) | uniq=  13 | sample=['46,0560', '46,0568', '46,3608', '45,8818']
+    - LONGITUDINE_V            | non-null=  13 (  0.0% null) | uniq=  13 | sample=['11,1340', '11,4646', '11,0323', '11,0407']
+
+  Value counts [COD_REGIONE]:
+    '042': 13
+
+  Value counts [COD_ASL]:
+    '101': 13
+
+  Value counts [COD_TIPO_OSP]:
+    '01': 7
+    '05': 5
+    '04': 1
+
+  Value counts [TIPO_OSP]:
+    'OSPEDALE A GESTIONE DIRETTA': 7
+    'CASA DI CURA PRIVATA': 5
+    'OSPEDALE CLASSIFICATO O ASSIMILATO AI SENSI DELL`ART.1, ULTIMO COMMA, DELLA LEGGE 132/1968': 1
+
+  Coordinate check (LATITUDINE_P, LONGITUDINE_P):
+    valid_both=13 | in_Trentino=13 | swapped_lat_lon=0 | out_of_range=0 | missing=0
+  Duplicate check [COD_OSP_OD]: unique=13, rows_in_dups=0
+  Duplicate check [COD_OSP]: unique=13, rows_in_dups=0
+  ISTAT check [COD_COMUNE]: unique_codes=7, non_022=0
+
+================================================================================
+DATASET: T4_farmacie (apss_farmacie.csv, 46,877 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 181 rows x 19 cols
+  Columns: ['COD_FARMACIA_OD', 'COD_FARMACIA', 'FARMACIA', 'IVA', 'CAP', 'COD_COMUNE', 'COMUNE', 'FRAZIONE', 'COD_PROVINCIA', 'PROVINCIA', 'COD_REGIONE', 'REGIONE', 'DATA_INIZIO', 'INDIRIZZO', 'TIPOLOGIA', 'LATITUDINE_P', 'LONGITUDINE_P', 'LATITUDINE_V', 'LONGITUDINE_V']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_FARMACIA_OD          | non-null= 181 (  0.0% null) | uniq= 181 | sample=['FAR042101004054', 'FAR042101004162', 'FAR042101004163', 'FAR042101004164']
+    - COD_FARMACIA             | non-null= 181 (  0.0% null) | uniq= 181 | sample=['4054', '4162', '4163', '4164']
+    - FARMACIA                 | non-null= 181 (  0.0% null) | uniq= 179 | sample=['SILVESTRI LUCIANA', 'FARMACIA GMG S.A.S. DEI DOTTORI RAVAGNANI CHIARA E AGAZZANI MATTEO', 'FRANZELLIN VITTORIO E C. SNC', 'BETTINAZZI - R. & T. PHARMA SNC']
+    - IVA                      | non-null= 181 (  0.0% null) | uniq= 130 | sample=['00673580221', '02400290223', '02209460225', '02018300224']
+    - CAP                      | non-null= 181 (  0.0% null) | uniq=  73 | sample=['38028', '38061', '38062', '38063']
+    - COD_COMUNE               | non-null= 181 (  0.0% null) | uniq= 108 | sample=['022152', '022001', '022006', '022007']
+    - COMUNE                   | non-null= 181 (  0.0% null) | uniq= 108 | sample=["REVO'", 'ALA', 'ARCO', 'AVIO']
+    - FRAZIONE                 | non-null= 181 (  0.0% null) | uniq=  53 | sample=['-', 'Taio', 'MATTARELLO', 'S. ANDREA DEI BAGNI']
+    - COD_PROVINCIA            | non-null= 181 (  0.0% null) | uniq=   1 | sample=['TN']
+    - PROVINCIA                | non-null= 181 (  0.0% null) | uniq=   1 | sample=['TRENTO']
+    - COD_REGIONE              | non-null= 181 (  0.0% null) | uniq=   1 | sample=['042']
+    - REGIONE                  | non-null= 181 (  0.0% null) | uniq=   1 | sample=['PROV. AUTON. TRENTO']
+    - DATA_INIZIO              | non-null= 181 (  0.0% null) | uniq=  55 | sample=['2005-01-01', '2017-07-01', '2011-09-01', '2009-09-01']
+    - INDIRIZZO                | non-null= 181 (  0.0% null) | uniq= 175 | sample=['VIA J. A. MAFFEI, 8', 'VIA DELLA ROGGIA, 9', 'VIA SEGANTINI, 1', 'VIA GALAS, 49']
+    - TIPOLOGIA                | non-null= 181 (  0.0% null) | uniq=   4 | sample=['ORDINARIA', 'DISPENSARIO', 'SUCCURSALE', 'DISPENSARIO STAGIONALE']
+    - LATITUDINE_P             | non-null= 181 (  0.0% null) | uniq= 157 | sample=['46.4123540693265', '45.7590051426327', '45.7479086521251', '45.9304227931688']
+    - LONGITUDINE_P            | non-null= 181 (  0.0% null) | uniq= 157 | sample=['11.0520541954953', '11.0026564100186', '11.0414606774668', '10.9070021739945']
+    - LATITUDINE_V             | non-null= 181 (  0.0% null) | uniq= 157 | sample=['46,4123540693265', '45,7590051426327', '45,7479086521251', '45,9304227931688']
+    - LONGITUDINE_V            | non-null= 181 (  0.0% null) | uniq= 157 | sample=['11,0520541954953', '11,0026564100186', '11,0414606774668', '10,9070021739945']
+
+  Value counts [COD_PROVINCIA]:
+    'TN': 181
+
+  Value counts [PROVINCIA]:
+    'TRENTO': 181
+
+  Value counts [COD_REGIONE]:
+    '042': 181
+
+  Value counts [REGIONE]:
+    'PROV. AUTON. TRENTO': 181
+
+  Value counts [TIPOLOGIA]:
+    'ORDINARIA': 156
+    'DISPENSARIO': 19
+    'SUCCURSALE': 4
+    'DISPENSARIO STAGIONALE': 2
+
+  Coordinate check (LATITUDINE_P, LONGITUDINE_P):
+    valid_both=172 | in_Trentino=172 | swapped_lat_lon=0 | out_of_range=0 | missing=9
+  Duplicate check [COD_FARMACIA]: unique=181, rows_in_dups=0
+  ISTAT check [COD_COMUNE]: unique_codes=108, non_022=0
+    Obsolete pre-merger ISTAT codes found:
+      022041 (Carano -> Ville di Fiemme): 1 rows
+      022088 (Fondo -> Borgo d'Anaunia): 1 rows
+      022145 (Pozza di Fassa -> San Giovanni di Fassa): 1 rows
+      022217 (Vigo di Fassa -> San Giovanni di Fassa): 1 rows
+
+================================================================================
+DATASET: T4_parafarmacie (apss_parafarmacie.csv, 8,206 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 33 rows x 18 cols
+  Columns: ['COD_PARAFARMACIA_OD', 'COD_PARAFARMACIA', 'PARAFARMACIA', 'IVA', 'CAP', 'COD_COMUNE', 'COMUNE', 'INDIRIZZO', 'FRAZIONE', 'COD_PROVINCIA', 'PROVINCIA', 'COD_REGIONE', 'REGIONE', 'DATA_INIZIO', 'LATITUDINE_P', 'LONGITUDINE_P', 'LATITUDINE_V', 'LONGITUDINE_V']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_PARAFARMACIA_OD      | non-null=  33 (  0.0% null) | uniq=  33 | sample=['PFA042101002507', 'PFA042101002508', 'PFA042101003394', 'PFA042101003686']
+    - COD_PARAFARMACIA         | non-null=  33 (  0.0% null) | uniq=  33 | sample=['002507', '002508', '003394', '003686']
+    - PARAFARMACIA             | non-null=  33 (  0.0% null) | uniq=  31 | sample=['COOP SUPERSTORE CENTRO COMM.DIR.TRENTO SUD', 'COOP SUPERSTORE MILLENIUM', 'ERBORISTERIA ANCUSA', 'ARS MEDICA DI LAURA BALDUCCI & LORENZA VENTURA SNC']
+    - IVA                      | non-null=  33 (  0.0% null) | uniq=  29 | sample=['01542000227', '01457730222', '01534610223', '02037520224']
+    - CAP                      | non-null=  33 (  0.0% null) | uniq=  18 | sample=['38100', '38068', '38057', '38086']
+    - COD_COMUNE               | non-null=  33 (  0.0% null) | uniq=  15 | sample=['022205', '022161', '022139', '022143']
+    - COMUNE                   | non-null=  33 (  0.0% null) | uniq=  15 | sample=['TRENTO', 'ROVERETO', 'PERGINE VALSUGANA', 'PINZOLO']
+    - INDIRIZZO                | non-null=  33 (  0.0% null) | uniq=  33 | sample=['VIA DE GASPERI 1-11-12-13-17', 'VIA DEL GARDA 95', 'VIA REGENSBURGER 43', 'VIA MARCONI 20']
+    - FRAZIONE                 | non-null=  33 (  0.0% null) | uniq=   1 | sample=['-']
+    - COD_PROVINCIA            | non-null=  33 (  0.0% null) | uniq=   1 | sample=['TN']
+    - PROVINCIA                | non-null=  33 (  0.0% null) | uniq=   1 | sample=['TRENTO']
+    - COD_REGIONE              | non-null=  33 (  0.0% null) | uniq=   1 | sample=['042']
+    - REGIONE                  | non-null=  33 (  0.0% null) | uniq=   1 | sample=['PROV. AUTON. TRENTO']
+    - DATA_INIZIO              | non-null=  33 (  0.0% null) | uniq=  30 | sample=['2007-01-01', '2007-06-01', '2007-08-01', '2007-09-01']
+    - LATITUDINE_P             | non-null=  33 (  0.0% null) | uniq=  31 | sample=['46.14863', '45.8725985975744', '46.0702663118121', '46.1590562564702']
+    - LONGITUDINE_P            | non-null=  33 (  0.0% null) | uniq=  31 | sample=['11.0950399', '11.021257749762', '11.2376773447364', '10.7632459687159']
+    - LATITUDINE_V             | non-null=  33 (  0.0% null) | uniq=  31 | sample=['46,14863', '45,8725985975744', '46,0702663118121', '46,1590562564702']
+    - LONGITUDINE_V            | non-null=  33 (  0.0% null) | uniq=  31 | sample=['11,0950399', '11,021257749762', '11,2376773447364', '10,7632459687159']
+
+  Value counts [COD_PROVINCIA]:
+    'TN': 33
+
+  Value counts [PROVINCIA]:
+    'TRENTO': 33
+
+  Value counts [COD_REGIONE]:
+    '042': 33
+
+  Value counts [REGIONE]:
+    'PROV. AUTON. TRENTO': 33
+
+  Coordinate check (LATITUDINE_P, LONGITUDINE_P):
+    valid_both=33 | in_Trentino=33 | swapped_lat_lon=0 | out_of_range=0 | missing=0
+  Duplicate check [COD_PARAFARMACIA]: unique=33, rows_in_dups=0
+  ISTAT check [COD_COMUNE]: unique_codes=15, non_022=0
+
+================================================================================
+DATASET: T5_sanstrut (apss_strutture_sanitarie.csv, 93,954 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 258 rows x 23 cols
+  Columns: ['COD_STRUTTURA_OD', 'COD_STRUTTURA', 'COD_REGIONE', 'COD_ASL', 'STRUTTURA', 'PARTITA_IVA', 'SITO_WEB', 'E_MAIL', 'COD_COMUNE', 'COMUNE', 'INDIRIZZO', 'CAP', 'TELEFONO', 'FAX', 'COD_TIPO_ASSISTENZA', 'ASSISTENZA', 'COD_TIPO_RAPPORTO', 'TIPO_RAPPORTO', 'TIPO_STRUTTURA', 'LATITUDINE_P', 'LONGITUDINE_P', 'LATITUDINE_V', 'LONGITUDINE_V']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_STRUTTURA_OD         | non-null= 258 (  0.0% null) | uniq= 258 | sample=['STR042101010101S01', 'STR042101010101S02', 'STR042101010101S03', 'STR042101010102S05']
+    - COD_STRUTTURA            | non-null= 258 (  0.0% null) | uniq= 224 | sample=['010101', '010102', '010103', '010105']
+    - COD_REGIONE              | non-null= 258 (  0.0% null) | uniq=   1 | sample=['042']
+    - COD_ASL                  | non-null= 258 (  0.0% null) | uniq=   1 | sample=['101']
+    - STRUTTURA                | non-null= 258 (  0.0% null) | uniq= 223 | sample=['PRESIDIO OSPEDALIERO DI CAVALESE', 'CENTRO SALUTE MENTALE CAVALESE', 'CENTRO DIALISI CAVALESE', 'CONSULTORIO CAVALESE']
+    - PARTITA_IVA              | non-null= 253 (  1.9% null) | uniq=  97 | sample=['01429410226', '01065140228', '00459310223', '00481180222']
+    - SITO_WEB                 | non-null= 258 (  0.0% null) | uniq=  82 | sample=['www.apss.tn.it', ' ', 'www.upipa.tn.it', 'www.casadiriposogiovanelli.org']
+    - E_MAIL                   | non-null= 258 (  0.0% null) | uniq= 146 | sample=['pierantonio.scappini@apss.tn.it', 'psichiatriapergine@apss.tn.it', 'Carlo.Rovati@apss.tn.it', 'irene.decrestina@apss.tn.it']
+    - COD_COMUNE               | non-null= 258 (  0.0% null) | uniq=  59 | sample=['022050', '022147', '022196', '022245']
+    - COMUNE                   | non-null= 258 (  0.0% null) | uniq=  59 | sample=['CAVALESE', 'PREDAZZO', 'TESERO', 'PRIMIERO SAN MARTINO DI CASTROZZA']
+    - INDIRIZZO                | non-null= 258 (  0.0% null) | uniq= 180 | sample=['VIA DOSSI  17', 'VIA ROMA  4', 'VIA E SOTTSASS  11', 'VIA DEGASPERI  12']
+    - CAP                      | non-null= 258 (  0.0% null) | uniq=  49 | sample=['38033', '38037', '38038', '38054']
+    - TELEFONO                 | non-null= 258 (  0.0% null) | uniq= 183 | sample=['0462341045', '0462242364', '0462242109', '0462242360']
+    - FAX                      | non-null= 258 (  0.0% null) | uniq= 158 | sample=['0462242114', '0462242385', '0462242143', '0462242369']
+    - COD_TIPO_ASSISTENZA      | non-null= 258 (  0.0% null) | uniq=  12 | sample=['S01', 'S02', 'S03', 'S05']
+    - ASSISTENZA               | non-null= 258 (  0.0% null) | uniq=  12 | sample=['ATTIVITA` CLINICA', 'DIAGNOSTICA STRUMENTALE E PER IMMAGINI', 'ATTIVITA` DI LABORATORIO', 'ASSISTENZA PSICHIATRICA']
+    - COD_TIPO_RAPPORTO        | non-null= 258 (  0.0% null) | uniq=   2 | sample=['1', '2']
+    - TIPO_RAPPORTO            | non-null= 258 (  0.0% null) | uniq=   2 | sample=['STRUTTURA DIRETTAMENTE GESTITA', 'STRUTTURA NON DIRETTAMENTE GESTITA']
+    - TIPO_STRUTTURA           | non-null= 258 (  0.0% null) | uniq=   4 | sample=['AMBULATORIO E LABORATORIO', 'ALTRO TIPO DI STRUTTURA TERRITORIALE', 'STRUTTURA RESIDENZIALE', 'STRUTTURA SEMIRESIDENZIALE']
+    - LATITUDINE_P             | non-null= 258 (  0.0% null) | uniq= 166 | sample=['46.2884', '46.29017', '46.313561', '46.311858']
+    - LONGITUDINE_P            | non-null= 258 (  0.0% null) | uniq= 166 | sample=['11.4551', '11.463946', '11.601377', '11.599532']
+    - LATITUDINE_V             | non-null= 258 (  0.0% null) | uniq= 166 | sample=['46,2884', '46,29017', '46,313561', '46,311858']
+    - LONGITUDINE_V            | non-null= 258 (  0.0% null) | uniq= 166 | sample=['11,4551', '11,463946', '11,601377', '11,599532']
+
+  Value counts [COD_REGIONE]:
+    '042': 258
+
+  Value counts [COD_ASL]:
+    '101': 258
+
+  Value counts [COD_TIPO_ASSISTENZA]:
+    'S09': 87
+    'S01': 57
+    'S05': 33
+    'S02': 20
+    'S11': 16
+    'S03': 15
+    'S04': 12
+    'S08': 6
+    'S06': 6
+    'S12': 3
+    'S10': 2
+    'S07': 1
+
+  Value counts [ASSISTENZA]:
+    'ASSISTENZA AGLI ANZIANI': 87
+    'ATTIVITA` CLINICA': 57
+    'ASSISTENZA PSICHIATRICA': 33
+    'DIAGNOSTICA STRUMENTALE E PER IMMAGINI': 20
+    'ASSISTENZA AI DISABILI PSICHICI': 16
+    'ATTIVITA` DI LABORATORIO': 15
+    'ATTIVITA` DI CONSULTORIO MATERNO-INFANTILE': 12
+    'ASSISTENZA IDROTERMALE': 6
+    'ASSISTENZA PER TOSSICODIPENDENTI': 6
+    'ASSISTENZA AI MALATI TERMINALI': 3
+    'ASSISTENZA AI DISABILI FISICI': 2
+    'ASSISTENZA AIDS': 1
+
+  Value counts [COD_TIPO_RAPPORTO]:
+    '2': 151
+    '1': 107
+
+  Value counts [TIPO_RAPPORTO]:
+    'STRUTTURA NON DIRETTAMENTE GESTITA': 151
+    'STRUTTURA DIRETTAMENTE GESTITA': 107
+
+  Value counts [TIPO_STRUTTURA]:
+    'STRUTTURA RESIDENZIALE': 98
+    'AMBULATORIO E LABORATORIO': 81
+    'ALTRO TIPO DI STRUTTURA TERRITORIALE': 40
+    'STRUTTURA SEMIRESIDENZIALE': 39
+
+  Coordinate check (LATITUDINE_P, LONGITUDINE_P):
+    valid_both=258 | in_Trentino=246 | swapped_lat_lon=12 | out_of_range=0 | missing=0
+    Swapped IDs: ['STR042101040104S05', 'STR042101040502S05', 'STR042101040502S11', 'STR042101040504S05', 'STR042101041205S09', 'STR042101050407S12', 'STR042101052021S11', 'STR042101052022S11', 'STR042101080402S09', 'STR042101091004S05', 'STR042101100803S03', 'STR042101100900S11']
+  Duplicate check [COD_STRUTTURA_OD]: unique=258, rows_in_dups=0
+  Duplicate check [COD_STRUTTURA]: unique=224, rows_in_dups=55
+  ISTAT check [COD_COMUNE]: unique_codes=59, non_022=0
+    Obsolete pre-merger ISTAT codes found:
+      022041 (Carano -> Ville di Fiemme): 1 rows
+      022088 (Fondo -> Borgo d'Anaunia): 1 rows
+      022145 (Pozza di Fassa -> San Giovanni di Fassa): 2 rows
+      022217 (Vigo di Fassa -> San Giovanni di Fassa): 1 rows
+
+================================================================================
+DATASET: T5_residenziale (apss_assistenza_residenziale.csv, 19,281 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 90 rows x 14 cols
+  Columns: ['COD_STRUTTURA_OD', 'COD_STRUTTURA', 'STRUTTURA', 'COD_TIPO_ASSISTENZA', 'ASSISTENZA', 'COD_TIPO_RAPPORTO', 'TIPO_RAPPORTO', 'TIPO_STRUTTURA', 'ANNO', 'NUM_UTENTI', 'NUM_POSTI', 'NUM_GG_ASSISTENZA', 'NUM_AMMISSIONI', 'NUM_DIMISSIONI']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_STRUTTURA_OD         | non-null=  90 (  0.0% null) | uniq=  90 | sample=['STR042101010401S09', 'STR042101010601S09', 'STR042101020301S09', 'STR042101020401S09']
+    - COD_STRUTTURA            | non-null=  90 (  0.0% null) | uniq=  87 | sample=['010401', '010601', '020301', '020401']
+    - STRUTTURA                | non-null=  90 (  0.0% null) | uniq=  86 | sample=['AZIENDA PUBBLICA SERVIZI ALLA PERSONA -  RSA PREDAZZO', 'AZIENDA PUBBLICA SERVIZI ALLA PERSONA - RSA TESERO', 'AZIENDA PUBBLICA SERVIZI ALLA PERSONA - RSA CANAL S.BOVO', 'AZIENDA PUBBLICA SERVIZI ALLA PERSONA - RSA TRANSACQUA']
+    - COD_TIPO_ASSISTENZA      | non-null=  90 (  0.0% null) | uniq=   5 | sample=['S09', 'S11', 'S05', 'S10']
+    - ASSISTENZA               | non-null=  90 (  0.0% null) | uniq=   5 | sample=['ASSISTENZA AGLI ANZIANI', 'ASSISTENZA AI DISABILI PSICHICI', 'ASSISTENZA PSICHIATRICA', 'ASSISTENZA AI DISABILI FISICI']
+    - COD_TIPO_RAPPORTO        | non-null=  90 (  0.0% null) | uniq=   2 | sample=['2', '1']
+    - TIPO_RAPPORTO            | non-null=  90 (  0.0% null) | uniq=   2 | sample=['STRUTTURA NON DIRETTAMENTE GESTITA', 'STRUTTURA DIRETTAMENTE GESTITA']
+    - TIPO_STRUTTURA           | non-null=  90 (  0.0% null) | uniq=   1 | sample=['STRUTTURA RESIDENZIALE']
+    - ANNO                     | non-null=  90 (  0.0% null) | uniq=   1 | sample=['2017']
+    - NUM_UTENTI               | non-null=  90 (  0.0% null) | uniq=  69 | sample=['116', '104', '86', '111']
+    - NUM_POSTI                | non-null=  90 (  0.0% null) | uniq=  58 | sample=['86', '70', '53', '72']
+    - NUM_GG_ASSISTENZA        | non-null=  90 (  0.0% null) | uniq=  87 | sample=['31273', '25550', '19345', '26280']
+    - NUM_AMMISSIONI           | non-null=  90 (  0.0% null) | uniq=  60 | sample=['32', '40', '27', '1']
+    - NUM_DIMISSIONI           | non-null=  90 (  0.0% null) | uniq=  57 | sample=['34', '40', '32', '41']
+
+  Value counts [COD_TIPO_ASSISTENZA]:
+    'S09': 59
+    'S05': 16
+    'S11': 11
+    'S12': 3
+    'S10': 1
+
+  Value counts [ASSISTENZA]:
+    'ASSISTENZA AGLI ANZIANI': 59
+    'ASSISTENZA PSICHIATRICA': 16
+    'ASSISTENZA AI DISABILI PSICHICI': 11
+    'ASSISTENZA AI MALATI TERMINALI': 3
+    'ASSISTENZA AI DISABILI FISICI': 1
+
+  Value counts [COD_TIPO_RAPPORTO]:
+    '2': 68
+    '1': 22
+
+  Value counts [TIPO_RAPPORTO]:
+    'STRUTTURA NON DIRETTAMENTE GESTITA': 68
+    'STRUTTURA DIRETTAMENTE GESTITA': 22
+
+  Value counts [TIPO_STRUTTURA]:
+    'STRUTTURA RESIDENZIALE': 90
+
+  Value counts [ANNO]:
+    '2017': 90
+
+  Numeric [NUM_UTENTI]: valid=90, sum=8,155, mean=90.61, median=90.50, min=1, max=292
+
+  Numeric [NUM_POSTI]: valid=90, sum=5,012, mean=55.69, median=56.00, min=2, max=201
+
+  Numeric [NUM_GG_ASSISTENZA]: valid=90, sum=1,791,088, mean=19900.98, median=20327.50, min=11, max=73365
+
+  Numeric [NUM_AMMISSIONI]: valid=90, sum=4,120, mean=45.78, median=28.50, min=0, max=561
+
+  Numeric [NUM_DIMISSIONI]: valid=90, sum=4,074, mean=45.27, median=29.00, min=0, max=562
+  Duplicate check [COD_STRUTTURA_OD]: unique=90, rows_in_dups=0
+  Duplicate check [COD_STRUTTURA]: unique=87, rows_in_dups=5
+
+================================================================================
+DATASET: T5_semiresidenziale (assistenza-semiresidenziale_ASSSEMIRESIDENZIALE001.csv, 6,806 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 34 rows x 12 cols
+  Columns: ['COD_STRUTTURA_OD', 'COD_STRUTTURA', 'STRUTTURA', 'COD_TIPO_ASSISTENZA', 'ASSISTENZA', 'COD_TIPO_RAPPORTO', 'TIPO_RAPPORTO', 'TIPO_STRUTTURA', 'ANNO', 'NUM_UTENTI', 'NUM_POSTI', 'NUM_GIORNATE']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_STRUTTURA_OD         | non-null=  34 (  0.0% null) | uniq=  34 | sample=['STR042101030403S05', 'STR042101030405S09', 'STR042101032002S09', 'STR042101040105S05']
+    - COD_STRUTTURA            | non-null=  34 (  0.0% null) | uniq=  34 | sample=['030403', '030405', '032002', '040105']
+    - STRUTTURA                | non-null=  34 (  0.0% null) | uniq=  34 | sample=['CENTRO DIURNO PSICHIATRICO BORGO/TONADICO', 'CENTRO DIURNO PER ANZIANI - SCURELLE', 'CENTRO DIURNO PER ANZIANI - CASTELLO TESINO', 'CENTRO DIURNO PSICHIATRICO PERGINE']
+    - COD_TIPO_ASSISTENZA      | non-null=  34 (  0.0% null) | uniq=   2 | sample=['S05', 'S09']
+    - ASSISTENZA               | non-null=  34 (  0.0% null) | uniq=   2 | sample=['ASSISTENZA PSICHIATRICA', 'ASSISTENZA AGLI ANZIANI']
+    - COD_TIPO_RAPPORTO        | non-null=  34 (  0.0% null) | uniq=   2 | sample=['1', '2']
+    - TIPO_RAPPORTO            | non-null=  34 (  0.0% null) | uniq=   2 | sample=['STRUTTURA DIRETTAMENTE GESTITA', 'STRUTTURA NON DIRETTAMENTE GESTITA']
+    - TIPO_STRUTTURA           | non-null=  34 (  0.0% null) | uniq=   1 | sample=['STRUTTURA SEMIRESIDENZIALE']
+    - ANNO                     | non-null=  34 (  0.0% null) | uniq=   1 | sample=['2017']
+    - NUM_UTENTI               | non-null=  34 (  0.0% null) | uniq=  27 | sample=['30', '28', '2', '60']
+    - NUM_POSTI                | non-null=  34 (  0.0% null) | uniq=  14 | sample=['12', '14', '4', '15']
+    - NUM_GIORNATE             | non-null=  34 (  0.0% null) | uniq=  34 | sample=['500', '2767', '42', '1200']
+
+  Value counts [COD_TIPO_ASSISTENZA]:
+    'S09': 28
+    'S05': 6
+
+  Value counts [ASSISTENZA]:
+    'ASSISTENZA AGLI ANZIANI': 28
+    'ASSISTENZA PSICHIATRICA': 6
+
+  Value counts [COD_TIPO_RAPPORTO]:
+    '2': 28
+    '1': 6
+
+  Value counts [TIPO_RAPPORTO]:
+    'STRUTTURA NON DIRETTAMENTE GESTITA': 28
+    'STRUTTURA DIRETTAMENTE GESTITA': 6
+
+  Value counts [TIPO_STRUTTURA]:
+    'STRUTTURA SEMIRESIDENZIALE': 34
+
+  Value counts [ANNO]:
+    '2017': 34
+
+  Numeric [NUM_UTENTI]: valid=34, sum=904, mean=26.59, median=24.00, min=2, max=86
+
+  Numeric [NUM_POSTI]: valid=34, sum=434, mean=12.76, median=14.00, min=2, max=25
+
+  Numeric [NUM_GIORNATE]: valid=34, sum=80,082, mean=2355.35, median=2558.00, min=42, max=6054
+  Duplicate check [COD_STRUTTURA_OD]: unique=34, rows_in_dups=0
+  Duplicate check [COD_STRUTTURA]: unique=34, rows_in_dups=0
+
+================================================================================
+DATASET: T5_riabilitazione (strutture-di-riabilitazione_RIASTRUT001.csv, 322 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 1 rows x 12 cols
+  Columns: ['COD_RIA_OD', 'COD_RIA', 'COD_REGIONE', 'COD_ASL', 'STRUTTURA', 'COD_COMUNE', 'COMUNE', 'TELEFONO', 'LATITUDINE_P', 'LONGITUDINE_P', 'LATITUDINE_V', 'LONGITUDINE_V']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_RIA_OD               | non-null=   1 (  0.0% null) | uniq=   1 | sample=['RIA042101042027']
+    - COD_RIA                  | non-null=   1 (  0.0% null) | uniq=   1 | sample=['042027']
+    - COD_REGIONE              | non-null=   1 (  0.0% null) | uniq=   1 | sample=['042']
+    - COD_ASL                  | non-null=   1 (  0.0% null) | uniq=   1 | sample=['101']
+    - STRUTTURA                | non-null=   1 (  0.0% null) | uniq=   1 | sample=["COMUNITA' TERAP. MASO S.PIETRO"]
+    - COD_COMUNE               | non-null=   1 (  0.0% null) | uniq=   1 | sample=['022139']
+    - COMUNE                   | non-null=   1 (  0.0% null) | uniq=   1 | sample=['PERGINE VALSUGANA']
+    - TELEFONO                 | non-null=   1 (  0.0% null) | uniq=   1 | sample=['0461515382']
+    - LATITUDINE_P             | non-null=   1 (  0.0% null) | uniq=   1 | sample=['46.0620352']
+    - LONGITUDINE_P            | non-null=   1 (  0.0% null) | uniq=   1 | sample=['11.2441635']
+    - LATITUDINE_V             | non-null=   1 (  0.0% null) | uniq=   1 | sample=['46,0620352']
+    - LONGITUDINE_V            | non-null=   1 (  0.0% null) | uniq=   1 | sample=['11,2441635']
+
+  Value counts [COD_REGIONE]:
+    '042': 1
+
+  Value counts [COD_ASL]:
+    '101': 1
+
+  Coordinate check (LATITUDINE_P, LONGITUDINE_P):
+    valid_both=1 | in_Trentino=1 | swapped_lat_lon=0 | out_of_range=0 | missing=0
+  Duplicate check [COD_RIA_OD]: unique=1, rows_in_dups=0
+  Duplicate check [COD_RIA]: unique=1, rows_in_dups=0
+  ISTAT check [COD_COMUNE]: unique_codes=1, non_022=0
+
+================================================================================
+DATASET: extra_contass (continuita-assitenziale-ex-gm_CONTASS001.csv, 3,016 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 24 rows x 12 cols
+  Columns: ['COD_CA_OD', 'COD_REGIONE', 'COD_ASL', 'COD_CA', 'COD_COMUNE', 'COMUNE', 'INDIRIZZO', 'TELEFONO', 'LATITUDINE_P', 'LONGITUDINE_P', 'LATITUDINE_V', 'LONGITUDINE_V']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_CA_OD                | non-null=  24 (  0.0% null) | uniq=  24 | sample=['CA042101001', 'CA042101036', 'CA042101002', 'CA042101011']
+    - COD_REGIONE              | non-null=  24 (  0.0% null) | uniq=   1 | sample=['042']
+    - COD_ASL                  | non-null=  24 (  0.0% null) | uniq=   1 | sample=['101']
+    - COD_CA                   | non-null=  24 (  0.0% null) | uniq=  24 | sample=['001', '036', '002', '011']
+    - COD_COMUNE               | non-null=  24 (  0.0% null) | uniq=  24 | sample=['022001', '022003', '022005', '022238']
+    - COMUNE                   | non-null=  24 (  0.0% null) | uniq=  24 | sample=['ALA', 'ALDENO', 'ANDALO', 'BORGO CHIESE']
+    - INDIRIZZO                | non-null=  24 (  0.0% null) | uniq=  24 | sample=['Via Brigata Mantova, 1', 'Via Florida, 5', 'Piazza Paganella, 3', 'Loc.Condino - Via Roma, 38']
+    - TELEFONO                 | non-null=  24 (  0.0% null) | uniq=   2 | sample=['116117', '800 016 017']
+    - LATITUDINE_P             | non-null=  24 (  0.0% null) | uniq=  24 | sample=['45.7559651', '45.975897', '46.1637596', '45.88985']
+    - LONGITUDINE_P            | non-null=  24 (  0.0% null) | uniq=  24 | sample=['11.0007826', '11.092656', '11.003541', '10.60029']
+    - LATITUDINE_V             | non-null=  24 (  0.0% null) | uniq=  24 | sample=['45,7559651', '45,975897', '46,1637596', '45,88985']
+    - LONGITUDINE_V            | non-null=  24 (  0.0% null) | uniq=  24 | sample=['11,0007826', '11,092656', '11,003541', '10,60029']
+
+  Value counts [COD_REGIONE]:
+    '042': 24
+
+  Value counts [COD_ASL]:
+    '101': 24
+
+  Coordinate check (LATITUDINE_P, LONGITUDINE_P):
+    valid_both=24 | in_Trentino=24 | swapped_lat_lon=0 | out_of_range=0 | missing=0
+  ISTAT check [COD_COMUNE]: unique_codes=24, non_022=0
+
+================================================================================
+DATASET: extra_puntiprel (punti-prelievo_PUNTIPREL001.csv, 23,781 B)
+================================================================================
+  Encoding: utf-8-sig | Delimiter: ',' | Shape: 61 rows x 13 cols
+  Columns: ['COD_PPREL_OD', 'COD_REGIONE', 'COD_ASL', 'COD_PPREL', 'COD_COMUNE', 'COMUNE', 'INDIRIZZO', 'TELEFONO', 'NOTE', 'LATITUDINE_P', 'LONGITUDINE_P', 'LATITUDINE_V', 'LONGITUDINE_V']
+
+  Column summary (non-null, null%, unique, sample):
+    - COD_PPREL_OD             | non-null=  61 (  0.0% null) | uniq=  61 | sample=['PP042101001', 'PP042101002', 'PP042101003', 'PP042101004']
+    - COD_REGIONE              | non-null=  61 (  0.0% null) | uniq=   1 | sample=['042']
+    - COD_ASL                  | non-null=  61 (  0.0% null) | uniq=   1 | sample=['101']
+    - COD_PPREL                | non-null=  61 (  0.0% null) | uniq=  61 | sample=['001', '002', '003', '004']
+    - COD_COMUNE               | non-null=  61 (  0.0% null) | uniq=  51 | sample=['022001', '022002', '022003', '022005']
+    - COMUNE                   | non-null=  61 (  0.0% null) | uniq=  51 | sample=['ALA', 'ALBIANO', 'ALDENO', 'ANDALO']
+    - INDIRIZZO                | non-null=  61 (  0.0% null) | uniq=  61 | sample=['Piazza S.Giovanni XXII', 'Via S. Antonio, 30', 'Via Florida, 1', 'Piazza Paganella, 3']
+    - TELEFONO                 | non-null=  61 (  0.0% null) | uniq=  48 | sample=['0464 675859', '0461 220077', '0461 231314', '0464 582281']
+    - NOTE                     | non-null=  61 (  0.0% null) | uniq=  61 | sample=['Piano terra del Presidio Ospedaliero di Ala. Orario prelievi: da Lun a Ven, dalle 7:30 alle 9:00. Si effettuano prelievi anche a bambini sotto i 6 anni, salvo casi particolari. Presenza di punto cassa aziendale', 'Gio dalle 7:30 alle 9:00. Struttura privata accreditata: Laboratorio Adige. Non si effettuano prelievi pediatrici (sotto i 6 anni). No punto cassa', 'Mar dalle 7:00 alle 9:00. Struttura privata accreditata: Laboratorio Adige. Non si effettuano prelievi pediatrici (sotto i 6 anni). No punto cassa', 'Mar e Ven dalle 7:30 alle 9:30. Struttura privata accreditata: Laboratorio Druso. Non si effettuano prelievi pediatrici (sotto i 6 anni) Presenza di punto cassa - no bancomat']
+    - LATITUDINE_P             | non-null=  61 (  0.0% null) | uniq=  61 | sample=['45.756172', '46.144988', '45.975733', '46.1637596']
+    - LONGITUDINE_P            | non-null=  61 (  0.0% null) | uniq=  61 | sample=['11.000795', '11.193329', '11.092698', '11.003541']
+    - LATITUDINE_V             | non-null=  61 (  0.0% null) | uniq=  61 | sample=['45,756172', '46,144988', '45,975733', '46,1637596']
+    - LONGITUDINE_V            | non-null=  61 (  0.0% null) | uniq=  61 | sample=['11,000795', '11,193329', '11,092698', '11,003541']
+
+  Value counts [COD_REGIONE]:
+    '042': 61
+
+  Value counts [COD_ASL]:
+    '101': 61
+
+  Coordinate check (LATITUDINE_P, LONGITUDINE_P):
+    valid_both=61 | in_Trentino=61 | swapped_lat_lon=0 | out_of_range=0 | missing=0
+  ISTAT check [COD_COMUNE]: unique_codes=51, non_022=0
+    Obsolete pre-merger ISTAT codes found:
+      022088 (Fondo -> Borgo d'Anaunia): 1 rows
+
+================================================================================
+DATASET: extra_tn_ospedali_csv (ospedali-open-data_dbexport.csv, 550 B)
+================================================================================
+    (Note: ospedali-open-data_dbexport.csv is a ZIP containing ['ospedali_view.csv']; reading ospedali_view.csv)
+  Encoding: utf-8-sig | Delimiter: ';' | Shape: 6 rows x 5 cols
+  Columns: ['wkb_geometry', 'nome', 'tipo', 'via', 'civico']
+
+  Column summary (non-null, null%, unique, sample):
+    - wkb_geometry             | non-null=   6 (  0.0% null) | uniq=   6 | sample=['POINT (664491.528907597 5103201.79467289)', 'POINT (664873.904241272 5103492.61559686)', 'POINT (664592.637163673 5103108.79463857)', 'POINT (664982.624391473 5102635.49474033)']
+    - nome                     | non-null=   6 (  0.0% null) | uniq=   6 | sample=['CASA DI CURA VILLA BIANCA', 'OSPEDALE SAN CAMILLO', 'C.T.O. VILLA IGEA', 'OSPEDALE SANTA CHIARA']
+    - tipo                     | non-null=   6 (  0.0% null) | uniq=   2 | sample=['OSPEDALI E CASE DI CURA', 'SER.D. - CENTRO DIPENDENZE']
+    - via                      | non-null=   6 (  0.0% null) | uniq=   6 | sample=['VIA PIAVE', 'VIA B. GIOVANELLI', 'VIA MALTA', "LARGO MEDAGLIE D'ORO"]
+    - civico                   | non-null=   5 ( 16.7% null) | uniq=   5 | sample=['84', '19', '16', '9']
+
+  Value counts [tipo]:
+    'OSPEDALI E CASE DI CURA': 5
+    'SER.D. - CENTRO DIPENDENZE': 1
+
+================================================================================
+SCHEMA PEEK: extra_prestazioni_pub (prestazioni-specialistiche_PRESTAZIONI001.csv)
+================================================================================
+  enc=utf-8-sig | sep=',' | shape=(1370, 6) | cols=['COD_TIPO_RAPPORTO', 'TIPO_RAPPORTO', 'COD_PRESTAZIONE', 'DESC_PRESTAZIONE', 'ANNO', 'NUMERO']
+  COD_TIPO_RAPPORTO                   TIPO_RAPPORTO COD_PRESTAZIONE DESC_PRESTAZIONE  ANNO NUMERO
+0                 1  STRUTTURA DIRETTAMENTE GESTITA            0000      ALTRO  0000  2017     32
+1                 1  STRUTTURA DIRETTAMENTE GESTITA          015501    ALTRO  015501  2017      4
+
+================================================================================
+SCHEMA PEEK: extra_prestazioni_priv (prestazioni-specialistiche-delle-strutture-private_PRESTAZIONIACC001.csv)
+================================================================================
+  enc=utf-8-sig | sep=',' | shape=(493, 6) | cols=['COD_TIPO_RAPPORTO', 'TIPO_RAPPORTO', 'COD_PRESTAZIONE', 'DESC_PRESTAZIONE', 'ANNO', 'NUMERO']
+  COD_TIPO_RAPPORTO          TIPO_RAPPORTO COD_PRESTAZIONE                                                                                      DESC_PRESTAZIONE  ANNO NUMERO
+0                 2  STRUTTURA ACCREDITATA            0391  INIEZIONE DI ANESTETICO NEL CANALE VERTEBRALE PER ANALGESIA INIEZIONE PERIDURALE ESCLUSO: IL CASO IN  2017      2
+1                 2  STRUTTURA ACCREDITATA            0443               LIBERAZIONE DEL TUNNEL CARPALE (INCLUSO ESAMI PRE-OPERATORI E CONTROLLI POST-OPERATORI)  2017    317
+
+================================================================================
+SCHEMA PEEK: extra_drg (drg-dei-ricoveri-ospedalieri-e-delle-case-di-cura_DRG001.csv)
+================================================================================
+  enc=utf-8-sig | sep=',' | shape=(804, 6) | cols=['COD_TIPO_RAPPORTO', 'TIPO_RAPPORTO', 'COD_DRG', 'DRG', 'ANNO', 'NUMERO']
+  COD_TIPO_RAPPORTO         TIPO_RAPPORTO COD_DRG                                   DRG  ANNO NUMERO
+0                 1  GESTIONE DIRETTA SSP       1     Craniotomia, età > 17 anni con CC  2017     16
+1                 1  GESTIONE DIRETTA SSP      10  Neoplasie del sistema nervoso con CC  2017     46
+
+================================================================================
+SCHEMA PEEK: extra_accessips (accessi-pronto-soccorso-apss_ACCESSIPS001.csv)
+================================================================================
+  enc=utf-8-sig | sep=',' | shape=(7, 15) | cols=['COD_OSP_OD', 'ANNO', 'ACCESSI', 'TRIAGE_ROSSI', 'TRIAGE_GIALLI', 'TRIAGE_VERDI', 'TRIAGE_BIANCHI', 'OSSERVAZIONI_BREVI', 'RICOVERI', 'DOMICILIO', 'TRASFERITI', 'DECESSI', 'AMBULANZA', 'ELICOTTERO', 'ALTRI_MEZZI']
+        COD_OSP_OD  ANNO ACCESSI TRIAGE_ROSSI TRIAGE_GIALLI TRIAGE_VERDI TRIAGE_BIANCHI OSSERVAZIONI_BREVI RICOVERI DOMICILIO TRASFERITI DECESSI AMBULANZA ELICOTTERO ALTRI_MEZZI
+0  OSP042101042001  2017   95112         1046         12935        58903          22203               3673    11384     73029       1335      92     16045       1580       77487
+1  OSP042101042004  2017   11780          130          1864         7522           2262               1439     1342      9181        391       1      2349         13        9418
+
+================================================================================
+CROSS-TABLE JOIN & CQ FEASIBILITY CHECKS
+================================================================================
+  SANSTRUT001 unique COD_STRUTTURA: 224
+  T5_residenziale (COD_STRUTTURA): 87 unique | matched_in_SANSTRUT=87 | unmatched=0
+  T5_semiresidenziale (COD_STRUTTURA): 34 unique | matched_in_SANSTRUT=34 | unmatched=0
+  T5_riabilitazione (COD_RIA): 1 unique | matched_in_SANSTRUT=0 | unmatched=1
+    unmatched sample: ['042027']
+  T3_ospedali (COD_OSP): 13 unique | matched_in_SANSTRUT=0 | unmatched=13
+    unmatched sample: ['042001', '042004', '042005', '042006', '042007', '042010', '042014', '042015', '042016', '042018', '042019', '042020', '042022']
+
+  Municipality coverage check against T1 (166 municipalities):
+    T3_ospedali         :   7 T1 munis covered | codes_not_in_T1=[]
+    T4_farmacie         :  89 T1 munis covered | codes_not_in_T1=['022024', '022031', '022041', '022055', '022066', '022075', '022088', '022121', '022126', '022140', '022145', '022152', '022166', '022174', '022207', '022215', '022217', '022219', '022225']
+    T4_parafarmacie     :  14 T1 munis covered | codes_not_in_T1=['022174']
+    T5_sanstrut         :  55 T1 munis covered | codes_not_in_T1=['022041', '022088', '022145', '022217']
+    T5_riabilitazione   :   1 T1 munis covered | codes_not_in_T1=[]
+
+  Municipalities with NO T3/T4/T5 facility (raw codes, pre-remap): 67
+    codes: ['022018', '022026', '022032', '022033', '022040', '022042', '022043', '022045', '022054', '022058', '022059', '022060', '022064', '022068', '022071', '022078', '022085', '022090', '022091', '022093', '022097', '022108', '022109', '022112', '022113', '022127', '022129', '022131', '022133', '022134', '022138', '022155', '022157', '022159', '022162', '022163', '022164', '022165', '022169', '022170', '022173', '022176', '022177', '022181', '022184', '022189', '022190', '022193', '022195', '022200', '022202', '022209', '022216', '022231', '022233', '022237', '022239', '022242', '022243', '022246', '022247', '022249', '022250', '022251', '022252', '022253', '022254']
+    population in those municipalities (raw pre-remap): 69,031
+
+  CQ17 check — T5_residenziale duplicate COD_STRUTTURA rows: 5 (unique structures: 87 / 90 rows)
+    T5_residenziale total NUM_POSTI (row sum): 5,012
+    T5_residenziale NUM_POSTI by structure max (dedup check): 5,003
+
+  D-08 check — SANSTRUT rows containing 'OSPEDAL': 29 (unique COD_STRUTTURA: 12)
+
+  Metadata PDF present: apss_ospedali_doc.pdf (8,172 B)
+
+  Metadata PDF present: apss_strutture_sanitarie_doc.pdf (9,766 B)

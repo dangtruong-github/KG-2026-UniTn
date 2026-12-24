@@ -1,0 +1,8 @@
+Download timestamp (UTC): 2026-12-24T05:29:41Z
+
+FILES
+-----
+[OK     ] GTFS-urb     | gtfs_urbano.zip | 1,187,073 B | sha256:92a213956dc4 | https://www.trentinotrasporti.it/opendata/google_transit_urbano_tte.zip
+          NOTE:  GTFS Urbano TTE
+[OK     ] GTFS-ext     | gtfs_extraurbano.zip | 11,108,124 B | sha256:2978d677a5e3 | https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip
+          NOTE:  GTFS Extraurbano TTE

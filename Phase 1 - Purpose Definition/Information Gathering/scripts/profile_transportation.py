@@ -15,9 +15,10 @@ from pathlib import Path
 
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-RAW = HERE.parent / "raw"
-OUT = HERE.parent / "profiling"
+_HERE = Path(__file__).resolve().parent.parent
+DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
+RAW = DEFAULT_BASE_DIR / "raw/transportation"
+OUT = DEFAULT_BASE_DIR / "profiling"
 OUT.mkdir(exist_ok=True)
 lines = []
 
@@ -128,4 +129,4 @@ log(f"CQ14 stops with no Sunday service: {len(no_sun)}")
 log(f"   (calendar_dates exceptions not considered, D-15: "
     f"{sum(len(f['calendar_dates']) for f in feeds.values())} rows)")
 
-(OUT / "profiling_output.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(OUT / "profiling_transportation.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

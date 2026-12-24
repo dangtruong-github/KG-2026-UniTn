@@ -1,0 +1,10 @@
+Download timestamp (UTC): 2026-12-24T05:32:28Z
+
+FILES
+-----
+[OK     ] KG-res   | LTLO-KG.owl | 532,875 B | sha256:1175b2ee4b3d | https://drive.usercontent.google.com/download?id=1rzHcSql8FBAGsNiTTJoHwM8hJk2F0Dmb&export=download
+[OK     ] KG-res   | KTLO-KG.owl | 536,564 B | sha256:bd97e9363034 | https://drive.usercontent.google.com/download?id=10Lu7s5y9bZ-lumUBpHMM4f6XQhpUe1Sd&export=download
+[OK     ] KG-res   | GTFS.n3 | 35,262 B | sha256:3711b96fcbd1 | https://drive.usercontent.google.com/download?id=1ylaUUB1lBxxNrY2cIfH5lJSU349o-Jty&export=download
+[OK     ] KG-res   | time.n3 | 61,850 B | sha256:7c1292c7e662 | https://drive.usercontent.google.com/download?id=13Rk9WgERSgiYB_Ou7gjQtd1DPGYhCuyN&export=download
+[OK     ] KG-res   | place-schema-org.owl | 43,892 B | sha256:832337ed1c61 | https://drive.usercontent.google.com/download?id=1cDvr5Q2MejNbxPTSiCMn45DLv0r29sS_&export=download
+[OK     ] KG-res   | intangible-schema-org.owl | 182,199 B | sha256:306b64f5139d | https://drive.usercontent.google.com/download?id=1Pot4hSG-pMAQJ8skY9zAljt-VVrX-3YM&export=download

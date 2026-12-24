@@ -1,0 +1,52 @@
+Download timestamp (UTC): 2026-12-24T05:29:27Z
+
+FILES
+-----
+[OK     ] T1           | istat_limiti_2026_g.zip | 10,450,609 B | sha256:b011a590656c | https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip
+          NOTE:  ISTAT administrative boundaries 2026-01-01 (generalised, WGS84 UTM32N shapefile)
+[OK     ] T2           | demo_istat_posas_2025_comuni.zip | 8,522,158 B | sha256:5f549156a305 | https://demo.istat.it/data/posas/POSAS_2025_it_Comuni.zip
+          NOTE:  Verified 2025 direct ZIP. For 2026-01-01 population, inspect demo.istat.it/?i=POS and pass --posas-url.
+[OK     ] T3           | apss_ospedali.csv | 3,921 B | sha256:a15601a80abf | https://servizi.apss.tn.it/opendata/OSPEDALI001.csv
+          NOTE:  APSS hospital facilities (verify file timestamp during profiling)
+[OK     ] T3-doc       | apss_ospedali_doc.pdf | 8,172 B | sha256:040786024389 | https://servizi.apss.tn.it/opendata/OSPEDALI001_documentazione.pdf
+          NOTE:  Field documentation for OSPEDALI001.csv (HSP11 metadata)
+[OK     ] T4           | apss_farmacie.csv | 46,877 B | sha256:9d7b99d1ce49 | https://servizi.apss.tn.it/opendata/FARM001.csv
+          NOTE:  APSS active pharmacies in Province of Trento (flagged 2021 in PROCESS_LOG.md)
+[OK     ] T4           | apss_parafarmacie.csv | 8,206 B | sha256:51edd4b24a71 | https://servizi.apss.tn.it/opendata/PARAFARM001.csv
+          NOTE:  APSS parapharmacies (directory listing showed 2018 timestamp; verify currency)
+[OK     ] T5           | apss_strutture_sanitarie.csv | 93,954 B | sha256:619a6b16b6d7 | https://servizi.apss.tn.it/opendata/SANSTRUT001.csv
+          NOTE:  APSS public & accredited health facilities (STS.11; updated 2026-03-31 per PROCESS_LOG.md)
+[OK     ] T5-doc       | apss_strutture_sanitarie_doc.pdf | 9,766 B | sha256:48f2a7420855 | http://servizi.apss.tn.it/opendata/SANSTRUT001_documentazione.pdf
+          NOTE:  Field documentation for SANSTRUT001.csv
+[OK     ] T5           | apss_assistenza_residenziale.csv | 19,281 B | sha256:875e8d8ffd62 | https://servizi.apss.tn.it/opendata/ASSRESIDENZIALE001.csv
+          NOTE:  APSS residential care activity dataset
+[OK     ] T1-OSM       | osm_comuni_trentino.json | 5,021,086 B | sha256:e5b445d110b7 | https://overpass-api.de/api/interpreter
+          NOTE:  166 Trentino municipalities (admin_level=8, IT-TN) with ISTAT code, population, Wikidata
+[OK     ] CKAN-auto    | prestazioni-specialistiche-delle-strutture-private_PRESTAZIONIACC001.csv | 52,715 B | sha256:e9cada26b88b | https://servizi.apss.tn.it/opendata/PRESTAZIONIACC001.csv
+          NOTE:  Prestazioni specialistiche delle strutture private (CKAN modified: 2026-12-17T09:53:17.535308)
+[OK     ] CKAN-auto    | drg-dei-ricoveri-ospedalieri-e-delle-case-di-cura_DRG001.csv | 84,228 B | sha256:98d2dfb3e772 | https://servizi.apss.tn.it/opendata/DRG001.csv
+          NOTE:  DRG dei ricoveri ospedalieri e delle case di cura 2017 (CKAN modified: 2026-12-17T09:52:39.264695)
+[OK     ] CKAN-auto    | prestazioni-specialistiche_PRESTAZIONI001.csv | 161,622 B | sha256:e8ea9b07f25c | https://servizi.apss.tn.it/opendata/PRESTAZIONI001.csv
+          NOTE:  Prestazioni specialistiche delle strutture pubbliche (CKAN modified: 2026-12-17T09:52:24.445006)
+[OK     ] CKAN-auto    | assistenza-semiresidenziale_ASSSEMIRESIDENZIALE001.csv | 6,806 B | sha256:1875062a5852 | https://servizi.apss.tn.it/opendata/ASSSEMIRESIDENZIALE001.csv
+          NOTE:  Assistenza semiresidenziale 2017 (CKAN modified: 2026-12-17T09:51:44.759138)
+[OK     ] CKAN-auto    | accessi-pronto-soccorso-apss_ACCESSIPS001.csv | 1,003 B | sha256:0ed5675e3543 | https://servizi.apss.tn.it/opendata/ACCESSIPS001.csv
+          NOTE:  Accessi al Pronto Soccorso 2017 (CKAN modified: 2026-12-17T09:51:02.418925)
+[OK     ] CKAN-auto    | continuita-assitenziale-ex-gm_CONTASS001.csv | 3,016 B | sha256:4016413666e9 | https://servizi.apss.tn.it/opendata/CONTASS001.csv
+          NOTE:  Continuità Assistenziale (ex Guardie Mediche) (CKAN modified: 2026-12-17T09:45:36.900344)
+[OK     ] CKAN-auto    | strutture-di-riabilitazione_RIASTRUT001.csv | 322 B | sha256:7c133e0903f7 | https://servizi.apss.tn.it/opendata/RIASTRUT001.csv
+          NOTE:  Strutture di riabilitazione (CKAN modified: 2026-12-17T09:44:32.771926)
+[OK     ] CKAN-auto    | punti-prelievo_PUNTIPREL001.csv | 23,781 B | sha256:366ac27e9f72 | https://servizi.apss.tn.it/opendata/PUNTIPREL001.csv
+          NOTE:  Punti prelievo analisi salute (CKAN modified: 2026-12-17T09:42:02.433097)
+[OK     ] CKAN-auto    | visualizzazione-presenze-nei-pronto-soccorso_STATOPS001.json | 15,696 B | sha256:e7584eafba3c | https://servizi.apss.tn.it/opendata/STATOPS001.json
+          NOTE:  Visualizzazione presenze nei Pronto Soccorso (CKAN modified: 2022-03-07T15:23:40.768965)
+[OK     ] CKAN-auto    | ospedali-open-data_dbexport.geojson | 761 B | sha256:58c4c42c676c | https://gis.comune.trento.it/dbexport?db=base&sc=commercio&ly=ospedali_view&fr=geojson
+          NOTE:  Ospedali  (Open data) (CKAN modified: 2023-10-18T09:20:57.050590)
+[OK     ] CKAN-auto    | ospedali-open-data_dbexport.csv | 550 B | sha256:e3536a4866e7 | https://gis.comune.trento.it/dbexport?db=base&sc=commercio&ly=ospedali_view&fr=csv
+          NOTE:  Ospedali  (Open data) (CKAN modified: 2023-10-18T09:20:57.050590)
+
+MANUAL CHECKS / PENDING ITEMS
+-----------------------------
+- T2 (2026 population): https://demo.istat.it/app/?i=POS and https://statweb.provincia.tn.it/annuario/default.aspx?t=dp&c=3
+- T4 (fresh national pharmacy/parapharmacy CSVs): https://www.dati.gov.it/view-dataset?organization=ministero-della-salute&groups=economia%7Csalute%7Cgiustizia%7Cgoverno%7Ccultura&page=2
+- Course Drive (LTLO/KTLO/fragments): https://drive.google.com/drive/folders/1P6mqXZVkrJTMq8YcwsG_p9DXrcBjyjpp
