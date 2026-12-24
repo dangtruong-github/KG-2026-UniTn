@@ -6,7 +6,7 @@ standardisation for Trentino Trasporti GTFS feeds.
 
 Reads:  <base-dir>/raw/transportation/
 Writes: <base-dir>/cleaned_phase1/transportation/
-        (p1_gtfs_*.csv, READ.txt, SUMMARY.json)
+        (p1_gtfs_*.csv, REPORT.txt, SUMMARY.json)
 Requires: pandas>=2.0
 """
 
@@ -319,13 +319,13 @@ def main() -> int:
                 print(f"  wrote {fname}: {len(df):,} rows")
 
     report = buf.getvalue()
-    (out_dir / "READ.txt").write_text(report, encoding="utf-8")
+    (out_dir / "REPORT.txt").write_text(report, encoding="utf-8")
     (out_dir / "SUMMARY.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False, default=str),
         encoding="utf-8",
     )
     print(report)
-    print(f"Wrote outputs + READ.txt + SUMMARY.json to: {out_dir}")
+    print(f"Wrote outputs + REPORT.txt + SUMMARY.json to: {out_dir}")
     return 0
 
 

@@ -1,0 +1,36 @@
+TRANSPORTATION KG — PHASE 1 CLEANING & STANDARDISATION REPORT
+Generated (UTC): 2026-12-24T06:40:52+00:00
+
+================================================================================
+LOADING GTFS FEEDS
+================================================================================
+  Loaded gtfs_urbano.zip (U): ['agency', 'calendar', 'calendar_dates', 'routes', 'stop_times', 'stops', 'trips']
+  Loaded gtfs_extraurbano.zip (E): ['agency', 'calendar', 'calendar_dates', 'routes', 'stop_times', 'stops', 'trips']
+  Raw ID overlaps (U vs E, prefixed): {'stop_id': 350, 'route_id': 4, 'trip_id': 0, 'service_id': 0}
+
+================================================================================
+STOPS VALIDATION
+================================================================================
+  stops: 3,973 rows | swapped=0 | unvisited=0
+
+================================================================================
+STOP_TIMES TIME STANDARDISATION & FK CLEANUP
+================================================================================
+  stop_times: 163,251 rows | post_midnight=98 | orphans_removed=0
+
+================================================================================
+CALENDAR ISO DATE STANDARDISATION
+================================================================================
+  calendar: 128 rows | 2026-09-10 -> 2027-06-25
+  calendar_dates (D-15 audit copy): 4,925 rows
+
+================================================================================
+EXPORTING PHASE 1 TABLES
+================================================================================
+  wrote p1_gtfs_agency.csv: 2 rows
+  wrote p1_gtfs_stops.csv: 3,973 rows
+  wrote p1_gtfs_routes.csv: 165 rows
+  wrote p1_gtfs_trips.csv: 6,896 rows
+  wrote p1_gtfs_stop_times.csv: 163,251 rows
+  wrote p1_gtfs_calendar.csv: 128 rows
+  wrote p1_gtfs_calendar_dates.csv: 4,925 rows
