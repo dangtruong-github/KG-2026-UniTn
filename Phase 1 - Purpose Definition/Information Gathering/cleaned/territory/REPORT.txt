@@ -1,0 +1,23 @@
+
+================================================================================
+PHASE 1 — T1: ISTAT MUNICIPALITIES
+================================================================================
+  Filtered COD_PROV=022: 7896 -> 166
+
+================================================================================
+PHASE 1 — T2: DEMO ISTAT POSAS
+================================================================================
+  Filtered Trentino total-age rows: 805392 -> 166 (refYear=2025)
+
+================================================================================
+PHASE 1 — T3/T4/T5 APSS STRUCTURAL CLEANING
+================================================================================
+  T3_ospedali: 13 rows (enc=utf-8-sig, sep=',') -> p1_t3_ospedali.csv
+  T4_farmacie: 181 rows (enc=utf-8-sig, sep=',') -> p1_t4_farmacie.csv
+  T4_parafarmacie: 33 rows (enc=utf-8-sig, sep=',') -> p1_t4_parafarmacie.csv
+  T5_sanstrut: 258 rows (enc=utf-8-sig, sep=',') -> p1_t5_sanstrut.csv
+  T5_riabilitazione: 1 rows (enc=utf-8-sig, sep=',') -> p1_t5_riabilitazione.csv
+  T5_residenziale: 90 rows (enc=utf-8-sig, sep=',') -> p1_t5_residenziale.csv
+  T5_semiresidenziale: 34 rows (enc=utf-8-sig, sep=',') -> p1_t5_semiresidenziale.csv
+
+  ISTAT remap audit saved | unmapped rows=0

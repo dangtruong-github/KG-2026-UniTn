@@ -1,0 +1,42 @@
+{
+  "phase": "Phase 1 — Information Gathering",
+  "generated_at_utc": "2026-12-24T05:54:02+00:00",
+  "datasets": {
+    "T1": {
+      "rows_before": 7896,
+      "rows_after": 166
+    },
+    "T2": {
+      "rows_before": 805392,
+      "rows_after": 166,
+      "reference_year": 2025
+    }
+  },
+  "excluded_ckan_files": [
+    {
+      "file": "visualizzazione-presenze-nei-pronto-soccorso_STATOPS001.json",
+      "reason": "Real-time ER presence feed — excluded by static temporal scope boundary."
+    },
+    {
+      "file": "drg-dei-ricoveri-ospedalieri-e-delle-case-di-cura_DRG001.csv",
+      "reason": "Province-wide aggregate DRG counts (2017) — no facility/municipality key."
+    },
+    {
+      "file": "prestazioni-specialistiche_PRESTAZIONI001.csv",
+      "reason": "Province-wide aggregate public specialist services (2017) — no facility key."
+    },
+    {
+      "file": "prestazioni-specialistiche-delle-strutture-private_PRESTAZIONIACC001.csv",
+      "reason": "Province-wide aggregate private specialist services (2017) — no facility key."
+    },
+    {
+      "file": "accessi-pronto-soccorso-apss_ACCESSIPS001.csv",
+      "reason": "2017 ER visit totals (7 hospitals) — optional extension outside core CQ1-CQ18."
+    },
+    {
+      "file": "ospedali-open-data_dbexport.csv / .geojson",
+      "reason": "Municipality of Trento subset (6 rows incl. Ser.D.) — covered by T3_ospedali / T5_sanstrut."
+    }
+  ],
+  "istat_unmapped_rows": 0
+}

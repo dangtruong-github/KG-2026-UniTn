@@ -1,0 +1,38 @@
+TRANSPORTATION KG — PHASE 1 CLEANING & STANDARDISATION REPORT
+Generated (UTC): 2026-12-24T06:06:15+00:00
+
+================================================================================
+PHASE 1 — LOADING GTFS FEEDS
+================================================================================
+  Loaded gtfs_urbano.zip (U): ['agency', 'calendar', 'calendar_dates', 'routes', 'stop_times', 'stops', 'transfers', 'trips']
+  Loaded gtfs_extraurbano.zip (E): ['agency', 'calendar', 'calendar_dates', 'routes', 'stop_times', 'stops', 'transfers', 'trips']
+  Raw ID overlaps (U vs E, resolved via prefixing): {'stop_id': 350, 'route_id': 4, 'trip_id': 0, 'service_id': 0}
+
+================================================================================
+PHASE 1 — STOPS (coordinates, bbox, unvisited check)
+================================================================================
+  stops: 3973 -> 3973 | swapped_coords=0 | missing_coords=0 | out_of_bbox=0 (dropped=0) | unvisited=0 (dropped=0)
+  wheelchair_boarding distribution: {nan: 3074, '2': 520, '1': 379}
+
+================================================================================
+PHASE 1 — STOP_TIMES (time standardisation & FK checks)
+================================================================================
+  stop_times: 163251 -> 163251 | bad_arr=0 | bad_dep=0 | post_midnight_departures=98 | orphan_trips=0 | orphan_stops=0 (removed=0)
+
+================================================================================
+PHASE 1 — CALENDAR & CALENDAR_DATES (ISO date standardisation)
+================================================================================
+  calendar: 128 rows | validity=2026-09-10 -> 2027-06-25 | invalid_dates=0
+  calendar_dates: 4925 rows | invalid_dates=0
+
+================================================================================
+PHASE 1 — EXPORTING CLEANED GTFS CSV TABLES
+================================================================================
+  Wrote p1_gtfs_agency.csv: 2 rows
+  Wrote p1_gtfs_routes.csv: 165 rows
+  Wrote p1_gtfs_trips.csv: 6,896 rows
+  Wrote p1_gtfs_stops.csv: 3,973 rows
+  Wrote p1_gtfs_stop_times.csv: 163,251 rows
+  Wrote p1_gtfs_calendar.csv: 128 rows
+  Wrote p1_gtfs_calendar_dates.csv: 4,925 rows
+  Wrote p1_gtfs_transfers.csv: 2,821 rows

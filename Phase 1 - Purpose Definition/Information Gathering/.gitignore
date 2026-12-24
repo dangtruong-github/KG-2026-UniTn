@@ -4,3 +4,7 @@ raw/**
 knowledge_resources/**
 !knowledge_resources/SOURCE.md
 !knowledge_resources/DOWNLOAD_DATE.txt
+cleaned/**
+!cleaned/**/
+!cleaned/**/REPORT.txt
+!cleaned/**/SUMMARY.json
