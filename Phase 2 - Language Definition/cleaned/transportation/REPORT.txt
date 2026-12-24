@@ -1,0 +1,23 @@
+TRANSPORTATION KG — PHASE 2 LANGUAGE ALIGNMENT REPORT
+Generated (UTC): 2026-12-24T06:57:12+00:00
+
+================================================================================
+ALIGNING GTFS TABLES TO ETYPES
+================================================================================
+  calendar_dates exceptions not modelled (D-15): 4,925 rows
+
+================================================================================
+INTEGRITY CHECKS
+================================================================================
+  Stop: 3,973 (wheelchair true/false/unknown: 379/520/3074)
+  Route: 165, TransportMode: 3, Trip: 6,896, ServiceCalendar: 128, StopTime: 163,251 (no time: 33, after midnight: 98)
+
+================================================================================
+EXPORTING ETYPE CSV FILES
+================================================================================
+  wrote stop.csv  (3,973 rows, columns: identifier, name, latitude, longitude, wheelchair_boarding)
+  wrote route.csv  (165 rows, columns: identifier, short_name, long_name, transport_mode)
+  wrote transport_mode.csv  (3 rows, columns: identifier, name)
+  wrote trip.csv  (6,896 rows, columns: identifier, route, service_calendar, headsign, direction)
+  wrote stop_time.csv  (163,251 rows, columns: trip, stop, stop_sequence, arrival_time, departure_time)
+  wrote service_calendar.csv  (128 rows, columns: identifier, monday, tuesday, wednesday, thursday, friday, saturday, sunday, start_date, end_date)

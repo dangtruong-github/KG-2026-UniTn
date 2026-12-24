@@ -18,7 +18,9 @@ Run:  .venv/Scripts/python "Phase 2 - Language Definition/scripts/build_language
 import csv
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent.parent
+_HERE = Path(__file__).resolve().parent.parent
+DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
+OUT_DIR = DEFAULT_BASE_DIR / "languages" / "transportation"
 BASE = "http://knowdive.disi.unitn.it/etype#"
 UKC_SEARCH = "https://ukc.datascientia.eu/api/synsets/search/{}/1"
 
@@ -132,7 +134,7 @@ def main():
             "Dataset columns": cols,
             "Verified by": "Claude via UKC API 2026-12-08 (team to re-check)",
         })
-    with open(HERE / "Language_Resource_Table.csv", "w", newline="", encoding="utf-8") as f:
+    with open(OUT_DIR / "Language_Resource_Table.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -162,7 +164,7 @@ def main():
             lines.append(f"    rdfs:subClassOf ltlo:{LTLO_PARENTS[term][0]} ;")
         ttl += lines + [f'    rdfs:label "{label(term)}"@en ;',
                         f'    rdfs:comment "{g} ({cid}{extra})"@en .', ""]
-    (HERE / "TT_Language.ttl").write_text("\n".join(ttl), encoding="utf-8")
+    (OUT_DIR / "TT_Language.ttl").write_text("\n".join(ttl), encoding="utf-8")
 
     n = {k: sum(1 for t in TERMS if t[1] == k) for k in "EOD"}
     c = {k: sum(1 for t in TERMS if t[1] == k and t[6]) for k in "EOD"}

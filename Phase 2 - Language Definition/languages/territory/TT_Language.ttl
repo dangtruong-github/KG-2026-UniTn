@@ -1,0 +1,164 @@
+@prefix : <http://knowdive.disi.unitn.it/etype#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ltlo: <http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#> .
+
+<http://knowdive.disi.unitn.it/etype> a owl:Ontology ;
+    rdfs:label "Territory and Transportation KG - Territory part - domain language (LTLO subset)"@en ;
+    rdfs:comment "Phase 2 output: language terms aligned to UKC (pending full verification). Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .
+
+:Municipality a owl:Class ;
+    rdfs:label "municipality"@en ;
+    rdfs:comment "an administrative division of Trentino with a defined territorial boundary (TTKG26-02; parent UKC-TODO)"@en .
+
+:HealthFacility a owl:Class ;
+    rdfs:label "health facility"@en ;
+    rdfs:comment "any physical location providing healthcare or pharmaceutical services (TTKG26-07; parent UKC-TODO)"@en .
+
+:Hospital a owl:Class ;
+    rdfs:subClassOf :HealthFacility ;
+    rdfs:label "hospital"@en ;
+    rdfs:comment "a healthcare facility providing comprehensive medical and inpatient care (UKC-TODO)"@en .
+
+:Dispensary a owl:Class ;
+    rdfs:subClassOf :HealthFacility ;
+    rdfs:label "dispensary"@en ;
+    rdfs:comment "a facility for dispensing medication (pharmacy or parapharmacy) (TTKG26-08; parent UKC-TODO)"@en .
+
+:CareStructure a owl:Class ;
+    rdfs:subClassOf :HealthFacility ;
+    rdfs:label "care structure"@en ;
+    rdfs:comment "a residential or semi-residential facility providing long-term or specialized care (TTKG26-09; parent UKC-TODO)"@en .
+
+:RehabilitationStructure a owl:Class ;
+    rdfs:subClassOf :HealthFacility ;
+    rdfs:label "rehabilitation structure"@en ;
+    rdfs:comment "a facility providing therapeutic and rehabilitation services (TTKG26-10; parent UKC-TODO)"@en .
+
+:ContactInformation a owl:Class ;
+    rdfs:label "contact information"@en ;
+    rdfs:comment "contact details (phone, fax, email, website) for reaching a health facility (TTKG26-20; parent UKC-TODO)"@en .
+
+:CareService a owl:Class ;
+    rdfs:label "care service"@en ;
+    rdfs:comment "a type of specialized healthcare assistance offered by a care structure (TTKG26-21; parent UKC-TODO)"@en .
+
+:CapacityStatistics a owl:Class ;
+    rdfs:label "capacity statistics"@en ;
+    rdfs:comment "annual bed, user, assistance day, admission, and discharge counts for a care structure (TTKG26-22; parent UKC-TODO)"@en .
+
+:PopulationStatistics a owl:Class ;
+    rdfs:label "population statistics"@en ;
+    rdfs:comment "annual resident population counts (total, male, female) for a municipality (TTKG26-23; parent UKC-TODO)"@en .
+
+:has_municipality a owl:ObjectProperty ;
+    rdfs:label "has municipality"@en ;
+    rdfs:comment "the municipality in which a health facility is located (TTKG26-02; parent UKC-TODO)"@en .
+
+:has_contact_information a owl:ObjectProperty ;
+    rdfs:label "has contact information"@en ;
+    rdfs:comment "contact details associated with a health facility (TTKG26-20; parent UKC-TODO)"@en .
+
+:has_care_service a owl:ObjectProperty ;
+    rdfs:label "has care service"@en ;
+    rdfs:comment "specialized care service offered by a care structure (TTKG26-21; parent UKC-TODO)"@en .
+
+:has_capacity_statistics a owl:ObjectProperty ;
+    rdfs:label "has capacity statistics"@en ;
+    rdfs:comment "annual capacity metrics recorded for a care structure (TTKG26-22; parent UKC-TODO)"@en .
+
+:has_population_statistics a owl:ObjectProperty ;
+    rdfs:label "has population statistics"@en ;
+    rdfs:comment "annual demographic metrics recorded for a municipality (TTKG26-23; parent UKC-TODO)"@en .
+
+:has_identifier a owl:DatatypeProperty ;
+    rdfs:label "has identifier"@en ;
+    rdfs:comment "a symbol that establishes the identity of the one bearing it (UKC-38423)"@en .
+
+:has_name a owl:DatatypeProperty ;
+    rdfs:label "has name"@en ;
+    rdfs:comment "a language unit by which a person or thing is known (UKC-2)"@en .
+
+:has_latitude a owl:DatatypeProperty ;
+    rdfs:label "has latitude"@en ;
+    rdfs:comment "the angular distance north or south of the equator (UKC-45423)"@en .
+
+:has_longitude a owl:DatatypeProperty ;
+    rdfs:label "has longitude"@en ;
+    rdfs:comment "the angular distance east or west of the prime meridian (UKC-45429)"@en .
+
+:has_address a owl:DatatypeProperty ;
+    rdfs:label "has address"@en ;
+    rdfs:comment "the street address of a facility (UKC-TODO)"@en .
+
+:has_postal_code a owl:DatatypeProperty ;
+    rdfs:label "has postal code"@en ;
+    rdfs:comment "the postal code (CAP) of a facility address (UKC-TODO)"@en .
+
+:has_phone a owl:DatatypeProperty ;
+    rdfs:label "has phone"@en ;
+    rdfs:comment "the telephone number of a facility (UKC-TODO)"@en .
+
+:has_fax a owl:DatatypeProperty ;
+    rdfs:label "has fax"@en ;
+    rdfs:comment "the fax number of a facility (UKC-TODO)"@en .
+
+:has_email a owl:DatatypeProperty ;
+    rdfs:label "has email"@en ;
+    rdfs:comment "the institutional email address of a facility (personal emails redacted) (UKC-TODO)"@en .
+
+:has_website a owl:DatatypeProperty ;
+    rdfs:label "has website"@en ;
+    rdfs:comment "the official website URL of a facility (UKC-TODO)"@en .
+
+:has_vat_id a owl:DatatypeProperty ;
+    rdfs:label "has vat id"@en ;
+    rdfs:comment "the Italian fiscal VAT identifier (Partita IVA) of a facility (TTKG26-15; parent UKC-TODO)"@en .
+
+:has_care_type a owl:DatatypeProperty ;
+    rdfs:label "has care type"@en ;
+    rdfs:comment "the care setting classification (residential, semi-residential, etc.) (TTKG26-18; parent UKC-TODO)"@en .
+
+:has_management_type a owl:DatatypeProperty ;
+    rdfs:label "has management type"@en ;
+    rdfs:comment "the administrative management model (direct public, non-direct, private, classified) (TTKG26-24; parent UKC-TODO)"@en .
+
+:has_asl_code a owl:DatatypeProperty ;
+    rdfs:label "has asl code"@en ;
+    rdfs:comment "the local health authority (ASL/APSS) identifier code (TTKG26-25; parent UKC-TODO)"@en .
+
+:has_dispensary_type a owl:DatatypeProperty ;
+    rdfs:label "has dispensary type"@en ;
+    rdfs:comment "the category of dispensary (ordinary pharmacy, dispensary, parapharmacy, etc.) (TTKG26-26; parent UKC-TODO)"@en .
+
+:has_area_km2 a owl:DatatypeProperty ;
+    rdfs:label "has area km2"@en ;
+    rdfs:comment "the surface area of a municipality in square kilometers (UKC-TODO)"@en .
+
+:has_resident_population a owl:DatatypeProperty ;
+    rdfs:label "has resident population"@en ;
+    rdfs:comment "total number of residents in a municipality for a reference year (UKC-TODO)"@en .
+
+:has_num_beds a owl:DatatypeProperty ;
+    rdfs:label "has num beds"@en ;
+    rdfs:comment "total number of beds or places in a care structure (TTKG26-27; parent UKC-TODO)"@en .
+
+:has_num_users a owl:DatatypeProperty ;
+    rdfs:label "has num users"@en ;
+    rdfs:comment "total number of assisted users in a care structure (TTKG26-28; parent UKC-TODO)"@en .
+
+:has_num_assistance_days a owl:DatatypeProperty ;
+    rdfs:label "has num assistance days"@en ;
+    rdfs:comment "total number of assistance days provided in a reference year (TTKG26-29; parent UKC-TODO)"@en .
+
+:has_num_admissions a owl:DatatypeProperty ;
+    rdfs:label "has num admissions"@en ;
+    rdfs:comment "total number of admissions during a reference year (TTKG26-30; parent UKC-TODO)"@en .
+
+:has_num_discharges a owl:DatatypeProperty ;
+    rdfs:label "has num discharges"@en ;
+    rdfs:comment "total number of discharges during a reference year (TTKG26-31; parent UKC-TODO)"@en .
+
+:has_reference_year a owl:DatatypeProperty ;
+    rdfs:label "has reference year"@en ;
+    rdfs:comment "the calendar year to which statistical data refers (UKC-TODO)"@en .

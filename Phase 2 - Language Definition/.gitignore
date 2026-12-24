@@ -1,2 +1,7 @@
 # Generated cleaned datasets (reproducible via scripts/clean_datasets.py)
 Transportation/Cleaned Data/*.csv
+
+cleaned/**
+!cleaned/**/
+!cleaned/**/REPORT.txt
+!cleaned/**/SUMMARY.json

@@ -1,0 +1,76 @@
+{
+  "phase": "Phase 2 — Language Definition (Transportation Data Layer)",
+  "generated_at_utc": "2026-12-24T06:57:12+00:00",
+  "datasets": {
+    "stop": {
+      "rows": 3973,
+      "columns": [
+        "identifier",
+        "name",
+        "latitude",
+        "longitude",
+        "wheelchair_boarding"
+      ]
+    },
+    "route": {
+      "rows": 165,
+      "columns": [
+        "identifier",
+        "short_name",
+        "long_name",
+        "transport_mode"
+      ]
+    },
+    "transport_mode": {
+      "rows": 3,
+      "columns": [
+        "identifier",
+        "name"
+      ]
+    },
+    "trip": {
+      "rows": 6896,
+      "columns": [
+        "identifier",
+        "route",
+        "service_calendar",
+        "headsign",
+        "direction"
+      ]
+    },
+    "stop_time": {
+      "rows": 163251,
+      "columns": [
+        "trip",
+        "stop",
+        "stop_sequence",
+        "arrival_time",
+        "departure_time"
+      ]
+    },
+    "service_calendar": {
+      "rows": 128,
+      "columns": [
+        "identifier",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday",
+        "start_date",
+        "end_date"
+      ]
+    }
+  },
+  "integrity_checks": {
+    "all_passed": true,
+    "calendar_dates_unmodelled_rows_d15": 4925,
+    "wheelchair_true": 379,
+    "wheelchair_false": 520,
+    "wheelchair_unknown": 3074,
+    "stop_time_no_arrival_time": 33,
+    "stop_time_after_midnight": 98
+  }
+}

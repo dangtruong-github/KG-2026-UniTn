@@ -1,0 +1,39 @@
+{
+  "phase": "Phase 2 — Language Definition (Data Layer)",
+  "generated_at_utc": "2026-12-24T06:55:12+00:00",
+  "datasets": {
+    "T1_municipalities": {
+      "rows": 166
+    },
+    "T2_population_statistics": {
+      "rows": 166
+    },
+    "T3_hospitals": {
+      "rows": 13
+    },
+    "T4_dispensaries": {
+      "rows": 214
+    },
+    "T5_care_structures": {
+      "rows": 224,
+      "bridge_rows": 258
+    },
+    "T5_rehabilitation_structures": {
+      "rows": 1
+    },
+    "T5_capacity_statistics": {
+      "rows": 124
+    }
+  },
+  "unified_tables": {
+    "health_facilities_all": 452,
+    "contact_information": 238
+  },
+  "cq_checks": {
+    "cq11_covered": 109,
+    "cq11_empty": 57,
+    "cq13_share_pct": 7.17,
+    "cq14_ordinary_pharmacies_per_1000": 0.285,
+    "cq17_combined_beds": 5446
+  }
+}
