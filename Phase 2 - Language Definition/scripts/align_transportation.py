@@ -56,8 +56,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    in_dir = args.base_dir.parent.parent.parent / "Phase 1 - Purpose Definition/cleaned/transportation"
-    in_dir = Path("/home/truongchd/projects/KG-2026-UniTn/Phase 1 - Purpose Definition/cleaned/transportation")
+    in_dir = args.in_dir or (args.base_dir.parent / "Phase 1 - Purpose Definition" / "cleaned" / "transportation")
     out_dir = args.out_dir or (args.base_dir / "cleaned" / "transportation")
     out_dir.mkdir(parents=True, exist_ok=True)
 

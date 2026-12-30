@@ -60,7 +60,7 @@ Scenario IDs are remapped to the merged `03_Scenarios.md` (Transportation `S1→
 | **MCQ9** | S4, S5 | P3, P4 | Which routes serve a given stop on Sundays? | | Stop, Route | Trip, Stop Time, Service Calendar | D1 | ✔ `19` routes at `Trento. Autostaz. Dante`; `1,078` Sunday trips across `69/165` routes (`41.8%`; weekly pattern only, D-15). |
 | **MCQ10** | S5 | P4 | Which trips depart from a given stop after a given time on Sundays? | | Stop, Route | Trip, Stop Time, Service Calendar | D1 | ✔ `86` departures after `10:00` at `Trento. Autostaz. Dante` (first `10:05:00`). |
 | **MCQ11** | S5 | P4 | In which period is the timetable of a given route valid? | | Route | Trip, Service Calendar | D1 | ✔ `29` distinct periods, `2026-09-10 → 2027-06-25` (`2027-06-08` urbano / `2027-06-25` extraurbano). |
-| **MCQ12** | S6 | P5 | How many trips does each route run on a weekday? | | Route | Trip, Service Calendar | D1 | ✔ `152/165` routes (`92.1%`, Monday pattern); median `20`, max `240` (`13` routes not active on Mondays). |
+| **MCQ12** | S6 | P5 | How many trips does each route run on a weekday? | | Route | Trip, Service Calendar | D1 | ✔ `162/165` routes (`98.2%`, Monday pattern); median `20`, max `191` (line 8 in Trento); `3` routes not active on Mondays. |
 | **MCQ13** | S6 | P5 | Which stops are served by only one route? | | Stop, Route | Trip, Stop Time | D1 | ✔ `1,942` of `3,973` stops (`48.9%`). |
 | **MCQ14** | S6 | P5 | Which stops have no service on Sundays? | | Stop | Trip, Stop Time, Service Calendar | D1 | ✔ `1,531` of `3,973` stops (`38.5%`; weekly pattern only — `4,925` `calendar_dates` rows excluded, D-15). |
 

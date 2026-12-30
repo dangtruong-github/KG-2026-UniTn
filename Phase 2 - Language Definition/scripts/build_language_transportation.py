@@ -1,19 +1,24 @@
 """Build the Phase 2 language artefacts from one term list (single source of truth).
 
-Outputs (in the Phase 2 folder):
-  Language_Resource_Table.csv   one row per term, with its UKC concept or custom concept
+Outputs (in languages/transportation/):
+  Language_Resource_Table.csv   one row per term, with its UKC concept and its WordNet synset
   TT_Language.ttl               domain language as OWL (Turtle), to open in Protege
 
-UKC concept ids were looked up on 2026-12-08 with the UKC search API used by
-https://ukc.datascientia.eu/concept  (GET /api/synsets/search/<word>/1, English).
-The id written as UKC-<n> is the UKC "conceptId" (same format as the lecture examples, e.g. Virus = UKC-6543).
-Custom concepts (not found in UKC) get the project id TTKG26-<nn> and point to a UKC parent concept.
+Every concept has two ids (D-26, same columns as the Territory part, so the two tables can be merged):
+  - ConceptID: the UKC "conceptId" written UKC-<n> (https://ukc.datascientia.eu/concept), looked up on 2026-12-08
+    and found again on 2026-12-30;
+  - OEWN SynsetID: the Open English WordNet synset written oewn-<synset> (https://en-word.net/, CC-BY 4.0),
+    matched on 2026-12-30 by comparing word and gloss (exactly one match for every UKC concept).
+Custom concepts (not found in either resource) get the project id TTKG26-<nn> and point to a parent concept.
 
 Scope: Transportation part only (D-21). The Territory terms (Municipality, HealthFacility, Hospital, CareType
 and their properties) were handed over to the teammate; their custom ids TTKG26-02, -07, -08, -09, -10, -15, -18
 are left to the Territory part, so the numbering has gaps on purpose (no id clash when the KGs are merged).
 
-Run:  .venv/Scripts/python "Phase 2 - Language Definition/scripts/build_language.py"
+has_name, has_identifier, has_latitude and has_longitude are also used by the Territory part: their entry in the
+TTL has to stay identical in both parts.
+
+Run:  .venv/Scripts/python "Phase 2 - Language Definition/scripts/build_language_transportation.py"
 """
 import csv
 from pathlib import Path
@@ -23,6 +28,7 @@ DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
 OUT_DIR = DEFAULT_BASE_DIR / "languages" / "transportation"
 BASE = "http://knowdive.disi.unitn.it/etype#"
 UKC_SEARCH = "https://ukc.datascientia.eu/api/synsets/search/{}/1"
+OEWN_LINK = "https://en-word.net/view/synset/{}"
 
 # (term, kind, phase-1 name, gloss, concept id, UKC lemma searched / parent, custom?, dataset columns)
 # kind: E = etype, O = object property, D = data property
@@ -87,7 +93,7 @@ TERMS = [
      "UKC-73035", "thursday", False, "calendar.thursday"),
     ("has_friday", "D", "(monday … sunday)", "the sixth day of the week; the fifth working day",
      "UKC-73036", "friday", False, "calendar.friday"),
-    ("has_saturday", "D", "saturday", "the seventh and last day of the week",
+    ("has_saturday", "D", "saturday", "the seventh and last day of the week; observed as the Sabbath by Jews and some Christians",
      "UKC-73037", "saturday", False, "calendar.saturday"),
     ("has_sunday", "D", "sunday", "first day of the week; observed as a day of rest and worship by most Christians",
      "UKC-73031", "sunday", False, "calendar.sunday"),
@@ -97,10 +103,41 @@ TERMS = [
      "TTKG26-17", "parent UKC-73014 date", True, "calendar.end_date"),
 ]
 
+# UKC lemma used in TERMS -> (WordNet synset, ILI id, WordNet word)
+OEWN_MAP = {
+    "accessible":            ("oewn-00019169-a", "i90", "accessible"),
+    "arrival time":          ("oewn-15205769-n", "i116987", "arrival time"),
+    "conveyance/transport":  ("oewn-03105141-n", "i52319", "conveyance"),
+    "date":                  ("oewn-15184779-n", "i116879", "date"),
+    "departure time":        ("oewn-15205929-n", "i116988", "departure time"),
+    "destination":           ("oewn-08585406-n", "i82007", "destination"),
+    "direction":             ("oewn-13849639-n", "i109570", "direction"),
+    "event":                 ("oewn-00029677-n", "i35586", "event"),
+    "friday":                ("oewn-15189510-n", "i116904", "Friday"),
+    "identifier":            ("oewn-07285306-n", "i74891", "identifier"),
+    "journey":               ("oewn-00307252-n", "i37014", "journey"),
+    "latitude":              ("oewn-08613087-n", "i82148", "latitude"),
+    "longitude":             ("oewn-08614224-n", "i82155", "longitude"),
+    "monday":                ("oewn-15189026-n", "i116900", "Monday"),
+    "name":                  ("oewn-06344646-n", "i69761", "name"),
+    "saturday":              ("oewn-15189617-n", "i116905", "Saturday"),
+    "schedule":              ("oewn-06507319-n", "i70591", "schedule"),
+    "sequence":              ("oewn-08476263-n", "i81509", "sequence"),
+    "stop":                  ("oewn-08674524-n", "i82458", "stop"),
+    "sunday":                ("oewn-15188844-n", "i116899", "Sunday"),
+    "thursday":              ("oewn-15189401-n", "i116903", "Thursday"),
+    "transit line":          ("oewn-04479333-n", "i60479", "transit line"),
+    "tuesday":               ("oewn-15189152-n", "i116901", "Tuesday"),
+    "wednesday":             ("oewn-15189280-n", "i116902", "Wednesday"),
+}
+
 # Parents taken from the course LTLO (Phase 1 - Purpose Definition/Information Gathering/knowledge_resources/LTLO-KG.owl).
 # D-24: Stop is placed under LTLO `transport`, next to LTLO bus_stop / bus_station / railway_station / railway_halt.
+# D-26: has_name is placed under LTLO `name`, as in the Territory part. has_identifier is NOT placed under LTLO `code`:
+# that property is the 4-digit OSM feature-class code, not an identifier of one thing.
 LTLO_NS = "http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#"
 LTLO_PARENTS = {"Stop": ("transport", "A transport related place, such as parking lot, petrol (gas) station, ...")}
+LTLO_DP_PARENTS = {"has_name": ("name", "OSM name data property")}
 
 KIND = {"E": "etype", "O": "object property", "D": "data property"}
 OWL_KIND = {"E": "owl:Class", "O": "owl:ObjectProperty", "D": "owl:DatatypeProperty"}
@@ -121,18 +158,23 @@ def main():
     for term, k, p1, gloss, cid, ref, custom, cols in TERMS:
         lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
         parent = ref.split(" ")[1] if ref.startswith("parent") else cid
+        synset, ili, word = OEWN_MAP[lemma]
+        ltlo = LTLO_PARENTS.get(term) or LTLO_DP_PARENTS.get(term)
         rows.append({
             "Term": term,
             "Kind (etype / object property / data property)": KIND[k],
             "Phase 1 name": p1,
             "Gloss": gloss,
-            "Parent concept in LTLO / UKC": (f"LTLO {LTLO_PARENTS[term][0]}; " if term in LTLO_PARENTS else "")
+            "Parent concept in LTLO / UKC": (f"LTLO {ltlo[0]}; " if ltlo else "")
                                             + (parent if custom else f"{cid} ({lemma})"),
             "ConceptID": cid,
             "Source link": UKC_SEARCH.format(lemma.split("/")[0].replace(" ", "%20")),
+            "OEWN SynsetID": f"parent {synset} ({word})" if custom else f"{synset} ({word})",
+            "OEWN ILI": ili,
+            "OEWN Source link": OEWN_LINK.format(synset[len("oewn-"):]),
             "Custom (new) term?": "yes" if custom else "no",
             "Dataset columns": cols,
-            "Verified by": "Claude via UKC API 2026-12-08 (team to re-check)",
+            "Verified by": "Team (2026-12-31); ids found with the UKC API and the en-word.net API (2026-12-30)",
         })
     with open(OUT_DIR / "Language_Resource_Table.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -147,7 +189,7 @@ def main():
         "",
         f"<{BASE[:-1]}> a owl:Ontology ;",
         '    rdfs:label "Territory and Transportation KG - Transportation part - domain language (LTLO subset)"@en ;',
-        '    rdfs:comment "Phase 2 output: language terms aligned to the UKC and to the course LTLO (LTLO-KG.owl). '
+        '    rdfs:comment "Phase 2 output: language terms aligned to the UKC, the Open English WordNet and the course LTLO (LTLO-KG.owl). '
         'Custom concepts use TTKG26-nn ids."@en .',
         "",
     ]
@@ -155,16 +197,26 @@ def main():
         ttl += [f"ltlo:{name} a owl:Class ;",
                 f'    rdfs:label "{name}"@en ;',
                 f'    rdfs:comment "{gloss} (course LTLO-KG.owl)"@en .', ""]
+    for name, gloss in sorted(set(LTLO_DP_PARENTS.values())):
+        ttl += [f"ltlo:{name} a owl:DatatypeProperty ;",
+                f'    rdfs:label "{name}"@en ;',
+                f'    rdfs:comment "{gloss} (course LTLO-KG.owl)"@en .', ""]
     for term, k, _, gloss, cid, ref, custom, _ in TERMS:
         g = gloss.replace('"', '\\"')
-        extra = f"; parent {ref.split(' ')[1]}" if custom else ""
+        lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
+        synset, _, word = OEWN_MAP[lemma]
+        extra = (f"; UKC parent {ref.split(' ')[1]}; OEWN parent {synset} [{word}]" if custom
+                 else f"; OEWN {synset} [{word}]")
         lines = [f":{term} a {OWL_KIND[k]} ;"]
         if term in LTLO_PARENTS:
             extra += f"; LTLO parent {LTLO_PARENTS[term][0]}"
             lines.append(f"    rdfs:subClassOf ltlo:{LTLO_PARENTS[term][0]} ;")
+        if term in LTLO_DP_PARENTS:
+            extra += f"; LTLO parent {LTLO_DP_PARENTS[term][0]}"
+            lines.append(f"    rdfs:subPropertyOf ltlo:{LTLO_DP_PARENTS[term][0]} ;")
         ttl += lines + [f'    rdfs:label "{label(term)}"@en ;',
                         f'    rdfs:comment "{g} ({cid}{extra})"@en .', ""]
-    (OUT_DIR / "TT_Language.ttl").write_text("\n".join(ttl), encoding="utf-8")
+    (OUT_DIR / "TT_Language.ttl").write_text("\n".join(ttl), encoding="utf-8", newline="\n")
 
     n = {k: sum(1 for t in TERMS if t[1] == k) for k in "EOD"}
     c = {k: sum(1 for t in TERMS if t[1] == k and t[6]) for k in "EOD"}

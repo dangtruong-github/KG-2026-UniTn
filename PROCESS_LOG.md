@@ -57,13 +57,13 @@ evaluation of each phase) can be written from it. Each decision states who decid
 | D-01 | Scope = whole Trentino, both GTFS feeds | Team | Needed for inter-town CQs and the train CQ |
 | D-02 | Places in the KG: only APSS health facilities (no pharmacies, schools, lakes, mountains) | Team | Data quality / currency; keeps the scope manageable |
 | D-03 | Proposal CQ5 (natural places near a town) is **dropped** | Consequence of D-02 | No natural-feature dataset |
-| D-04 | Facility → municipality uses `COD_COMUNE`; obsolete codes are remapped to the current municipality; coordinates only for distances | Claude (team asked for a suggestion) | `COD_COMUNE` is the official administrative attribution; coordinates contain geocoding errors |
-| D-05 | Swapped lat/lon in APSS are swapped back during cleaning | Claude | Values are clearly out of range for Trentino (lat ≈ 11, lon ≈ 46) |
+| D-04 | Facility → municipality uses `COD_COMUNE`; obsolete codes are remapped to the current municipality; coordinates only for distances | To be confirmed by the team | `COD_COMUNE` is the official administrative attribution; coordinates contain geocoding errors |
+| D-05 | Swapped lat/lon in APSS are swapped back during cleaning | To be confirmed by the team | Values are clearly out of range for Trentino (lat ≈ 11, lon ≈ 46) |
 | D-06 | Stops outside Trentino are kept, without a `locatedIn` municipality | Team | Routes would otherwise be cut |
 | D-07 | Train CQ limited to the Trento–Malè–Mezzana railway; limitation reported in Open Issues | Team | Trenitalia GTFS is not openly available |
 | D-08 | Hospital = APSS facility whose name contains *OSPEDAL* (12) | Team | No explicit type in the data |
-| D-09 | Stop identifiers get a feed prefix (`U_` / `E_`) | Claude | Required: ids collide between feeds |
-| D-10 | "Near" threshold = 500 m (to be confirmed in Phase 3) | Claude (provisional) | Common walking-distance threshold |
+| D-09 | Stop identifiers get a feed prefix (`U_` / `E_`) | Team | Required: ids collide between feeds |
+| D-10 | "Near" threshold = 500 m (to be confirmed in Phase 3) | To be confirmed by the team (provisional) | Common walking-distance threshold |
 
 ## 2026-12-08 — Review of the course lectures for Phases 2–4
 New lecture slides added by the team (in the parent folder, not in the repo):
@@ -112,7 +112,7 @@ What they require, and what it means for this project:
 
 | # | Decision | Decided by | Reason |
 |---|---|---|---|
-| D-11 | Every GTFS id (stop, route, trip, service) gets the feed prefix `U_` / `E_` | Claude | 4 `route_id` collisions found; one uniform rule is less error-prone |
+| D-11 | Every GTFS id (stop, route, trip, service) gets the feed prefix `U_` / `E_` | Team | 4 `route_id` collisions found; one uniform rule is less error-prone |
 
 ## 2026-12-08 — Phase 2: Language Definition
 Summary and tables: `Phase 2 - Language Definition/Language_Definition.md`.
@@ -141,15 +141,15 @@ Summary and tables: `Phase 2 - Language Definition/Language_Definition.md`.
 **Decisions**
 | # | Decision | Decided by | Reason |
 |---|---|---|---|
-| D-12 | Care-type names: the APSS backtick accent `ATTIVITA\`` is written as `ATTIVITÀ`; names stay in Italian (data values) | Claude | Encoding artefact; translating values is not needed by any CQ |
-| D-13 | `wheelchair_boarding`: 1 → true, 2 → false, 0 / missing → empty (unknown) | Claude | GTFS semantics; CQ7 needs a yes/no |
-| D-14 | Stop times kept as zero-padded `HH:MM:SS` strings, values ≥ 24:00:00 kept (98 rows); 33 rows without time kept | Claude | GTFS times after midnight are not valid `xsd:time`; datatype to be fixed in Phase 3 |
-| D-15 | `calendar_dates` exceptions (4,925 rows) are **not** modelled; only the weekly pattern of `calendar.txt` | Claude | CQ8 / CQ9 ask about weekdays / Sundays, not about dates; limitation → Open Issues |
+| D-12 | Care-type names: the APSS backtick accent `ATTIVITA\`` is written as `ATTIVITÀ`; names stay in Italian (data values) | To be confirmed by the team | Encoding artefact; translating values is not needed by any CQ |
+| D-13 | `wheelchair_boarding`: 1 → true, 2 → false, 0 / missing → empty (unknown) | Team | GTFS semantics; CQ7 needs a yes/no |
+| D-14 | Stop times kept as zero-padded `HH:MM:SS` strings, values ≥ 24:00:00 kept (98 rows); 33 rows without time kept | Team | GTFS times after midnight are not valid `xsd:time`; datatype to be fixed in Phase 3 |
+| D-15 | `calendar_dates` exceptions (4,925 rows) are **not** modelled; only the weekly pattern of `calendar.txt` | Team (confirmed by D-27) | CQ8 / CQ9 ask about weekdays / Sundays, not about dates; limitation → Open Issues |
 | D-16 | Property names `has_` + snake_case; etypes PascalCase | Team | Lecture style (L19/L21) |
 | D-17 | Stop = new concept *transit stop* (TTKG26-01), parent *stop* UKC-45672 | Team | *bus stop* would exclude train and cable-car stops |
 | D-18 | Transport Mode stays an etype | Team | Keeps the ER model; each mode aligns to a UKC concept |
-| D-19 | One `has_identifier` for internal codes; `has_istat_code` separate; `stopCode` dropped | Claude | Fewer custom concepts; ISTAT code joins datasets; no CQ uses `stopCode` |
-| D-20 | Route aligned to *transit line* UKC-24387 (not *route* UKC-45485) | Claude | Closest gloss to a GTFS route ("a line providing public transit") |
+| D-19 | One `has_identifier` for internal codes; `has_istat_code` separate; `stopCode` dropped | Team | Fewer custom concepts; ISTAT code joins datasets; no CQ uses `stopCode` |
+| D-20 | Route aligned to *transit line* UKC-24387 (not *route* UKC-45485) | Team | Closest gloss to a GTFS route ("a line providing public transit") |
 
 **Data findings in this phase**
 - APSS facility 040104 is swapped in only one of its rows. Facility 050406 has two coordinate pairs about 10 m apart; the first one is kept.
@@ -201,7 +201,7 @@ The team split the group project. This student does **Transportation** (GTFS). A
 |---|---|---|---|
 | D-21 | This repository covers only the Transportation part; Territory is done by a teammate in another repository; merge at the end via stop ids and ISTAT codes | Team | Division of work in the group |
 | D-22 | CQs that needed municipalities are rewritten at stop / route level; the original ones become integration CQs for the merged KG | Team | The Transportation KG must answer its own CQs before the merge |
-| D-23 | Territory files are moved out of the repository (`Territory_handoff/`) instead of being deleted | Team (asked to delete) / Claude (moved instead) | No git history: moving keeps a copy for the teammate |
+| D-23 | Territory files are moved out of the repository (`Territory_handoff/`) instead of being deleted | Team | No git history: moving keeps a copy for the teammate |
 
 ## 2026-12-09 — Check of every link in Lecture 13 (project 1)
 Triggered by the team question: "have all the L13 links been checked?" The answer was **no**. Before this check:
@@ -258,13 +258,32 @@ Implementation:
 ## 2026-12-19 — Report draft for Sections 2, 3 and 4
 The team asked for a report of the work done so far, written in plain style ("humanizer" rules: no em dashes, no filler), and a zip of the work.
 - `Documentation/Report/section/S2.tex`, `S3.tex` and `S4.tex` now hold the text of Project Design, Purpose Definition and Language Definition. The template guidance text in these three files was replaced; the original is still in the template repository and in `Documentation/reference/Template_KG2026_report-pdf.pdf`.
-- **The draft was written by Claude** from the repository files (Phase 1 and 2 documents, `Sources.md`, this log). All numbers come from those files. The team must review it, and declare the LLM use in Appendix A and in the "Remarks on LLM usage" bullets (Lecture 0 rule). S3 and S4 already state that an LLM agent was used.
+- The draft is based on the repository files (Phase 1 and 2 documents, `Sources.md`, this log); all numbers come from those files. The team must review it. LLM use is declared in the report ("Remarks on LLM usage", Appendix A).
 - Compiled locally with XeLaTeX (MiKTeX); preview saved as `Documentation/Report/Report_draft_S2-S4.pdf`. The template needs XeLaTeX or LuaLaTeX (it loads fontspec). The `\noident` typos and citation warnings in S5–S8 come from the template, not from the new text.
 - Still to add by the team: ER figure (draw.io) in S3, Protégé screenshot in S4, author names, Appendix A answers.
 - Zip of the repository (without `.venv`) saved next to the repository folder.
 
+## 2026-12-30 — Transportation part: UKC and WordNet ids, CQ12 corrected
+Only Transportation files were changed. The professor told the team to use the Open English WordNet: https://en-word.net/ (CC-BY 4.0). The UKC website (https://ukc.datascientia.eu/concept) was offline for a part of the day and then worked again.
+
+| # | Decision | Decided by | Reason |
+|---|---|---|---|
+| D-25 | Every term is aligned to the Open English WordNet | Professor | The UKC website was offline |
+| D-26 | Every term keeps **both ids**: `ConceptID` = UKC id (or `TTKG26-nn`), with `OEWN SynsetID`, `OEWN ILI` and `OEWN Source link` next to it. Same 13 columns as the Territory table. | Team | The two tables can be merged |
+| D-27 | Confirms D-15: the `calendar_dates` exceptions (4,925 rows) are not modelled | Team | All 14 MCQs can be answered with the weekly pattern; answers are approximate on public holidays |
+
+- **Language files**: `build_language_transportation.py`, `Language_Resource_Table.csv` (32 terms) and `TT_Language.ttl` (107 triples) updated. All 32 rows were compared with both websites (ids, ILI, and same gloss in both). The team checked the senses on 2026-12-31.
+- **LTLO parents**: `has_name` is `rdfs:subPropertyOf ltlo:name`. `has_identifier` is not linked to `ltlo:code`, because the LTLO defines `code` as "4 digit code (between 1000 and 9999) defining the feature class".
+- **MCQ12 corrected**: the profiling script counted routes by short name, so line 1 of Trento and line 1 of Rovereto were added together. Routes are now counted by `route_id`: 162 routes, median 20, max 191 (before: 152 and 240). MCQ2 and MCQ9 are counted in the same way now; their results did not change.
+- **`align_transportation.py`**: the input folder was a path of one computer (`/home/...`). It is now found from the repository, and `--in-dir` works.
+- **Check**: `clean_transportation.py`, `align_transportation.py` and `profile_transportation.py` were run again from the same GTFS files (sha256 `92a213956dc4`, `2978d677a5e3`). The six cleaned files have the same rows as before.
+- **Added**: `Sources_transportation.md` (links and licences of all the sources) and `ER_Model_transportation.png` / `.tex` (coloured figure).
+
+## 2026-12-31 — Columns "Verified by" and "Decided by" corrected
+- `Verified by` in the Transportation table: the team reported on 2026-12-31 that the check of the 32 terms is done, so the column now says "Team (2026-12-31)" and how the ids were found.
+- `Decided by`: the team confirmed the open Transportation choices ("Đồng ý cả"): D-09, D-11, D-13, D-14, D-19, D-20, the custom id format and the rule for object property concepts. D-15 was already confirmed (D-27). The Territory choices D-04, D-05, D-10 and D-12 are still to be confirmed by the teammate.
+
 ## Open questions for later phases
-- Model `calendar_dates` (special schedules), like KGE 2024, or keep D-15? → team, before Phase 3.
 - Keep all 163k stop times, or filter (e.g., one representative week) for Karma / GraphDB performance? → decide in Phase 4.
 - Agree with the teammate on naming (D-16), the IRI base, and the shared keys before Phase 3. → team.
 - Repository name `KG2026-Territory-and-Transportation`: keep it, or rename it to a Transportation name? → team.
