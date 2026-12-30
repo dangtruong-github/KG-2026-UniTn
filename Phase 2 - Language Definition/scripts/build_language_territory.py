@@ -6,7 +6,8 @@ Outputs (in languages/territory/):
 
 Reuses the custom IDs reserved by build_language_transportation.py:
   TTKG26-02, TTKG26-07, TTKG26-08, TTKG26-09, TTKG26-10, TTKG26-15, TTKG26-18
-(plus TTKG26-20+ for additional territory-specific terms not yet assigned).
+(plus TTKG26-20..TTKG26-36 for territory-specific terms; cross-check against
+build_language_transportation.py to confirm no collisions).
 
 Shared UKC IDs (UKC-2, UKC-38423, UKC-45423, UKC-45429) are reused from the
 Transportation script. Remaining UKC lookups are marked "UKC-TODO" until verified.
@@ -15,6 +16,7 @@ Run:
   python3 scripts/build_language_territory.py
 """
 import csv
+from collections import Counter
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent.parent
@@ -49,16 +51,18 @@ TERMS = [
      "TTKG26-23", "parent UKC-TODO population", True, "T2 demo_istat_posas_2025_comuni.zip"),
 
     # ---------------- object properties ----------------
+    # Distinct custom IDs (TTKG26-32..36) avoid duplicating the corresponding etype IDs.
+    # Cross-check against build_language_transportation.py before finalizing.
     ("has_municipality", "O", "locatedIn", "the municipality in which a health facility is located",
-     "TTKG26-02", "parent UKC-TODO municipality", True, "T3/T4/T5 istatCode"),
+     "TTKG26-32", "parent UKC-TODO municipality", True, "T3/T4/T5 istatCode"),
     ("has_contact_information", "O", "hasContact", "contact details associated with a health facility",
-     "TTKG26-20", "parent UKC-TODO contact", True, "contact_information.facilityId"),
+     "TTKG26-33", "parent UKC-TODO contact", True, "contact_information.facilityId"),
     ("has_care_service", "O", "hasService", "specialized care service offered by a care structure",
-     "TTKG26-21", "parent UKC-TODO service", True, "t5_facility_care_services.csv"),
+     "TTKG26-34", "parent UKC-TODO service", True, "t5_facility_care_services.csv"),
     ("has_capacity_statistics", "O", "hasCapacity", "annual capacity metrics recorded for a care structure",
-     "TTKG26-22", "parent UKC-TODO statistic", True, "t5_capacity_statistics.facilityId"),
+     "TTKG26-35", "parent UKC-TODO statistic", True, "t5_capacity_statistics.facilityId"),
     ("has_population_statistics", "O", "hasPopulation", "annual demographic metrics recorded for a municipality",
-     "TTKG26-23", "parent UKC-TODO population", True, "t2_population_statistics.istatCode"),
+     "TTKG26-36", "parent UKC-TODO population", True, "t2_population_statistics.istatCode"),
 
     # ---------------- data properties ----------------
     ("has_identifier", "D", "facilityId / istatCode", "a symbol that establishes the identity of the one bearing it",
@@ -82,13 +86,13 @@ TERMS = [
     ("has_website", "D", "website", "the official website URL of a facility",
      "UKC-TODO", "website", False, "website"),
     ("has_vat_id", "D", "vatId", "the Italian fiscal VAT identifier (Partita IVA) of a facility",
-     "TTKG26-15", "parent UKC-TODO identifier", True, "vatId"),
+     "TTKG26-15", "parent UKC-38423 identifier", True, "vatId"),
     ("has_care_type", "D", "careType", "the care setting classification (residential, semi-residential, etc.)",
      "TTKG26-18", "parent UKC-TODO type", True, "careType"),
     ("has_management_type", "D", "managementTypeCode", "the administrative management model (direct public, non-direct, private, classified)",
      "TTKG26-24", "parent UKC-TODO management", True, "managementTypeCode"),
     ("has_asl_code", "D", "aslCode", "the local health authority (ASL/APSS) identifier code",
-     "TTKG26-25", "parent UKC-TODO identifier", True, "aslCode"),
+     "TTKG26-25", "parent UKC-38423 identifier", True, "aslCode"),
     ("has_dispensary_type", "D", "dispensaryType", "the category of dispensary (ordinary pharmacy, dispensary, parapharmacy, etc.)",
      "TTKG26-26", "parent UKC-TODO type", True, "dispensaryType; dispensaryCategory"),
     ("has_area_km2", "D", "areaKm2", "the surface area of a municipality in square kilometers",
@@ -109,9 +113,47 @@ TERMS = [
      "UKC-TODO", "year", False, "referenceYear"),
 ]
 
-# Placeholders for course LTLO parents (left blank/minimal until LTLO-KG.owl classes are confirmed).
+# Course LTLO parents verified from test.log (LTLO-KG.owl).
+# Shared (local_name, gloss) tuples ensure set(...values()) declares each ltlo: term once.
 LTLO_NS = "http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#"
-LTLO_PARENTS: dict[str, tuple[str, str]] = {}
+
+_LTLO_CODE = ("code", "OSM generic identifier/code data property")
+_LTLO_TYPE = ("type", "OSM generic type/category data property")
+
+# Dispensary and RehabilitationStructure inherit ltlo:health via :HealthFacility
+LTLO_PARENTS: dict[str, tuple[str, str]] = {
+    "Municipality": (
+        "places",
+        "OSM place category; parent of city, county, town, village, hamlet, locality, region, suburb, etc.",
+    ),
+    "HealthFacility": (
+        "health",
+        "OSM health point of interest; parent of clinic, dentist, doctors, hospital, pharmacy, veterinary",
+    ),
+    "Hospital": ("hospital", "OSM hospital point of interest under health"),
+    "CareStructure": ("nursing_home", "OSM nursing home point of interest under public"),
+}
+
+# Hierarchy among referenced LTLO-KG.owl stub classes
+LTLO_SUBCLASS_OF: dict[str, str] = {
+    "hospital": "health",
+}
+
+LTLO_DP_PARENTS: dict[str, tuple[str, str]] = {
+    "has_name": ("name", "OSM name data property"),
+    "has_resident_population": ("population", "OSM population data property"),
+    "has_identifier": _LTLO_CODE,
+    "has_vat_id": _LTLO_CODE,
+    "has_asl_code": _LTLO_CODE,
+    "has_care_type": _LTLO_TYPE,
+    "has_management_type": _LTLO_TYPE,
+    "has_dispensary_type": _LTLO_TYPE,
+}
+
+# Exact rdfs:label overrides where LTLO-KG.owl differs from the local name
+LTLO_LABELS: dict[str, str] = {
+    "places": "place",
+}
 
 # Subclass hierarchy within Territory
 SUBCLASS_OF = {
@@ -141,17 +183,25 @@ def main() -> None:
     for term, k, p1, gloss, cid, ref, custom, cols in TERMS:
         lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
         parent = ref.split(" ")[1] if ref.startswith("parent") else cid
-        verified = (
-            "Reused from Transportation script (UKC API 2026-12-08)"
-            if cid.startswith("UKC-") and cid != "UKC-TODO"
-            else "Pending UKC API verification"
-        )
+        ltlo_ref = LTLO_PARENTS.get(term) or LTLO_DP_PARENTS.get(term)
+        if ltlo_ref:
+            ltlo_str = f"LTLO {ltlo_ref[0]}; "
+        elif term in SUBCLASS_OF and SUBCLASS_OF[term] in LTLO_PARENTS:
+            ltlo_str = f"LTLO {LTLO_PARENTS[SUBCLASS_OF[term]][0]} (via {SUBCLASS_OF[term]}); "
+        else:
+            ltlo_str = ""
+        if cid.startswith("UKC-") and cid != "UKC-TODO":
+            verified = "Reused from Transportation script (UKC API 2026-12-08)"
+        elif custom and parent.startswith("UKC-") and parent != "UKC-TODO":
+            verified = f"Parent {parent} reused from Transportation script (UKC API 2026-12-08)"
+        else:
+            verified = "Pending UKC API verification"
         rows.append({
             "Term": term,
             "Kind (etype / object property / data property)": KIND[k],
             "Phase 1 name": p1,
             "Gloss": gloss,
-            "Parent concept in LTLO / UKC": (f"LTLO {LTLO_PARENTS[term][0]}; " if term in LTLO_PARENTS else "")
+            "Parent concept in LTLO / UKC": ltlo_str
                                             + (parent if custom else f"{cid} ({lemma})"),
             "ConceptID": cid,
             "Source link": UKC_SEARCH.format(lemma.split("/")[0].replace(" ", "%20")),
@@ -174,15 +224,28 @@ def main() -> None:
         "",
         f"<{BASE[:-1]}> a owl:Ontology ;",
         '    rdfs:label "Territory and Transportation KG - Territory part - domain language (LTLO subset)"@en ;',
-        '    rdfs:comment "Phase 2 output: language terms aligned to UKC (pending full verification). '
+        '    rdfs:comment "Phase 2 output: language terms aligned to UKC (pending full verification) and LTLO-KG.owl. '
         'Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .',
         "",
     ]
     for name, gloss in sorted(set(LTLO_PARENTS.values())):
+        lg = gloss.replace('"', '\\"')
+        ltlo_label = LTLO_LABELS.get(name, name)
+        lines = [f"ltlo:{name} a owl:Class ;"]
+        if name in LTLO_SUBCLASS_OF:
+            lines.append(f"    rdfs:subClassOf ltlo:{LTLO_SUBCLASS_OF[name]} ;")
+        ttl += lines + [
+            f'    rdfs:label "{ltlo_label}"@en ;',
+            f'    rdfs:comment "{lg} (course LTLO-KG.owl)"@en .',
+            "",
+        ]
+    for name, gloss in sorted(set(LTLO_DP_PARENTS.values())):
+        lg = gloss.replace('"', '\\"')
+        ltlo_label = LTLO_LABELS.get(name, name)
         ttl += [
-            f"ltlo:{name} a owl:Class ;",
-            f'    rdfs:label "{name}"@en ;',
-            f'    rdfs:comment "{gloss} (course LTLO-KG.owl)"@en .',
+            f"ltlo:{name} a owl:DatatypeProperty ;",
+            f'    rdfs:label "{ltlo_label}"@en ;',
+            f'    rdfs:comment "{lg} (course LTLO-KG.owl)"@en .',
             "",
         ]
     for term, k, _, gloss, cid, ref, custom, _ in TERMS:
@@ -194,23 +257,47 @@ def main() -> None:
         if term in LTLO_PARENTS:
             extra += f"; LTLO parent {LTLO_PARENTS[term][0]}"
             lines.append(f"    rdfs:subClassOf ltlo:{LTLO_PARENTS[term][0]} ;")
+        if term in LTLO_DP_PARENTS:
+            extra += f"; LTLO parent {LTLO_DP_PARENTS[term][0]}"
+            lines.append(f"    rdfs:subPropertyOf ltlo:{LTLO_DP_PARENTS[term][0]} ;")
         ttl += lines + [
             f'    rdfs:label "{label(term)}"@en ;',
             f'    rdfs:comment "{g} ({cid}{extra})"@en .',
             "",
         ]
 
+    ttl_text = "\n".join(ttl)
     ttl_path = OUT_DIR / "TT_Language.ttl"
-    ttl_path.write_text("\n".join(ttl), encoding="utf-8")
+    ttl_path.write_text(ttl_text, encoding="utf-8")
+
+    # Sanity checks
+    id_counts = Counter(t[4] for t in TERMS if t[4] != "UKC-TODO")
+    dups = {cid: cnt for cid, cnt in id_counts.items() if cnt > 1}
+    term_kinds = {t[0]: t[1] for t in TERMS}
+    assert all(term_kinds[t] == "E" for t in LTLO_PARENTS), "Non-etype in LTLO_PARENTS"
+    assert all(term_kinds[t] == "D" for t in LTLO_DP_PARENTS), "Non-DP in LTLO_DP_PARENTS"
+
+    try:
+        import rdflib
+        g = rdflib.Graph()
+        g.parse(data=ttl_text, format="turtle")
+        ttl_check = f"rdflib OK ({len(g)} triples)"
+    except ImportError:
+        ttl_check = "rdflib not installed (validate in Protege)"
 
     n = {k: sum(1 for t in TERMS if t[1] == k) for k in "EOD"}
     c = {k: sum(1 for t in TERMS if t[1] == k and t[6]) for k in "EOD"}
+    pending = sum(1 for r in rows if r["Verified by"] == "Pending UKC API verification")
     print(
         f"Wrote {csv_path.name} and {ttl_path.name} to {OUT_DIR}\n"
         f"terms: {len(TERMS)}  etypes {n['E']} (custom {c['E']}), object props {n['O']} (custom {c['O']}), "
-        f"data props {n['D']} (custom {c['D']})"
+        f"data props {n['D']} (custom {c['D']})\n"
+        f"LTLO links: {len(LTLO_PARENTS)} classes, {len(LTLO_DP_PARENTS)} data properties | "
+        f"duplicate ConceptIDs: {dups or 'none'} | pending UKC rows: {pending}\n"
+        f"Turtle validation: {ttl_check}"
     )
 
 
 if __name__ == "__main__":
     main()
+    

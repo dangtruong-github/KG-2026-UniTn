@@ -5,20 +5,56 @@
 
 <http://knowdive.disi.unitn.it/etype> a owl:Ontology ;
     rdfs:label "Territory and Transportation KG - Territory part - domain language (LTLO subset)"@en ;
-    rdfs:comment "Phase 2 output: language terms aligned to UKC (pending full verification). Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .
+    rdfs:comment "Phase 2 output: language terms aligned to UKC (pending full verification) and LTLO-KG.owl. Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .
+
+ltlo:health a owl:Class ;
+    rdfs:label "health"@en ;
+    rdfs:comment "OSM health point of interest; parent of clinic, dentist, doctors, hospital, pharmacy, veterinary (course LTLO-KG.owl)"@en .
+
+ltlo:hospital a owl:Class ;
+    rdfs:subClassOf ltlo:health ;
+    rdfs:label "hospital"@en ;
+    rdfs:comment "OSM hospital point of interest under health (course LTLO-KG.owl)"@en .
+
+ltlo:nursing_home a owl:Class ;
+    rdfs:label "nursing_home"@en ;
+    rdfs:comment "OSM nursing home point of interest under public (course LTLO-KG.owl)"@en .
+
+ltlo:places a owl:Class ;
+    rdfs:label "place"@en ;
+    rdfs:comment "OSM place category; parent of city, county, town, village, hamlet, locality, region, suburb, etc. (course LTLO-KG.owl)"@en .
+
+ltlo:code a owl:DatatypeProperty ;
+    rdfs:label "code"@en ;
+    rdfs:comment "OSM generic identifier/code data property (course LTLO-KG.owl)"@en .
+
+ltlo:name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "OSM name data property (course LTLO-KG.owl)"@en .
+
+ltlo:population a owl:DatatypeProperty ;
+    rdfs:label "population"@en ;
+    rdfs:comment "OSM population data property (course LTLO-KG.owl)"@en .
+
+ltlo:type a owl:DatatypeProperty ;
+    rdfs:label "type"@en ;
+    rdfs:comment "OSM generic type/category data property (course LTLO-KG.owl)"@en .
 
 :Municipality a owl:Class ;
+    rdfs:subClassOf ltlo:places ;
     rdfs:label "municipality"@en ;
-    rdfs:comment "an administrative division of Trentino with a defined territorial boundary (TTKG26-02; parent UKC-TODO)"@en .
+    rdfs:comment "an administrative division of Trentino with a defined territorial boundary (TTKG26-02; parent UKC-TODO; LTLO parent places)"@en .
 
 :HealthFacility a owl:Class ;
+    rdfs:subClassOf ltlo:health ;
     rdfs:label "health facility"@en ;
-    rdfs:comment "any physical location providing healthcare or pharmaceutical services (TTKG26-07; parent UKC-TODO)"@en .
+    rdfs:comment "any physical location providing healthcare or pharmaceutical services (TTKG26-07; parent UKC-TODO; LTLO parent health)"@en .
 
 :Hospital a owl:Class ;
     rdfs:subClassOf :HealthFacility ;
+    rdfs:subClassOf ltlo:hospital ;
     rdfs:label "hospital"@en ;
-    rdfs:comment "a healthcare facility providing comprehensive medical and inpatient care (UKC-TODO)"@en .
+    rdfs:comment "a healthcare facility providing comprehensive medical and inpatient care (UKC-TODO; LTLO parent hospital)"@en .
 
 :Dispensary a owl:Class ;
     rdfs:subClassOf :HealthFacility ;
@@ -27,8 +63,9 @@
 
 :CareStructure a owl:Class ;
     rdfs:subClassOf :HealthFacility ;
+    rdfs:subClassOf ltlo:nursing_home ;
     rdfs:label "care structure"@en ;
-    rdfs:comment "a residential or semi-residential facility providing long-term or specialized care (TTKG26-09; parent UKC-TODO)"@en .
+    rdfs:comment "a residential or semi-residential facility providing long-term or specialized care (TTKG26-09; parent UKC-TODO; LTLO parent nursing_home)"@en .
 
 :RehabilitationStructure a owl:Class ;
     rdfs:subClassOf :HealthFacility ;
@@ -53,31 +90,33 @@
 
 :has_municipality a owl:ObjectProperty ;
     rdfs:label "has municipality"@en ;
-    rdfs:comment "the municipality in which a health facility is located (TTKG26-02; parent UKC-TODO)"@en .
+    rdfs:comment "the municipality in which a health facility is located (TTKG26-32; parent UKC-TODO)"@en .
 
 :has_contact_information a owl:ObjectProperty ;
     rdfs:label "has contact information"@en ;
-    rdfs:comment "contact details associated with a health facility (TTKG26-20; parent UKC-TODO)"@en .
+    rdfs:comment "contact details associated with a health facility (TTKG26-33; parent UKC-TODO)"@en .
 
 :has_care_service a owl:ObjectProperty ;
     rdfs:label "has care service"@en ;
-    rdfs:comment "specialized care service offered by a care structure (TTKG26-21; parent UKC-TODO)"@en .
+    rdfs:comment "specialized care service offered by a care structure (TTKG26-34; parent UKC-TODO)"@en .
 
 :has_capacity_statistics a owl:ObjectProperty ;
     rdfs:label "has capacity statistics"@en ;
-    rdfs:comment "annual capacity metrics recorded for a care structure (TTKG26-22; parent UKC-TODO)"@en .
+    rdfs:comment "annual capacity metrics recorded for a care structure (TTKG26-35; parent UKC-TODO)"@en .
 
 :has_population_statistics a owl:ObjectProperty ;
     rdfs:label "has population statistics"@en ;
-    rdfs:comment "annual demographic metrics recorded for a municipality (TTKG26-23; parent UKC-TODO)"@en .
+    rdfs:comment "annual demographic metrics recorded for a municipality (TTKG26-36; parent UKC-TODO)"@en .
 
 :has_identifier a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:code ;
     rdfs:label "has identifier"@en ;
-    rdfs:comment "a symbol that establishes the identity of the one bearing it (UKC-38423)"@en .
+    rdfs:comment "a symbol that establishes the identity of the one bearing it (UKC-38423; LTLO parent code)"@en .
 
 :has_name a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:name ;
     rdfs:label "has name"@en ;
-    rdfs:comment "a language unit by which a person or thing is known (UKC-2)"@en .
+    rdfs:comment "a language unit by which a person or thing is known (UKC-2; LTLO parent name)"@en .
 
 :has_latitude a owl:DatatypeProperty ;
     rdfs:label "has latitude"@en ;
@@ -112,32 +151,38 @@
     rdfs:comment "the official website URL of a facility (UKC-TODO)"@en .
 
 :has_vat_id a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:code ;
     rdfs:label "has vat id"@en ;
-    rdfs:comment "the Italian fiscal VAT identifier (Partita IVA) of a facility (TTKG26-15; parent UKC-TODO)"@en .
+    rdfs:comment "the Italian fiscal VAT identifier (Partita IVA) of a facility (TTKG26-15; parent UKC-38423; LTLO parent code)"@en .
 
 :has_care_type a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:type ;
     rdfs:label "has care type"@en ;
-    rdfs:comment "the care setting classification (residential, semi-residential, etc.) (TTKG26-18; parent UKC-TODO)"@en .
+    rdfs:comment "the care setting classification (residential, semi-residential, etc.) (TTKG26-18; parent UKC-TODO; LTLO parent type)"@en .
 
 :has_management_type a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:type ;
     rdfs:label "has management type"@en ;
-    rdfs:comment "the administrative management model (direct public, non-direct, private, classified) (TTKG26-24; parent UKC-TODO)"@en .
+    rdfs:comment "the administrative management model (direct public, non-direct, private, classified) (TTKG26-24; parent UKC-TODO; LTLO parent type)"@en .
 
 :has_asl_code a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:code ;
     rdfs:label "has asl code"@en ;
-    rdfs:comment "the local health authority (ASL/APSS) identifier code (TTKG26-25; parent UKC-TODO)"@en .
+    rdfs:comment "the local health authority (ASL/APSS) identifier code (TTKG26-25; parent UKC-38423; LTLO parent code)"@en .
 
 :has_dispensary_type a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:type ;
     rdfs:label "has dispensary type"@en ;
-    rdfs:comment "the category of dispensary (ordinary pharmacy, dispensary, parapharmacy, etc.) (TTKG26-26; parent UKC-TODO)"@en .
+    rdfs:comment "the category of dispensary (ordinary pharmacy, dispensary, parapharmacy, etc.) (TTKG26-26; parent UKC-TODO; LTLO parent type)"@en .
 
 :has_area_km2 a owl:DatatypeProperty ;
     rdfs:label "has area km2"@en ;
     rdfs:comment "the surface area of a municipality in square kilometers (UKC-TODO)"@en .
 
 :has_resident_population a owl:DatatypeProperty ;
+    rdfs:subPropertyOf ltlo:population ;
     rdfs:label "has resident population"@en ;
-    rdfs:comment "total number of residents in a municipality for a reference year (UKC-TODO)"@en .
+    rdfs:comment "total number of residents in a municipality for a reference year (UKC-TODO; LTLO parent population)"@en .
 
 :has_num_beds a owl:DatatypeProperty ;
     rdfs:label "has num beds"@en ;
