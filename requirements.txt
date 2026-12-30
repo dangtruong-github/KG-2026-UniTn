@@ -3,3 +3,4 @@ openpyxl
 pandas
 rdflib
 shapely
+wn
