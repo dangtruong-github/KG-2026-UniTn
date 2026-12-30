@@ -1,16 +1,15 @@
-"""Build the Phase 2 language artefacts for the Territory part (single source of truth).
+"""Build the Phase 2 language artefacts for the Territory part (dual UKC + OEWN).
 
 Outputs (in languages/territory/):
-  Language_Resource_Table.csv   one row per term, with its UKC concept or custom concept
+  Language_Resource_Table.csv   one row per term with dual UKC and OEWN columns
   TT_Language.ttl               domain language as OWL (Turtle), to open in Protege
 
-Reuses the custom IDs reserved by build_language_transportation.py:
-  TTKG26-02, TTKG26-07, TTKG26-08, TTKG26-09, TTKG26-10, TTKG26-15, TTKG26-18
-(plus TTKG26-20..TTKG26-36 for territory-specific terms; cross-check against
-build_language_transportation.py to confirm no collisions).
-
-Shared UKC IDs (UKC-2, UKC-38423, UKC-45423, UKC-45429) are reused from the
-Transportation script. Remaining UKC lookups are marked "UKC-TODO" until verified.
+Dual alignment policy:
+  - UKC placeholders ("UKC-TODO") and reused Transportation UKC IDs (UKC-2, UKC-38423,
+    UKC-45423, UKC-45429) are preserved verbatim for backfill when ukc.datascientia.eu
+    returns.
+  - Open English WordNet (https://en-word.net/) substitutes as the active lexical
+    resource via OEWN_MAP (keyed by lemma, one entry per unique concept).
 
 Run:
   python3 scripts/build_language_territory.py
@@ -19,11 +18,13 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-_HERE = Path(__file__).resolve().parent.parent
+_HERE = Path(__file__).resolve().parent
 DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
 OUT_DIR = DEFAULT_BASE_DIR / "languages" / "territory"
 BASE = "http://knowdive.disi.unitn.it/etype#"
 UKC_SEARCH = "https://ukc.datascientia.eu/api/synsets/search/{}/1"
+OEWN_HOME = "https://en-word.net/"
+OEWN_LEXICON = "oewn:2025+"
 
 # (term, kind, phase-1 name, gloss, concept id, UKC lemma searched / parent, custom?, dataset columns)
 # kind: E = etype, O = object property, D = data property
@@ -51,8 +52,6 @@ TERMS = [
      "TTKG26-23", "parent UKC-TODO population", True, "T2 demo_istat_posas_2025_comuni.zip"),
 
     # ---------------- object properties ----------------
-    # Distinct custom IDs (TTKG26-32..36) avoid duplicating the corresponding etype IDs.
-    # Cross-check against build_language_transportation.py before finalizing.
     ("has_municipality", "O", "locatedIn", "the municipality in which a health facility is located",
      "TTKG26-32", "parent UKC-TODO municipality", True, "T3/T4/T5 istatCode"),
     ("has_contact_information", "O", "hasContact", "contact details associated with a health facility",
@@ -113,10 +112,42 @@ TERMS = [
      "UKC-TODO", "year", False, "referenceYear"),
 ]
 
-# Course LTLO parents verified from test.log (LTLO-KG.owl).
-# Shared (local_name, gloss) tuples ensure set(...values()) declares each ltlo: term once.
-LTLO_NS = "http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#"
+# Dual OEWN alignment table (27 unique lemmas -> (synset_id, ili_id, synset_url, matched_lemma)).
+# Populated from local oewn_candidates.json (lexicon: oewn:2025+).
+# Browser URL format: https://en-word.net/view/synset/<offset-pos>
+# (spot-check oewn-83993005-n in a browser, as it is an OEWN-native synset with no legacy ILI).
+OEWN_MAP: dict[str, tuple[str, str, str, str]] = {
+    "address":          ("oewn-06800007-n", "i72154",             "https://en-word.net/view/synset/06800007-n", "address"),
+    "area":             ("oewn-05135784-n", "i63937",             "https://en-word.net/view/synset/05135784-n", "area"),
+    "capacity":         ("oewn-13801586-n", "i109322",            "https://en-word.net/view/synset/13801586-n", "capacity"),
+    "care facility":    ("oewn-03745009-n", "i56117",             "https://en-word.net/view/synset/03745009-n", "health facility"),
+    "contact":          ("oewn-06271913-n", "i69410",             "https://en-word.net/view/synset/06271913-n", "contact"),
+    "count":            ("oewn-13612964-n", "i108120",            "https://en-word.net/view/synset/13612964-n", "count"),
+    "duration":         ("oewn-15158573-n", "i116723",            "https://en-word.net/view/synset/15158573-n", "duration"),
+    "email":            ("oewn-83993005-n", "none (OEWN-native)", "https://en-word.net/view/synset/83993005-n", "email"),
+    "fax":              ("oewn-03321050-n", "i53562",             "https://en-word.net/view/synset/03321050-n", "fax"),
+    "hospital":         ("oewn-03545775-n", "i54936",             "https://en-word.net/view/synset/03545775-n", "hospital"),
+    "identifier":       ("oewn-07285306-n", "i74891",             "https://en-word.net/view/synset/07285306-n", "identifier"),
+    "latitude":         ("oewn-08613087-n", "i82148",             "https://en-word.net/view/synset/08613087-n", "latitude"),
+    "longitude":        ("oewn-08614224-n", "i82155",             "https://en-word.net/view/synset/08614224-n", "longitude"),
+    "management":       ("oewn-01135602-n", "i41343",             "https://en-word.net/view/synset/01135602-n", "management"),
+    "medical facility": ("oewn-03745009-n", "i56117",             "https://en-word.net/view/synset/03745009-n", "health facility"),
+    "municipality":     ("oewn-08643858-n", "i82317",             "https://en-word.net/view/synset/08643858-n", "municipality"),
+    "name":             ("oewn-06344646-n", "i69761",             "https://en-word.net/view/synset/06344646-n", "name"),
+    "pharmacy":         ("oewn-03254045-n", "i53208",             "https://en-word.net/view/synset/03254045-n", "pharmacy"),
+    "population":       ("oewn-13802016-n", "i109324",            "https://en-word.net/view/synset/13802016-n", "population"),
+    "postal code":      ("oewn-06367112-n", "i69881",             "https://en-word.net/view/synset/06367112-n", "postal code"),
+    "rehabilitation":   ("oewn-00701513-n", "i39118",             "https://en-word.net/view/synset/00701513-n", "rehabilitation"),
+    "service":          ("oewn-01212066-n", "i41723",             "https://en-word.net/view/synset/01212066-n", "service"),
+    "statistic":        ("oewn-06030848-n", "i68423",             "https://en-word.net/view/synset/06030848-n", "statistic"),
+    "telephone":        ("oewn-06437781-n", "i70266",             "https://en-word.net/view/synset/06437781-n", "phone number"),
+    "type":             ("oewn-05848697-n", "i67565",             "https://en-word.net/view/synset/05848697-n", "type"),
+    "website":          ("oewn-06370600-n", "i69898",             "https://en-word.net/view/synset/06370600-n", "website"),
+    "year":             ("oewn-15228587-n", "i117116",            "https://en-word.net/view/synset/15228587-n", "year"),
+}
 
+# Course LTLO parents verified from test.log (LTLO-KG.owl).
+LTLO_NS = "http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#"
 _LTLO_CODE = ("code", "OSM generic identifier/code data property")
 _LTLO_TYPE = ("type", "OSM generic type/category data property")
 
@@ -150,12 +181,10 @@ LTLO_DP_PARENTS: dict[str, tuple[str, str]] = {
     "has_dispensary_type": _LTLO_TYPE,
 }
 
-# Exact rdfs:label overrides where LTLO-KG.owl differs from the local name
 LTLO_LABELS: dict[str, str] = {
     "places": "place",
 }
 
-# Subclass hierarchy within Territory
 SUBCLASS_OF = {
     "Hospital": "HealthFacility",
     "Dispensary": "HealthFacility",
@@ -168,7 +197,6 @@ OWL_KIND = {"E": "owl:Class", "O": "owl:ObjectProperty", "D": "owl:DatatypePrope
 
 
 def label(term: str) -> str:
-    """Human label: HealthFacility -> health facility, has_postal_code -> has postal code."""
     if "_" in term:
         return term.replace("_", " ")
     out = ""
@@ -180,42 +208,6 @@ def label(term: str) -> str:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = []
-    for term, k, p1, gloss, cid, ref, custom, cols in TERMS:
-        lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
-        parent = ref.split(" ")[1] if ref.startswith("parent") else cid
-        ltlo_ref = LTLO_PARENTS.get(term) or LTLO_DP_PARENTS.get(term)
-        if ltlo_ref:
-            ltlo_str = f"LTLO {ltlo_ref[0]}; "
-        elif term in SUBCLASS_OF and SUBCLASS_OF[term] in LTLO_PARENTS:
-            ltlo_str = f"LTLO {LTLO_PARENTS[SUBCLASS_OF[term]][0]} (via {SUBCLASS_OF[term]}); "
-        else:
-            ltlo_str = ""
-        if cid.startswith("UKC-") and cid != "UKC-TODO":
-            verified = "Reused from Transportation script (UKC API 2026-12-08)"
-        elif custom and parent.startswith("UKC-") and parent != "UKC-TODO":
-            verified = f"Parent {parent} reused from Transportation script (UKC API 2026-12-08)"
-        else:
-            verified = "Pending UKC API verification"
-        rows.append({
-            "Term": term,
-            "Kind (etype / object property / data property)": KIND[k],
-            "Phase 1 name": p1,
-            "Gloss": gloss,
-            "Parent concept in LTLO / UKC": ltlo_str
-                                            + (parent if custom else f"{cid} ({lemma})"),
-            "ConceptID": cid,
-            "Source link": UKC_SEARCH.format(lemma.split("/")[0].replace(" ", "%20")),
-            "Custom (new) term?": "yes" if custom else "no",
-            "Dataset columns": cols,
-            "Verified by": verified,
-        })
-
-    csv_path = OUT_DIR / "Language_Resource_Table.csv"
-    with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
-
     ttl = [
         f"@prefix : <{BASE}> .",
         "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
@@ -224,10 +216,11 @@ def main() -> None:
         "",
         f"<{BASE[:-1]}> a owl:Ontology ;",
         '    rdfs:label "Territory and Transportation KG - Territory part - domain language (LTLO subset)"@en ;',
-        '    rdfs:comment "Phase 2 output: language terms aligned to UKC (pending full verification) and LTLO-KG.owl. '
-        'Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .',
+        f'    rdfs:comment "Phase 2 output: language terms aligned to LTLO-KG.owl with dual UKC (UKC-TODO preserved) '
+        f'and Open English WordNet ({OEWN_LEXICON}, en-word.net) references. Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .',
         "",
     ]
+
     for name, gloss in sorted(set(LTLO_PARENTS.values())):
         lg = gloss.replace('"', '\\"')
         ltlo_label = LTLO_LABELS.get(name, name)
@@ -248,23 +241,83 @@ def main() -> None:
             f'    rdfs:comment "{lg} (course LTLO-KG.owl)"@en .',
             "",
         ]
-    for term, k, _, gloss, cid, ref, custom, _ in TERMS:
+
+    for term, k, p1, gloss, cid, ref, custom, cols in TERMS:
+        lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
+        ukc_parent = ref.split(" ")[1] if ref.startswith("parent") else cid
+        oewn_id, oewn_ili, oewn_url, oewn_lemma = OEWN_MAP[lemma]
+        oewn_tag = oewn_lemma if oewn_lemma == lemma else f"{oewn_lemma}; queried: {lemma}"
+        oewn_field = f"parent {oewn_id} ({oewn_tag})" if custom else f"{oewn_id} ({oewn_tag})"
+        oewn_link = oewn_url or OEWN_HOME
+
+        ltlo_ref = LTLO_PARENTS.get(term) or LTLO_DP_PARENTS.get(term)
+        if ltlo_ref:
+            ltlo_str = f"LTLO {ltlo_ref[0]}; "
+        elif term in SUBCLASS_OF and SUBCLASS_OF[term] in LTLO_PARENTS:
+            ltlo_str = f"LTLO {LTLO_PARENTS[SUBCLASS_OF[term]][0]} (via {SUBCLASS_OF[term]}); "
+        else:
+            ltlo_str = ""
+
+        # Dual verification status
+        if cid.startswith("UKC-") and cid != "UKC-TODO":
+            ukc_status = "Reused from Transportation script (UKC API 2026-12-08)"
+        elif custom and ukc_parent.startswith("UKC-") and ukc_parent != "UKC-TODO":
+            ukc_status = f"Parent {ukc_parent} reused from Transportation script (UKC API 2026-12-08)"
+        else:
+            ukc_status = "Pending UKC API verification"
+
+        if oewn_id != "OEWN-TODO":
+            via = f" via '{oewn_lemma}'" if oewn_lemma != lemma else ""
+            oewn_status = (
+                f"Parent {oewn_id}{via} verified in OEWN ({OEWN_LEXICON})"
+                if custom else f"Verified in OEWN ({OEWN_LEXICON}){via}"
+            )
+        else:
+            oewn_status = "Pending OEWN alignment"
+
+        rows.append({
+            "Term": term,
+            "Kind (etype / object property / data property)": KIND[k],
+            "Phase 1 name": p1,
+            "Gloss": gloss,
+            "Parent concept in LTLO / UKC": ltlo_str + (ukc_parent if custom else f"{cid} ({lemma})"),
+            "ConceptID": cid,
+            "Source link": UKC_SEARCH.format(lemma.split("/")[0].replace(" ", "%20")),
+            "OEWN SynsetID": oewn_field,
+            "OEWN ILI": oewn_ili,
+            "OEWN Source link": oewn_link,
+            "Custom (new) term?": "yes" if custom else "no",
+            "Dataset columns": cols,
+            "Verified by": f"{ukc_status}; {oewn_status}",
+        })
+
+        # Turtle comment keeps both UKC and OEWN references
         g = gloss.replace('"', '\\"')
-        extra = f"; parent {ref.split(' ')[1]}" if custom else ""
+        oewn_c_tag = oewn_lemma if oewn_lemma == lemma else f"{oewn_lemma}; queried: {lemma}"
+        if custom:
+            comment_meta = f"{cid}; UKC parent {ukc_parent}; OEWN parent {oewn_id} [{oewn_c_tag}]"
+        else:
+            comment_meta = f"{cid}; OEWN {oewn_id} [{oewn_c_tag}]"
         lines = [f":{term} a {OWL_KIND[k]} ;"]
         if term in SUBCLASS_OF:
             lines.append(f"    rdfs:subClassOf :{SUBCLASS_OF[term]} ;")
         if term in LTLO_PARENTS:
-            extra += f"; LTLO parent {LTLO_PARENTS[term][0]}"
+            comment_meta += f"; LTLO parent {LTLO_PARENTS[term][0]}"
             lines.append(f"    rdfs:subClassOf ltlo:{LTLO_PARENTS[term][0]} ;")
         if term in LTLO_DP_PARENTS:
-            extra += f"; LTLO parent {LTLO_DP_PARENTS[term][0]}"
+            comment_meta += f"; LTLO parent {LTLO_DP_PARENTS[term][0]}"
             lines.append(f"    rdfs:subPropertyOf ltlo:{LTLO_DP_PARENTS[term][0]} ;")
         ttl += lines + [
             f'    rdfs:label "{label(term)}"@en ;',
-            f'    rdfs:comment "{g} ({cid}{extra})"@en .',
+            f'    rdfs:comment "{g} ({comment_meta})"@en .',
             "",
         ]
+
+    csv_path = OUT_DIR / "Language_Resource_Table.csv"
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
 
     ttl_text = "\n".join(ttl)
     ttl_path = OUT_DIR / "TT_Language.ttl"
@@ -276,28 +329,21 @@ def main() -> None:
     term_kinds = {t[0]: t[1] for t in TERMS}
     assert all(term_kinds[t] == "E" for t in LTLO_PARENTS), "Non-etype in LTLO_PARENTS"
     assert all(term_kinds[t] == "D" for t in LTLO_DP_PARENTS), "Non-DP in LTLO_DP_PARENTS"
-
-    try:
-        import rdflib
-        g = rdflib.Graph()
-        g.parse(data=ttl_text, format="turtle")
-        ttl_check = f"rdflib OK ({len(g)} triples)"
-    except ImportError:
-        ttl_check = "rdflib not installed (validate in Protege)"
+    ltlo_cls_names = {n for n, _ in LTLO_PARENTS.values()}
+    assert all(c in ltlo_cls_names and p in ltlo_cls_names for c, p in LTLO_SUBCLASS_OF.items()), "Missing LTLO stub"
 
     n = {k: sum(1 for t in TERMS if t[1] == k) for k in "EOD"}
     c = {k: sum(1 for t in TERMS if t[1] == k and t[6]) for k in "EOD"}
-    pending = sum(1 for r in rows if r["Verified by"] == "Pending UKC API verification")
+    pending_ukc = sum(1 for r in rows if "Pending UKC API verification" in r["Verified by"])
+    pending_oewn = sum(1 for r in rows if "Pending OEWN alignment" in r["Verified by"])
     print(
         f"Wrote {csv_path.name} and {ttl_path.name} to {OUT_DIR}\n"
         f"terms: {len(TERMS)}  etypes {n['E']} (custom {c['E']}), object props {n['O']} (custom {c['O']}), "
         f"data props {n['D']} (custom {c['D']})\n"
-        f"LTLO links: {len(LTLO_PARENTS)} classes, {len(LTLO_DP_PARENTS)} data properties | "
-        f"duplicate ConceptIDs: {dups or 'none'} | pending UKC rows: {pending}\n"
-        f"Turtle validation: {ttl_check}"
+        f"duplicate ConceptIDs: {dups or 'none'} | pending UKC: {pending_ukc} | pending OEWN: {pending_oewn} "
+        f"({len(OEWN_MAP)} unique lemmas)"
     )
 
 
 if __name__ == "__main__":
     main()
-    

@@ -26,3 +26,37 @@ In this directory you have store all the material considered and created for the
 - [x] Rename GTFS columns to the language terms (e.g. `route_short_name` → `short_name`, `trip_headsign` → `headsign`)
 - [x] Apply cleaning decisions D-04, D-05, D-09, D-11 (remap obsolete ISTAT codes, swap lat/lon back, prefix GTFS ids)
 - [x] Rename ER relations to the `has_` style (`belongsTo` → `has_route`, ...)
+
+
+
+.
+├── info.md
+├── languages/
+│   ├── Language_Definition.md            # [NEW] Unified alignment decisions & failure rationales
+│   ├── Language_Resource_Table.csv       # [NEW] Unified table (ConceptID, Word-en, Gloss-en)
+│   ├── TT_Language_Teleontology.owl      # [NEW] Unified LTLO built/exported in Protégé (.owl)
+│   ├── figures/                          # [NEW] Hierarchy screenshots / ontology diagram
+│   │   ├── class_hierarchy.png
+│   │   ├── object_property_hierarchy.png
+│   │   └── data_property_hierarchy.png
+│   ├── territory/
+│   │   ├── Language_Definition.md        # [NEW] Matches transportation/
+│   │   ├── Language_Resource_Table.csv
+│   │   ├── TT_Language.owl               # [NEW] Optional per-domain .owl export
+│   │   └── TT_Language.ttl
+│   └── transportation/
+│       ├── Language_Definition.md
+│       ├── Language_Resource_Table.csv
+│       ├── TT_Language.owl               # [NEW] Optional per-domain .owl export
+│       └── TT_Language.ttl
+├── evaluation/
+│   ├── language_evaluation.md            # [NEW] Qualitative eval + Init/Final/Aligned tables
+│   └── metadata_evaluation.md            # [NEW] Evaluation for the parallel metadata track
+├── metadata/
+│   └── metadata_specification.md         # [NEW] Phase 2 parallel metadata (or .json/.csv)
+└── scripts/
+    ├── align_territory.py
+    ├── align_transportation.py
+    ├── build_language_territory.py
+    ├── build_language_transportation.py
+    └── merge_language_teleontology.py    # [OPTIONAL] Merges domain outputs prior to Protégé
