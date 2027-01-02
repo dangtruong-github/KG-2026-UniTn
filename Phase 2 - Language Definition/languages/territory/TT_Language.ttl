@@ -120,11 +120,11 @@ ltlo:type a owl:DatatypeProperty ;
 
 :has_latitude a owl:DatatypeProperty ;
     rdfs:label "has latitude"@en ;
-    rdfs:comment "the angular distance north or south of the equator (UKC-45423 [latitude]; OEWN oewn-08613087-n [latitude])"@en .
+    rdfs:comment "the angular distance between an imaginary line around a heavenly body parallel to its equator and the equator itself (UKC-45423 [latitude]; OEWN oewn-08613087-n [latitude])"@en .
 
 :has_longitude a owl:DatatypeProperty ;
     rdfs:label "has longitude"@en ;
-    rdfs:comment "the angular distance east or west of the prime meridian (UKC-45429 [longitude]; OEWN oewn-08614224-n [longitude])"@en .
+    rdfs:comment "the angular distance between a point on any meridian and the prime meridian at Greenwich (UKC-45429 [longitude]; OEWN oewn-08614224-n [longitude])"@en .
 
 :has_address a owl:DatatypeProperty ;
     rdfs:label "has address"@en ;

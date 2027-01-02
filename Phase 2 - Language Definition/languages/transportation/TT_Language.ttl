@@ -42,23 +42,23 @@ ltlo:name a owl:DatatypeProperty ;
 
 :has_transport_mode a owl:ObjectProperty ;
     rdfs:label "has transport mode"@en ;
-    rdfs:comment "the transport mode used on a route (TTKG26-03; UKC parent UKC-16402; OEWN parent oewn-03105141-n [conveyance])"@en .
+    rdfs:comment "the transport mode used on a route (TTKG26-37; UKC parent UKC-16402; OEWN parent oewn-03105141-n [conveyance])"@en .
 
 :has_route a owl:ObjectProperty ;
     rdfs:label "has route"@en ;
-    rdfs:comment "the route a trip runs on (UKC-24387; OEWN oewn-04479333-n [transit line])"@en .
+    rdfs:comment "the route a trip runs on (TTKG26-38; UKC parent UKC-24387; OEWN parent oewn-04479333-n [transit line])"@en .
 
 :has_service_calendar a owl:ObjectProperty ;
     rdfs:label "has service calendar"@en ;
-    rdfs:comment "the service calendar that says on which days a trip runs (TTKG26-06; UKC parent UKC-34204; OEWN parent oewn-06507319-n [schedule])"@en .
+    rdfs:comment "the service calendar that says on which days a trip runs (TTKG26-39; UKC parent UKC-34204; OEWN parent oewn-06507319-n [schedule])"@en .
 
 :has_trip a owl:ObjectProperty ;
     rdfs:label "has trip"@en ;
-    rdfs:comment "the trip a stop time belongs to (TTKG26-04; UKC parent UKC-1474; OEWN parent oewn-00307252-n [journey])"@en .
+    rdfs:comment "the trip a stop time belongs to (TTKG26-40; UKC parent UKC-1474; OEWN parent oewn-00307252-n [journey])"@en .
 
 :has_stop a owl:ObjectProperty ;
     rdfs:label "has stop"@en ;
-    rdfs:comment "the stop where a stop time takes place (TTKG26-01; UKC parent UKC-45672; OEWN parent oewn-08674524-n [stop])"@en .
+    rdfs:comment "the stop where a stop time takes place (TTKG26-41; UKC parent UKC-45672; OEWN parent oewn-08674524-n [stop])"@en .
 
 :has_name a owl:DatatypeProperty ;
     rdfs:subPropertyOf ltlo:name ;

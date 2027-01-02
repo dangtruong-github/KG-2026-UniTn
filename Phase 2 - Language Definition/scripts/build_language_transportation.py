@@ -188,7 +188,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--oewn",
         action=argparse.BooleanOptionalAction,
-        default=True,
+        default=False,
         help="Include or exclude OEWN columns and en-word.net notes in the CSV output (default: --oewn; TTL output is unaffected)",
     )
     return parser.parse_args()
