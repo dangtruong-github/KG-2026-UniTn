@@ -1,0 +1,106 @@
+{
+  "territory_terms": 38,
+  "transportation_terms": 32,
+  "shared_terms": [
+    "has_identifier",
+    "has_latitude",
+    "has_longitude",
+    "has_name"
+  ],
+  "merged_terms": 66,
+  "by_kind": {
+    "E": 16,
+    "O": 10,
+    "D": 40
+  },
+  "custom_by_kind": {
+    "E": 14,
+    "O": 10,
+    "D": 17
+  },
+  "ttkg26_territory": [
+    "TTKG26-02",
+    "TTKG26-07",
+    "TTKG26-08",
+    "TTKG26-09",
+    "TTKG26-10",
+    "TTKG26-15",
+    "TTKG26-18",
+    "TTKG26-20",
+    "TTKG26-21",
+    "TTKG26-22",
+    "TTKG26-23",
+    "TTKG26-24",
+    "TTKG26-25",
+    "TTKG26-26",
+    "TTKG26-27",
+    "TTKG26-28",
+    "TTKG26-29",
+    "TTKG26-30",
+    "TTKG26-31",
+    "TTKG26-32",
+    "TTKG26-33",
+    "TTKG26-34",
+    "TTKG26-35",
+    "TTKG26-36"
+  ],
+  "ttkg26_transportation": [
+    "TTKG26-01",
+    "TTKG26-03",
+    "TTKG26-04",
+    "TTKG26-05",
+    "TTKG26-06",
+    "TTKG26-11",
+    "TTKG26-12",
+    "TTKG26-13",
+    "TTKG26-14",
+    "TTKG26-16",
+    "TTKG26-17",
+    "TTKG26-19",
+    "TTKG26-37",
+    "TTKG26-38",
+    "TTKG26-39",
+    "TTKG26-40",
+    "TTKG26-41"
+  ],
+  "ttkg26_gaps": [],
+  "ltlo_code_policy": "drop-all",
+  "dropped_ltlo_code_terms": [
+    "has_asl_code",
+    "has_identifier",
+    "has_vat_id"
+  ],
+  "ltlo_class_stubs": [
+    "health",
+    "hospital",
+    "nursing_home",
+    "places",
+    "transport"
+  ],
+  "ltlo_dp_stubs": [
+    "name",
+    "population",
+    "type"
+  ],
+  "status": "ok",
+  "strict_ids": true,
+  "prefer_shared": "transportation",
+  "fail_on_warning": false,
+  "errors": [],
+  "warnings": [],
+  "notes": [
+    "[territory] Resolved 32 preserved UKC-TODO placeholder(s) from ukc_mappings.json",
+    "TTKG26 allocation: territory=24 IDs, transportation=17 IDs, combined=41 (01..41), gaps=[]",
+    "Applied --ltlo-code-policy drop-all: dropped ltlo:code on 'has_asl_code'.",
+    "Applied --ltlo-code-policy drop-all: dropped ltlo:code on shared term 'has_identifier' (aligns with D-26).",
+    "Applied --ltlo-code-policy drop-all: dropped ltlo:code on 'has_vat_id'.",
+    "Properties with ltlo:code removed: ['has_asl_code', 'has_identifier', 'has_vat_id']"
+  ],
+  "check_only": false,
+  "outputs": {
+    "estimated_triples": 240,
+    "csv_oewn": true,
+    "module_col": false,
+    "comment_style": "detailed"
+  }
+}

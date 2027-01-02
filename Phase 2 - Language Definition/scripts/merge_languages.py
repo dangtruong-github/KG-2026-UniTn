@@ -23,6 +23,7 @@ Cross-module checks performed before writing:
 Outputs (in OUT_DIR, skipped with `--check-only`):
   Language_Resource_Table.csv   one row per unique merged term (13 cols with --oewn)
   TT_Language.ttl               single owl:Ontology in Turtle (LF line endings)
+  merge_report.json             JSON summary of checks, warnings, and merge counts
 
 Intended repo path: scripts/merge_languages.py
 
@@ -1009,6 +1010,11 @@ def write_outputs(
 
     return csv_path, ttl_path, est_triples
 
+def write_report_json(path: Path, payload: dict[str, Any]) -> Path:
+    resolved = path.resolve()
+    resolved.parent.mkdir(parents=True, exist_ok=True)
+    resolved.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return resolved
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -1098,7 +1104,16 @@ def parse_args() -> argparse.Namespace:
         "--report-json",
         type=Path,
         default=None,
-        help="Optional path to write a JSON summary of checks, warnings, and merge counts",
+        help=(
+            "Path to write merge_report.json "
+            "(default: <out-dir>/merge_report.json; skipped on --check-only or error unless passed)"
+        ),
+    )
+    parser.add_argument(
+        "--no-report-json",
+        action="store_true",
+        default=False,
+        help="Disable writing merge_report.json",
     )
     return parser.parse_args()
 
@@ -1165,25 +1180,40 @@ def main() -> int:
 
     print_report(report, stats)
 
-    payload = {
+    payload: dict[str, Any] = {
         **stats,
+        "status": (
+            "error"
+            if report.errors
+            else ("warning_failed" if (args.fail_on_warning and report.warnings) else "ok")
+        ),
+        "strict_ids": args.strict_ids,
+        "prefer_shared": args.prefer_shared,
+        "fail_on_warning": args.fail_on_warning,
         "errors": report.errors,
         "warnings": report.warnings,
         "notes": report.notes,
         "check_only": args.check_only,
     }
 
-    if report.errors:
+    report_path: Path | None = None
+    if not args.no_report_json:
         if args.report_json is not None:
-            args.report_json.parent.mkdir(parents=True, exist_ok=True)
-            args.report_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+            report_path = args.report_json.resolve()
+        elif not args.check_only and not report.errors:
+            report_path = args.out_dir.resolve() / "merge_report.json"
+
+    if report.errors:
+        if report_path is not None:
+            write_report_json(report_path, payload)
+            print(f"Wrote {report_path}", file=sys.stderr)
         print("\nABORTED: no output files written due to errors above.", file=sys.stderr)
         return 1
 
     if args.check_only:
-        if args.report_json is not None:
-            args.report_json.parent.mkdir(parents=True, exist_ok=True)
-            args.report_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+        if report_path is not None:
+            write_report_json(report_path, payload)
+            print(f"Wrote {report_path}")
         print("\nCHECK PASSED (check-only mode; no files written).")
         return 1 if (args.fail_on_warning and report.warnings) else 0
 
@@ -1204,22 +1234,21 @@ def main() -> int:
         ltlo_code_policy=args.ltlo_code_policy,
     )
     payload["outputs"] = {
-        "csv": str(csv_path),
-        "ttl": str(ttl_path),
         "estimated_triples": est_triples,
         "csv_oewn": args.oewn,
         "module_col": args.module_col,
         "comment_style": args.comment_style,
     }
-    if args.report_json is not None:
-        args.report_json.parent.mkdir(parents=True, exist_ok=True)
-        args.report_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if report_path is not None:
+        write_report_json(report_path, payload)
 
     print(
         f"\nWrote {csv_path.name} ({len(ordered_terms)} rows, OEWN={'included' if args.oewn else 'excluded'}, "
         f"Module col={'yes' if args.module_col else 'no'}) "
         f"and {ttl_path.name} (~{est_triples} triples) to {args.out_dir.resolve()}"
     )
+    if report_path is not None:
+        print(f"Wrote {report_path}")
     return 1 if (args.fail_on_warning and report.warnings) else 0
 
 

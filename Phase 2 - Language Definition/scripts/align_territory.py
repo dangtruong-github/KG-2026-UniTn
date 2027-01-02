@@ -539,7 +539,6 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     in_dir = args.base_dir.parent.parent.parent / "Phase 1 - Purpose Definition/cleaned/territory"
-    in_dir = Path("/home/truongchd/projects/KG-2026-UniTn/Phase 1 - Purpose Definition/cleaned/territory")
     out_dir = args.out_dir or (args.base_dir / "cleaned" / "territory")
     out_dir.mkdir(parents=True, exist_ok=True)
 
