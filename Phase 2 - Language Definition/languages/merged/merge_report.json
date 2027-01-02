@@ -99,7 +99,7 @@
   "check_only": false,
   "outputs": {
     "estimated_triples": 240,
-    "csv_oewn": true,
+    "csv_oewn": false,
     "module_col": false,
     "comment_style": "detailed"
   }

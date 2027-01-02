@@ -21,7 +21,7 @@ Cross-module checks performed before writing:
   7. Duplicate rdfs:label warnings and case-insensitive term name collision errors.
 
 Outputs (in OUT_DIR, skipped with `--check-only`):
-  Language_Resource_Table.csv   one row per unique merged term (13 cols with --oewn)
+  Language_Resource_Table.csv   one row per unique merged term (10 cols default; 13 cols with --oewn)
   TT_Language.ttl               single owl:Ontology in Turtle (LF line endings)
   merge_report.json             JSON summary of checks, warnings, and merge counts
 
@@ -1058,7 +1058,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--oewn",
         action=argparse.BooleanOptionalAction,
-        default=True,
+        default=False,
         help="Include or exclude OEWN columns in merged CSV (default: --oewn)",
     )
     parser.add_argument(
