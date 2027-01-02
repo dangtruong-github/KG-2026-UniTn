@@ -1,0 +1,41 @@
+% ER model of the Transportation part. Source of ER_Model_transportation.png (same content as 06_ER_Model.md).
+% Build: xelatex ER_Model_transportation.tex, then: pdftoppm -r 300 -png -singlefile ER_Model_transportation.pdf ER_Model_transportation
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart,positioning,calc}
+\definecolor{common}{HTML}{2F6DB5}
+\definecolor{core}{HTML}{2E8B57}
+\definecolor{contextual}{HTML}{C0392B}
+\newcommand{\pk}[1]{\underline{#1}}
+\begin{document}
+\begin{tikzpicture}[
+  ent/.style={rectangle split, rectangle split parts=2, draw=#1, line width=0.9pt, rounded corners=2pt,
+              rectangle split part fill={#1,#1!7}, text width=4.7cm, inner sep=5pt, font=\linespread{1.25}\footnotesize},
+  rel/.style={line width=0.8pt, draw=black!75},
+  rname/.style={font=\footnotesize\itshape, inner sep=2pt},
+  card/.style={font=\footnotesize\bfseries, inner sep=2pt}]
+\newcommand{\head}[1]{\textcolor{white}{\textbf{\small #1}}}
+\node[ent=core] (route) {\head{Route}\nodepart{two}\pk{routeId} : string\\shortName : string\\longName : string};
+\node[ent=contextual, right=3.4cm of route] (mode) {\head{Transport Mode}\nodepart{two}\pk{routeTypeCode} : string\\name : string};
+\node[ent=contextual, below=1.9cm of route] (trip) {\head{Trip}\nodepart{two}\pk{tripId} : string\\headsign : string\\directionId : int};
+\node[ent=contextual, right=3.4cm of trip] (cal) {\head{Service Calendar}\nodepart{two}\pk{serviceId} : string\\monday \ldots\ sunday : boolean\\startDate : date\\endDate : date};
+\node[ent=contextual, below=1.9cm of trip] (st) {\head{Stop Time}\nodepart{two}\pk{stopSequence} : int\\arrivalTime : string\\departureTime : string};
+\node[ent=core, right=3.4cm of st] (stop) {\head{Stop}\nodepart{two}\pk{stopId} : string\\name : string\\latitude : float\\longitude : float\\wheelchairBoarding : boolean};
+\draw[rel] (route.east) -- node[rname,above]{has\_transport\_mode} (route.east -| mode.west);
+\node[card,anchor=north west] at (route.east) {0..N}; \node[card,anchor=north east] at (route.east -| mode.west) {1};
+\draw[rel] (trip.north) -- node[rname,right]{has\_route} (route.south);
+\node[card,anchor=south east] at (trip.north) {0..N}; \node[card,anchor=north east] at (route.south) {1};
+\draw[rel] (trip.east) -- node[rname,above]{has\_service\_calendar} (trip.east -| cal.west);
+\node[card,anchor=north west] at (trip.east) {0..N}; \node[card,anchor=north east] at (trip.east -| cal.west) {1};
+\draw[rel] (st.north) -- node[rname,right]{has\_trip} (trip.south);
+\node[card,anchor=south east] at (st.north) {0..N}; \node[card,anchor=north east] at (trip.south) {1};
+\draw[rel] (st.east) -- node[rname,above]{has\_stop} (st.east -| stop.west);
+\node[card,anchor=north west] at (st.east) {0..N}; \node[card,anchor=north east] at (st.east -| stop.west) {1};
+\coordinate (l) at ($(st.south west)+(0,-1.35)$);
+\foreach \c/\t/\x in {common/Common (none in this part)/0, core/Core/5.2, contextual/Contextual/7.4}{
+  \fill[\c] ($(l)+(\x,0)$) rectangle ++(0.38,0.26); \node[anchor=west,font=\footnotesize] at ($(l)+(\x+0.42,0.13)$) {\t};}
+\end{tikzpicture}
+\end{document}

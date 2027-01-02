@@ -17,7 +17,7 @@ CQ8 travel time Cles -> Trento by train: min 60 min, max 77 min
 CQ9 Sunday trips: 1078; routes with Sunday service: 69; routes at 'Trento. Autostaz. Dante' on Sundays: 19
 CQ10 Sunday departures from 'Trento. Autostaz. Dante' after 10:00: 86, first 10:05:00
 CQ11 validity periods: [('20260910', '20261115'), ('20260910', '20261207'), ('20260910', '20261225'), ('20260910', '20270608'), ('20260910', '20270625')] ... (29 distinct)
-CQ12 weekday (Monday-pattern) trips per route: max 1 = 240, median 20, routes 152
+CQ12 weekday (Monday-pattern) trips per route: max 8 (U_404) = 191, median 20, routes 162
 CQ13 stops served by only one route: 1942 of 3973
 CQ14 stops with no Sunday service: 1531
    (calendar_dates exceptions not considered, D-15: 4925 rows)

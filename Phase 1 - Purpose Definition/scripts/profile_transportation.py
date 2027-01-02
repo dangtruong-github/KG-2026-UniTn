@@ -74,8 +74,9 @@ S_CLES_RAIL, S_TRENTO_RAIL = "Cles Ferrovia", "Trento Ftm"
 for name in (S_TRENTO, S_CLES_RAIL, S_TRENTO_RAIL):
     log(f"   stop '{name}' found: {name in set(stops.stop_name)}")
 
-r_at = x[x.stop_name == S_TRENTO].route_short_name.unique()
-log(f"CQ2 routes serving '{S_TRENTO}': {len(r_at)} e.g. {sorted(r_at)[:8]}")
+# Routes are always counted by route_id: different lines can have the same short name (e.g. line 1 in Trento and in Rovereto).
+at = x[x.stop_name == S_TRENTO]
+log(f"CQ2 routes serving '{S_TRENTO}': {at.route_id.nunique()} e.g. {sorted(at.route_short_name.unique())[:8]}")
 
 acc = stops[stops.wheelchair_boarding == "1"]
 r_acc = x[x.wheelchair_boarding == "1"].route_id.nunique()
@@ -110,15 +111,15 @@ log(f"CQ8 travel time Cles -> Trento by train: min {min(dur):.0f} min, max {max(
 
 sun = x[SUNDAY]
 log(f"CQ9 Sunday trips: {sun.trip_id.nunique()}; routes with Sunday service: {sun.route_id.nunique()}; "
-    f"routes at '{S_TRENTO}' on Sundays: {sun[sun.stop_name == S_TRENTO].route_short_name.nunique()}")
+    f"routes at '{S_TRENTO}' on Sundays: {sun[sun.stop_name == S_TRENTO].route_id.nunique()}")
 
 nxt = sun[(sun.stop_name == S_TRENTO) & (sun.departure_time >= "10:00:00")]
 log(f"CQ10 Sunday departures from '{S_TRENTO}' after 10:00: {len(nxt)}, first {nxt.departure_time.min()}")
 
 log(f"CQ11 validity periods: {sorted(set(zip(cal.start_date, cal.end_date)))[:5]} ... ({cal[['start_date', 'end_date']].drop_duplicates().shape[0]} distinct)")
 
-per_route = x[WEEKDAY].groupby("route_short_name").trip_id.nunique().sort_values(ascending=False)
-log(f"CQ12 weekday (Monday-pattern) trips per route: max {per_route.index[0]} = {per_route.iloc[0]}, "
+per_route = x[WEEKDAY].groupby(["route_id", "route_short_name"]).trip_id.nunique().sort_values(ascending=False)
+log(f"CQ12 weekday (Monday-pattern) trips per route: max {per_route.index[0][1]} ({per_route.index[0][0]}) = {per_route.iloc[0]}, "
     f"median {per_route.median():.0f}, routes {len(per_route)}")
 
 n_routes = x.groupby("stop_id").route_id.nunique()
@@ -129,4 +130,4 @@ log(f"CQ14 stops with no Sunday service: {len(no_sun)}")
 log(f"   (calendar_dates exceptions not considered, D-15: "
     f"{sum(len(f['calendar_dates']) for f in feeds.values())} rows)")
 
-(OUT / "profiling_transportation.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(OUT / "profiling_transportation.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

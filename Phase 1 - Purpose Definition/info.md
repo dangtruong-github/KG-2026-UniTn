@@ -9,6 +9,8 @@ In this directory we store all material considered for the **Purpose Definition*
 | `04_Competency_Questions.md` | CQs table (Scenario, Persona, CQ, Common / Core / Contextual entities) |
 | `05_Concept_Identification.csv` | Purpose Formalization sheet (PFsheet): Entities, Properties, Focus |
 | `06_ER_Model.md` | ER model (Common / Core / Contextual) |
+| `ER_Model_transportation.png`, `.tex` | Coloured figure of the Transportation part of the ER model, and its source |
+| `Sources_transportation.md` | Links, licences and known issues of the Transportation dataset and knowledge resources |
 | `knowledge_resources/` | Course KG / KnowDive resources (`LTLO-KG.owl`, `KTLO-KG.owl`, `GTFS.n3`, `time.n3`, `place-schema-org.owl`, `intangible-schema-org.owl`), `SOURCE.md`, and `DOWNLOAD_DATE.txt` |
 | `raw/territory/` | Unmodified Territory datasets (ISTAT, Demo ISTAT, APSS, OSM), `ckan_apss_catalog.json`, `ckan_discovered/`, `download_manifest.json`, and `DOWNLOAD_DATE.txt` |
 | `raw/transportation/` | Unmodified Transportation GTFS archives (`gtfs_urbano.zip`, `gtfs_extraurbano.zip`) and `DOWNLOAD_DATE.txt` |
