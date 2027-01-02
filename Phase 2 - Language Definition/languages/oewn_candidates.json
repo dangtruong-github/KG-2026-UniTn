@@ -1,0 +1,1428 @@
+{
+  "lexicon": "oewn:2025+",
+  "results": {
+    "hospital": {
+      "group": "exact",
+      "total_matches": 2,
+      "candidates": [
+        {
+          "id": "oewn-03545775-n",
+          "ili": "i54936",
+          "lemmas": [
+            "hospital",
+            "infirmary"
+          ],
+          "definition": "a health facility where patients receive treatment",
+          "hypernyms": [
+            "oewn-03745009-n (medical building, health facility, healthcare facility)"
+          ]
+        },
+        {
+          "id": "oewn-08071169-n",
+          "ili": "i79536",
+          "lemmas": [
+            "hospital"
+          ],
+          "definition": "a medical institution where sick or injured people are given medical or surgical care",
+          "hypernyms": [
+            "oewn-08070657-n (medical institution)"
+          ]
+        }
+      ]
+    },
+    "address": {
+      "group": "exact",
+      "total_matches": 8,
+      "candidates": [
+        {
+          "id": "oewn-06367922-n",
+          "ili": "i69884",
+          "lemmas": [
+            "address",
+            "computer address",
+            "reference"
+          ],
+          "definition": "(computer science) the code that identifies where a piece of information is stored",
+          "hypernyms": [
+            "oewn-06367301-n (code, computer code)"
+          ]
+        },
+        {
+          "id": "oewn-08508037-n",
+          "ili": "i81677",
+          "lemmas": [
+            "address"
+          ],
+          "definition": "the place where a person or organization can be found or communicated with",
+          "hypernyms": [
+            "oewn-08596234-n (geographic point, geographical point)"
+          ]
+        },
+        {
+          "id": "oewn-07253354-n",
+          "ili": "i74711",
+          "lemmas": [
+            "address",
+            "speech"
+          ],
+          "definition": "the act of delivering a formal spoken communication to an audience",
+          "hypernyms": [
+            "oewn-07175534-n (speech act)"
+          ]
+        },
+        {
+          "id": "oewn-07081631-n",
+          "ili": "i73820",
+          "lemmas": [
+            "address"
+          ],
+          "definition": "the manner of speaking to another individual",
+          "hypernyms": [
+            "oewn-07085523-n (manner of speaking, speech, delivery)"
+          ]
+        },
+        {
+          "id": "oewn-06807073-n",
+          "ili": "i72187",
+          "lemmas": [
+            "address"
+          ],
+          "definition": "a sign in front of a house or business carrying the conventional form by which its location is described",
+          "hypernyms": [
+            "oewn-06806967-n (street sign)"
+          ]
+        },
+        {
+          "id": "oewn-06800007-n",
+          "ili": "i72154",
+          "lemmas": [
+            "address",
+            "destination",
+            "name and address"
+          ],
+          "definition": "written directions for finding some location; written on letters or packages that are to be delivered to that location",
+          "hypernyms": [
+            "oewn-06799486-n (direction, instruction)"
+          ]
+        },
+        {
+          "id": "oewn-05089855-n",
+          "ili": "i63706",
+          "lemmas": [
+            "address"
+          ],
+          "definition": "the stance assumed by a golfer in preparation for hitting a golf ball",
+          "hypernyms": [
+            "oewn-05089714-n (stance)"
+          ]
+        },
+        {
+          "id": "oewn-04849463-n",
+          "ili": "i62436",
+          "lemmas": [
+            "savoir-faire",
+            "address"
+          ],
+          "definition": "the ability to do or say what is appropriate for the occasion",
+          "hypernyms": [
+            "oewn-04849041-n (tact, tactfulness)"
+          ]
+        }
+      ]
+    },
+    "postal code": {
+      "group": "exact",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-06367112-n",
+          "ili": "i69881",
+          "lemmas": [
+            "ZIP code",
+            "ZIP",
+            "postcode",
+            "postal code"
+          ],
+          "definition": "a code of letters and digits added to a postal address to aid in the sorting of mail",
+          "hypernyms": [
+            "oewn-06365341-n (code)"
+          ]
+        }
+      ]
+    },
+    "telephone": {
+      "group": "exact",
+      "total_matches": 2,
+      "candidates": [
+        {
+          "id": "oewn-04408223-n",
+          "ili": "i60065",
+          "lemmas": [
+            "telephone",
+            "phone",
+            "telephone set"
+          ],
+          "definition": "electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds",
+          "hypernyms": [
+            "oewn-03283159-n (electronic equipment)"
+          ]
+        },
+        {
+          "id": "oewn-06282943-n",
+          "ili": "i69469",
+          "lemmas": [
+            "telephone",
+            "telephony"
+          ],
+          "definition": "transmitting speech at a distance",
+          "hypernyms": [
+            "oewn-06282431-n (telecommunication, telecom)"
+          ]
+        }
+      ]
+    },
+    "fax": {
+      "group": "exact",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-03321050-n",
+          "ili": "i53562",
+          "lemmas": [
+            "facsimile",
+            "facsimile machine",
+            "fax"
+          ],
+          "definition": "duplicator that transmits the copy by wire or radio",
+          "hypernyms": [
+            "oewn-03262289-n (duplicator, copier)"
+          ]
+        }
+      ]
+    },
+    "email": {
+      "group": "exact",
+      "total_matches": 3,
+      "candidates": [
+        {
+          "id": "oewn-06289979-n",
+          "ili": "i69508",
+          "lemmas": [
+            "electronic mail",
+            "e-mail",
+            "email"
+          ],
+          "definition": "(computer science) a system of world-wide electronic communication in which a computer user can compose a message at one terminal that can be regenerated at the recipient's terminal when the recipient logs in",
+          "hypernyms": [
+            "oewn-06289315-n (electronic communication)"
+          ]
+        },
+        {
+          "id": "oewn-82169826-n",
+          "ili": null,
+          "lemmas": [
+            "email message",
+            "e-mail message",
+            "email",
+            "e-mail"
+          ],
+          "definition": "a message sent over the internet via the email system",
+          "hypernyms": [
+            "oewn-06263820-n (message)"
+          ]
+        },
+        {
+          "id": "oewn-83993005-n",
+          "ili": null,
+          "lemmas": [
+            "email address",
+            "e-mail address",
+            "email",
+            "e-mail"
+          ],
+          "definition": "an identifier that a person uses as their identity to communicate on the email system",
+          "hypernyms": [
+            "oewn-06367922-n (address, computer address, reference)"
+          ]
+        }
+      ]
+    },
+    "website": {
+      "group": "exact",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-06370600-n",
+          "ili": "i69898",
+          "lemmas": [
+            "web site",
+            "website",
+            "internet site",
+            "site"
+          ],
+          "definition": "a computer connected to the internet that maintains a series of web pages on the World Wide Web; a computer connected to the internet that maintains a series of web pages on the World Wide Web",
+          "hypernyms": [
+            "oewn-03086983-n (computer, computing machine, computing device)"
+          ]
+        }
+      ]
+    },
+    "area": {
+      "group": "exact",
+      "total_matches": 6,
+      "candidates": [
+        {
+          "id": "oewn-08514304-n",
+          "ili": "i81710",
+          "lemmas": [
+            "area",
+            "country"
+          ],
+          "definition": "a particular geographical region of indefinite boundary (usually serving some special purpose or distinguished by its people or culture or geography)",
+          "hypernyms": [
+            "oewn-08648560-n (region)"
+          ]
+        },
+        {
+          "id": "oewn-05823643-n",
+          "ili": "i67443",
+          "lemmas": [
+            "area"
+          ],
+          "definition": "a subject of study",
+          "hypernyms": [
+            "oewn-05822417-n (topic, subject, issue)"
+          ]
+        },
+        {
+          "id": "oewn-05229188-n",
+          "ili": "i64402",
+          "lemmas": [
+            "area",
+            "region"
+          ],
+          "definition": "a part of an animal that has a special function or is supplied by a given artery or nerve",
+          "hypernyms": [
+            "oewn-05227735-n (body part)"
+          ]
+        },
+        {
+          "id": "oewn-14537641-n",
+          "ili": "i113275",
+          "lemmas": [
+            "sphere",
+            "domain",
+            "area",
+            "orbit",
+            "field",
+            "arena"
+          ],
+          "definition": "a particular environment or walk of life",
+          "hypernyms": [
+            "oewn-13957629-n (environment)"
+          ]
+        },
+        {
+          "id": "oewn-02738693-n",
+          "ili": "i50136",
+          "lemmas": [
+            "area"
+          ],
+          "definition": "a part of a structure having some specific characteristic or function",
+          "hypernyms": [
+            "oewn-04348764-n (structure, construction)"
+          ]
+        },
+        {
+          "id": "oewn-05135784-n",
+          "ili": "i63937",
+          "lemmas": [
+            "area",
+            "expanse",
+            "surface area"
+          ],
+          "definition": "the extent of a 2-dimensional surface enclosed within a boundary",
+          "hypernyms": [
+            "oewn-05130681-n (extent)"
+          ]
+        }
+      ]
+    },
+    "population": {
+      "group": "exact",
+      "total_matches": 5,
+      "candidates": [
+        {
+          "id": "oewn-08196797-n",
+          "ili": "i80126",
+          "lemmas": [
+            "population"
+          ],
+          "definition": "the people who inhabit a territory or state",
+          "hypernyms": [
+            "oewn-07958392-n (people)"
+          ]
+        },
+        {
+          "id": "oewn-08195659-n",
+          "ili": "i80120",
+          "lemmas": [
+            "population"
+          ],
+          "definition": "a group of organisms of the same species inhabiting a given area",
+          "hypernyms": [
+            "oewn-00031563-n (group, grouping)"
+          ]
+        },
+        {
+          "id": "oewn-06035684-n",
+          "ili": "i68447",
+          "lemmas": [
+            "population",
+            "universe"
+          ],
+          "definition": "(statistics) the entire aggregation of items from which samples can be drawn",
+          "hypernyms": [
+            "oewn-07968050-n (collection, aggregation, accumulation)"
+          ]
+        },
+        {
+          "id": "oewn-13802016-n",
+          "ili": "i109324",
+          "lemmas": [
+            "population"
+          ],
+          "definition": "the number of inhabitants (either the total number or the number of a particular race or class) in a given place (country or city etc.)",
+          "hypernyms": [
+            "oewn-13750609-n (integer, whole number)"
+          ]
+        },
+        {
+          "id": "oewn-01260649-n",
+          "ili": "i41997",
+          "lemmas": [
+            "population"
+          ],
+          "definition": "the act of populating (causing to live in a place)",
+          "hypernyms": [
+            "oewn-01254867-n (colonization, colonisation, settlement)"
+          ]
+        }
+      ]
+    },
+    "year": {
+      "group": "exact",
+      "total_matches": 4,
+      "candidates": [
+        {
+          "id": "oewn-15228587-n",
+          "ili": "i117116",
+          "lemmas": [
+            "year",
+            "twelvemonth",
+            "yr"
+          ],
+          "definition": "a period of time containing 365 (or 366) days",
+          "hypernyms": [
+            "oewn-15137796-n (time period, period of time, period)"
+          ]
+        },
+        {
+          "id": "oewn-15229093-n",
+          "ili": "i117118",
+          "lemmas": [
+            "year"
+          ],
+          "definition": "a period of time occupying a regular part of a calendar year that is used for some particular activity",
+          "hypernyms": [
+            "oewn-15137796-n (time period, period of time, period)"
+          ]
+        },
+        {
+          "id": "oewn-15226340-n",
+          "ili": "i117103",
+          "lemmas": [
+            "year"
+          ],
+          "definition": "the period of time that it takes for a planet (as, e.g., Earth or Mars) to make a complete revolution around the sun",
+          "hypernyms": [
+            "oewn-15137796-n (time period, period of time, period)"
+          ]
+        },
+        {
+          "id": "oewn-08255581-n",
+          "ili": "i80414",
+          "lemmas": [
+            "class",
+            "year"
+          ],
+          "definition": "a body of students who graduate together",
+          "hypernyms": [
+            "oewn-07991473-n (gathering, assemblage)"
+          ]
+        }
+      ]
+    },
+    "municipality": {
+      "group": "exact",
+      "total_matches": 2,
+      "candidates": [
+        {
+          "id": "oewn-08643858-n",
+          "ili": "i82317",
+          "lemmas": [
+            "municipality"
+          ],
+          "definition": "an urban district having corporate status and powers of self-government",
+          "hypernyms": [
+            "oewn-08693705-n (urban area, populated area)",
+            "oewn-08508836-n (administrative district, administrative division, territorial division)"
+          ]
+        },
+        {
+          "id": "oewn-08242502-n",
+          "ili": "i80336",
+          "lemmas": [
+            "municipality"
+          ],
+          "definition": "people living in a town or city having local self-government",
+          "hypernyms": [
+            "oewn-07991473-n (gathering, assemblage)"
+          ]
+        }
+      ]
+    },
+    "medical facility": {
+      "group": "exact",
+      "total_matches": 0,
+      "candidates": []
+    },
+    "pharmacy": {
+      "group": "exact",
+      "total_matches": 2,
+      "candidates": [
+        {
+          "id": "oewn-06064831-n",
+          "ili": "i68550",
+          "lemmas": [
+            "pharmacy",
+            "pharmaceutics"
+          ],
+          "definition": "the art and science of preparing and dispensing drugs and medicines",
+          "hypernyms": [
+            "oewn-06052606-n (medicine, medical specialty)"
+          ]
+        },
+        {
+          "id": "oewn-03254045-n",
+          "ili": "i53208",
+          "lemmas": [
+            "drugstore",
+            "apothecary's shop",
+            "chemist's",
+            "chemist's shop",
+            "pharmacy"
+          ],
+          "definition": "a retail shop where medicine and other articles are sold",
+          "hypernyms": [
+            "oewn-04209460-n (shop, store)"
+          ]
+        }
+      ]
+    },
+    "care facility": {
+      "group": "exact",
+      "total_matches": 0,
+      "candidates": []
+    },
+    "rehabilitation": {
+      "group": "exact",
+      "total_matches": 4,
+      "candidates": [
+        {
+          "id": "oewn-00401453-n",
+          "ili": "i37509",
+          "lemmas": [
+            "rehabilitation"
+          ],
+          "definition": "the restoration of someone to a useful place in society",
+          "hypernyms": [
+            "oewn-00269401-n (restoration)"
+          ]
+        },
+        {
+          "id": "oewn-00269862-n",
+          "ili": "i36811",
+          "lemmas": [
+            "reclamation",
+            "renewal",
+            "rehabilitation"
+          ],
+          "definition": "the conversion of wasteland into land suitable for use of habitation or cultivation",
+          "hypernyms": [
+            "oewn-00269401-n (restoration)"
+          ]
+        },
+        {
+          "id": "oewn-01244544-n",
+          "ili": "i41901",
+          "lemmas": [
+            "rehabilitation"
+          ],
+          "definition": "vindication of a person's character and the re-establishment of that person's reputation",
+          "hypernyms": [
+            "oewn-01243896-n (vindication, exoneration)"
+          ]
+        },
+        {
+          "id": "oewn-00701513-n",
+          "ili": "i39118",
+          "lemmas": [
+            "rehabilitation"
+          ],
+          "definition": "the treatment of physical disabilities by massage and electrotherapy and exercises",
+          "hypernyms": [
+            "oewn-00701253-n (physical therapy, physiotherapy, physiatrics)"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "group": "exact",
+      "total_matches": 9,
+      "candidates": [
+        {
+          "id": "oewn-00040035-n",
+          "ili": "i35617",
+          "lemmas": [
+            "contact"
+          ],
+          "definition": "close interaction",
+          "hypernyms": [
+            "oewn-00039759-n (interaction)"
+          ]
+        },
+        {
+          "id": "oewn-00125700-n",
+          "ili": "i36063",
+          "lemmas": [
+            "contact",
+            "physical contact"
+          ],
+          "definition": "the act of touching physically",
+          "hypernyms": [
+            "oewn-00047263-n (touch, touching)"
+          ]
+        },
+        {
+          "id": "oewn-14442914-n",
+          "ili": "i112781",
+          "lemmas": [
+            "contact"
+          ],
+          "definition": "the state or condition of touching or of being in immediate proximity",
+          "hypernyms": [
+            "oewn-14442568-n (connection, link, connectedness)"
+          ]
+        },
+        {
+          "id": "oewn-07353929-n",
+          "ili": "i75260",
+          "lemmas": [
+            "contact",
+            "impinging",
+            "striking"
+          ],
+          "definition": "the physical coming together of two or more things",
+          "hypernyms": [
+            "oewn-07298313-n (happening, occurrence, occurrent)"
+          ]
+        },
+        {
+          "id": "oewn-09979596-n",
+          "ili": "i89195",
+          "lemmas": [
+            "contact"
+          ],
+          "definition": "a person who is in a position to give you special assistance",
+          "hypernyms": [
+            "oewn-10541628-n (representative)"
+          ]
+        },
+        {
+          "id": "oewn-06271913-n",
+          "ili": "i69410",
+          "lemmas": [
+            "liaison",
+            "link",
+            "contact",
+            "inter-group communication"
+          ],
+          "definition": "a channel for communication between groups",
+          "hypernyms": [
+            "oewn-06270774-n (channel, communication channel, line)"
+          ]
+        },
+        {
+          "id": "oewn-03098248-n",
+          "ili": "i52291",
+          "lemmas": [
+            "contact",
+            "tangency"
+          ],
+          "definition": "(electronics) a junction where things (as two electrical conductors) touch or are in physical contact",
+          "hypernyms": [
+            "oewn-03611128-n (junction, conjunction)"
+          ]
+        },
+        {
+          "id": "oewn-07293990-n",
+          "ili": "i74944",
+          "lemmas": [
+            "contact",
+            "touch"
+          ],
+          "definition": "a communicative interaction",
+          "hypernyms": [
+            "oewn-06262268-n (communication, communicating)"
+          ]
+        }
+      ]
+    },
+    "service": {
+      "group": "exact",
+      "total_matches": 15,
+      "candidates": [
+        {
+          "id": "oewn-11313626-n",
+          "ili": "i96878",
+          "lemmas": [
+            "Robert W. Service",
+            "Service",
+            "Robert William Service"
+          ],
+          "definition": "Canadian writer (born in England) who wrote about life in the Yukon Territory (1874-1958)",
+          "hypernyms": [
+            "oewn-10813654-n (writer, author)"
+          ]
+        },
+        {
+          "id": "oewn-00578562-n",
+          "ili": "i38428",
+          "lemmas": [
+            "service"
+          ],
+          "definition": "work done by one person or group that benefits another",
+          "hypernyms": [
+            "oewn-00576778-n (work)"
+          ]
+        },
+        {
+          "id": "oewn-01212066-n",
+          "ili": "i41723",
+          "lemmas": [
+            "service"
+          ],
+          "definition": "an act of help or assistance; something (such as a tool, software or system) used to render said help or assistance",
+          "hypernyms": [
+            "oewn-01210099-n (aid, assist, assistance)"
+          ]
+        },
+        {
+          "id": "oewn-01034072-n",
+          "ili": "i40808",
+          "lemmas": [
+            "service",
+            "religious service",
+            "divine service"
+          ],
+          "definition": "the act of public worship following prescribed rules",
+          "hypernyms": [
+            "oewn-01030024-n (religious ceremony, religious ritual)"
+          ]
+        },
+        {
+          "id": "oewn-08202965-n",
+          "ili": "i80165",
+          "lemmas": [
+            "service"
+          ],
+          "definition": "a company or agency that performs a public service; subject to government regulation",
+          "hypernyms": [
+            "oewn-08074934-n (company)"
+          ]
+        },
+        {
+          "id": "oewn-00585928-n",
+          "ili": "i38469",
+          "lemmas": [
+            "service"
+          ],
+          "definition": "employment in or work for another",
+          "hypernyms": [
+            "oewn-00585404-n (employment, work)"
+          ]
+        },
+        {
+          "id": "oewn-08215077-n",
+          "ili": "i80223",
+          "lemmas": [
+            "military service",
+            "armed service",
+            "service"
+          ],
+          "definition": "a force that is a branch of the armed forces",
+          "hypernyms": [
+            "oewn-08224937-n (force, personnel)"
+          ]
+        },
+        {
+          "id": "oewn-05157079-n",
+          "ili": "i64044",
+          "lemmas": [
+            "avail",
+            "help",
+            "service"
+          ],
+          "definition": "a means of serving",
+          "hypernyms": [
+            "oewn-05156942-n (helpfulness)"
+          ]
+        }
+      ]
+    },
+    "statistic": {
+      "group": "exact",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-06030848-n",
+          "ili": "i68423",
+          "lemmas": [
+            "statistic"
+          ],
+          "definition": "a datum that can be represented numerically",
+          "hypernyms": [
+            "oewn-05824748-n (datum, data point)"
+          ]
+        }
+      ]
+    },
+    "type": {
+      "group": "exact",
+      "total_matches": 6,
+      "candidates": [
+        {
+          "id": "oewn-05848697-n",
+          "ili": "i67565",
+          "lemmas": [
+            "type"
+          ],
+          "definition": "a subdivision of a particular kind of thing",
+          "hypernyms": [
+            "oewn-05847533-n (kind, sort, form)"
+          ]
+        },
+        {
+          "id": "oewn-09928518-n",
+          "ili": "i88919",
+          "lemmas": [
+            "character",
+            "eccentric",
+            "type",
+            "case"
+          ],
+          "definition": "a person of a specified kind (usually with many eccentricities)",
+          "hypernyms": [
+            "oewn-09628463-n (adult, grownup)"
+          ]
+        },
+        {
+          "id": "oewn-08128385-n",
+          "ili": "i79809",
+          "lemmas": [
+            "type"
+          ],
+          "definition": "(biology) the taxonomic group whose characteristics are used to define the next higher taxon",
+          "hypernyms": [
+            "oewn-08008892-n (taxonomic group, taxonomic category, taxon)"
+          ]
+        },
+        {
+          "id": "oewn-06838170-n",
+          "ili": "i72360",
+          "lemmas": [
+            "type"
+          ],
+          "definition": "printed characters",
+          "hypernyms": [
+            "oewn-06831828-n (character, graph, grapheme)"
+          ]
+        },
+        {
+          "id": "oewn-06808825-n",
+          "ili": "i72198",
+          "lemmas": [
+            "type"
+          ],
+          "definition": "all of the tokens of the same symbol",
+          "hypernyms": [
+            "oewn-06819327-n (symbol)"
+          ]
+        },
+        {
+          "id": "oewn-04511781-n",
+          "ili": "i60682",
+          "lemmas": [
+            "type"
+          ],
+          "definition": "a small metal block bearing a raised character on one end; produces a printed character when inked and pressed on paper",
+          "hypernyms": [
+            "oewn-02855782-n (block)"
+          ]
+        }
+      ]
+    },
+    "management": {
+      "group": "exact",
+      "total_matches": 2,
+      "candidates": [
+        {
+          "id": "oewn-01135602-n",
+          "ili": "i41343",
+          "lemmas": [
+            "management",
+            "direction"
+          ],
+          "definition": "the act of managing something",
+          "hypernyms": [
+            "oewn-01125919-n (social control)"
+          ]
+        },
+        {
+          "id": "oewn-08397896-n",
+          "ili": "i81149",
+          "lemmas": [
+            "management"
+          ],
+          "definition": "those in charge of running a business",
+          "hypernyms": [
+            "oewn-08181484-n (administration, governance, governing body)"
+          ]
+        }
+      ]
+    },
+    "capacity": {
+      "group": "exact",
+      "total_matches": 9,
+      "candidates": [
+        {
+          "id": "oewn-05210665-n",
+          "ili": "i64313",
+          "lemmas": [
+            "capacity"
+          ],
+          "definition": "capability to perform or produce",
+          "hypernyms": [
+            "oewn-05209765-n (capability, capableness)"
+          ]
+        },
+        {
+          "id": "oewn-14554438-n",
+          "ili": "i113363",
+          "lemmas": [
+            "capability",
+            "capacity"
+          ],
+          "definition": "the susceptibility of something to a particular treatment",
+          "hypernyms": [
+            "oewn-14553663-n (susceptibility, susceptibleness)"
+          ]
+        },
+        {
+          "id": "oewn-13801586-n",
+          "ili": "i109322",
+          "lemmas": [
+            "capacity",
+            "content"
+          ],
+          "definition": "the amount that can be contained",
+          "hypernyms": [
+            "oewn-13801244-n (volume)"
+          ]
+        },
+        {
+          "id": "oewn-00916626-n",
+          "ili": "i40214",
+          "lemmas": [
+            "capacity"
+          ],
+          "definition": "the maximum production possible",
+          "hypernyms": [
+            "oewn-00915536-n (production)"
+          ]
+        },
+        {
+          "id": "oewn-00722203-n",
+          "ili": "i39222",
+          "lemmas": [
+            "capacity"
+          ],
+          "definition": "a specified function",
+          "hypernyms": [
+            "oewn-00721817-n (function, office, part)"
+          ]
+        },
+        {
+          "id": "oewn-13777193-n",
+          "ili": "i109169",
+          "lemmas": [
+            "capacity"
+          ],
+          "definition": "(computer science) the amount of information (in bytes) that can be stored on a disk drive",
+          "hypernyms": [
+            "oewn-13597558-n (indefinite quantity)"
+          ]
+        },
+        {
+          "id": "oewn-11453660-n",
+          "ili": "i97669",
+          "lemmas": [
+            "capacitance",
+            "electrical capacity",
+            "capacity"
+          ],
+          "definition": "an electrical phenomenon whereby an electric charge is stored",
+          "hypernyms": [
+            "oewn-11469339-n (electrical phenomenon)"
+          ]
+        },
+        {
+          "id": "oewn-05630739-n",
+          "ili": "i66456",
+          "lemmas": [
+            "capacity",
+            "mental ability"
+          ],
+          "definition": "the power to learn or retain knowledge; in law, the ability to understand the facts and significance of your behavior",
+          "hypernyms": [
+            "oewn-05624029-n (ability, power)"
+          ]
+        }
+      ]
+    },
+    "count": {
+      "group": "exact",
+      "total_matches": 3,
+      "candidates": [
+        {
+          "id": "oewn-13612964-n",
+          "ili": "i108120",
+          "lemmas": [
+            "count"
+          ],
+          "definition": "the total number counted",
+          "hypernyms": [
+            "oewn-13603216-n (number)"
+          ]
+        },
+        {
+          "id": "oewn-00635829-n",
+          "ili": "i38761",
+          "lemmas": [
+            "count",
+            "counting",
+            "numeration",
+            "enumeration",
+            "reckoning",
+            "tally"
+          ],
+          "definition": "the act of counting; reciting numbers in ascending order",
+          "hypernyms": [
+            "oewn-00635107-n (investigation, investigating)"
+          ]
+        },
+        {
+          "id": "oewn-09988748-n",
+          "ili": "i89255",
+          "lemmas": [
+            "count"
+          ],
+          "definition": "a nobleman (in various countries) having rank equal to a British earl",
+          "hypernyms": [
+            "oewn-10291374-n (lord, noble, nobleman)"
+          ]
+        }
+      ]
+    },
+    "duration": {
+      "group": "exact",
+      "total_matches": 3,
+      "candidates": [
+        {
+          "id": "oewn-15158573-n",
+          "ili": "i116723",
+          "lemmas": [
+            "duration",
+            "continuance"
+          ],
+          "definition": "the period of time during which something continues",
+          "hypernyms": [
+            "oewn-15137796-n (time period, period of time, period)"
+          ]
+        },
+        {
+          "id": "oewn-15158440-n",
+          "ili": "i116722",
+          "lemmas": [
+            "duration",
+            "continuance"
+          ],
+          "definition": "the property of enduring or continuing in time",
+          "hypernyms": [
+            "oewn-00028468-n (time)"
+          ]
+        },
+        {
+          "id": "oewn-05058400-n",
+          "ili": "i63542",
+          "lemmas": [
+            "duration",
+            "length"
+          ],
+          "definition": "continuance in time",
+          "hypernyms": [
+            "oewn-05051679-n (temporal property)"
+          ]
+        }
+      ]
+    },
+    "identifier": {
+      "group": "exact",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-07285306-n",
+          "ili": "i74891",
+          "lemmas": [
+            "identifier"
+          ],
+          "definition": "a symbol that establishes the identity of the one bearing it",
+          "hypernyms": [
+            "oewn-06819327-n (symbol)"
+          ]
+        }
+      ]
+    },
+    "name": {
+      "group": "exact",
+      "total_matches": 6,
+      "candidates": [
+        {
+          "id": "oewn-06344646-n",
+          "ili": "i69761",
+          "lemmas": [
+            "name"
+          ],
+          "definition": "a language unit by which a person or thing is known",
+          "hypernyms": [
+            "oewn-06294878-n (language unit, linguistic unit)"
+          ]
+        },
+        {
+          "id": "oewn-14462254-n",
+          "ili": "i112885",
+          "lemmas": [
+            "name"
+          ],
+          "definition": "a person's reputation",
+          "hypernyms": [
+            "oewn-14461591-n (repute, reputation)"
+          ]
+        },
+        {
+          "id": "oewn-07988726-n",
+          "ili": "i79206",
+          "lemmas": [
+            "name",
+            "gens"
+          ],
+          "definition": "family based on male descent",
+          "hypernyms": [
+            "oewn-07987168-n (family, family line, folk)"
+          ]
+        },
+        {
+          "id": "oewn-10364174-n",
+          "ili": "i91534",
+          "lemmas": [
+            "name",
+            "figure",
+            "public figure"
+          ],
+          "definition": "a well-known or notable person",
+          "hypernyms": [
+            "oewn-10220400-n (important person, influential person, personage)"
+          ]
+        },
+        {
+          "id": "oewn-01141957-n",
+          "ili": "i41372",
+          "lemmas": [
+            "name"
+          ],
+          "definition": "by the sanction or authority of",
+          "hypernyms": [
+            "oewn-01141321-n (sanction)"
+          ]
+        },
+        {
+          "id": "oewn-06733713-n",
+          "ili": "i71824",
+          "lemmas": [
+            "name",
+            "epithet"
+          ],
+          "definition": "a defamatory or abusive word or phrase",
+          "hypernyms": [
+            "oewn-06732328-n (defamation, calumny, calumniation)"
+          ]
+        }
+      ]
+    },
+    "latitude": {
+      "group": "exact",
+      "total_matches": 4,
+      "candidates": [
+        {
+          "id": "oewn-08613087-n",
+          "ili": "i82148",
+          "lemmas": [
+            "latitude"
+          ],
+          "definition": "the angular distance between an imaginary line around a heavenly body parallel to its equator and the equator itself",
+          "hypernyms": [
+            "oewn-13911184-n (angular distance)"
+          ]
+        },
+        {
+          "id": "oewn-14018633-n",
+          "ili": "i110480",
+          "lemmas": [
+            "latitude"
+          ],
+          "definition": "freedom from normal restraints in conduct",
+          "hypernyms": [
+            "oewn-14017941-n (liberty)"
+          ]
+        },
+        {
+          "id": "oewn-08613276-n",
+          "ili": "i82149",
+          "lemmas": [
+            "latitude",
+            "line of latitude",
+            "parallel of latitude",
+            "parallel"
+          ],
+          "definition": "an imaginary line around the Earth parallel to the equator",
+          "hypernyms": [
+            "oewn-08610818-n (line)"
+          ]
+        },
+        {
+          "id": "oewn-05134905-n",
+          "ili": "i63931",
+          "lemmas": [
+            "latitude"
+          ],
+          "definition": "scope for freedom of e.g. action or thought; freedom from restriction",
+          "hypernyms": [
+            "oewn-05132642-n (scope, range, reach)"
+          ]
+        }
+      ]
+    },
+    "longitude": {
+      "group": "exact",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-08614224-n",
+          "ili": "i82155",
+          "lemmas": [
+            "longitude"
+          ],
+          "definition": "the angular distance between a point on any meridian and the prime meridian at Greenwich",
+          "hypernyms": [
+            "oewn-13911184-n (angular distance)"
+          ]
+        }
+      ]
+    },
+    "phone number": {
+      "group": "alternate",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-06437781-n",
+          "ili": "i70266",
+          "lemmas": [
+            "phone number",
+            "telephone number",
+            "number"
+          ],
+          "definition": "the number is used in calling a particular telephone",
+          "hypernyms": [
+            "oewn-06804229-n (signal, signaling, sign)"
+          ]
+        }
+      ]
+    },
+    "telephone number": {
+      "group": "alternate",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-06437781-n",
+          "ili": "i70266",
+          "lemmas": [
+            "phone number",
+            "telephone number",
+            "number"
+          ],
+          "definition": "the number is used in calling a particular telephone",
+          "hypernyms": [
+            "oewn-06804229-n (signal, signaling, sign)"
+          ]
+        }
+      ]
+    },
+    "email address": {
+      "group": "alternate",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-83993005-n",
+          "ili": null,
+          "lemmas": [
+            "email address",
+            "e-mail address",
+            "email",
+            "e-mail"
+          ],
+          "definition": "an identifier that a person uses as their identity to communicate on the email system",
+          "hypernyms": [
+            "oewn-06367922-n (address, computer address, reference)"
+          ]
+        }
+      ]
+    },
+    "zip code": {
+      "group": "alternate",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-06367112-n",
+          "ili": "i69881",
+          "lemmas": [
+            "ZIP code",
+            "ZIP",
+            "postcode",
+            "postal code"
+          ],
+          "definition": "a code of letters and digits added to a postal address to aid in the sorting of mail",
+          "hypernyms": [
+            "oewn-06365341-n (code)"
+          ]
+        }
+      ]
+    },
+    "facility": {
+      "group": "alternate",
+      "total_matches": 5,
+      "candidates": [
+        {
+          "id": "oewn-03319968-n",
+          "ili": "i53558",
+          "lemmas": [
+            "facility",
+            "installation"
+          ],
+          "definition": "a building or place that provides a particular service or is used for a particular industry",
+          "hypernyms": [
+            "oewn-00022119-n (artifact, artefact)"
+          ]
+        },
+        {
+          "id": "oewn-05650020-n",
+          "ili": "i66567",
+          "lemmas": [
+            "adeptness",
+            "adroitness",
+            "deftness",
+            "facility",
+            "quickness"
+          ],
+          "definition": "skillful performance or ability without difficulty",
+          "hypernyms": [
+            "oewn-05648278-n (skillfulness)"
+          ]
+        },
+        {
+          "id": "oewn-04716072-n",
+          "ili": "i61799",
+          "lemmas": [
+            "facility",
+            "readiness"
+          ],
+          "definition": "a natural effortlessness",
+          "hypernyms": [
+            "oewn-04715819-n (effortlessness)"
+          ]
+        },
+        {
+          "id": "oewn-00586443-n",
+          "ili": "i38472",
+          "lemmas": [
+            "facility"
+          ],
+          "definition": "something designed and created to serve a particular function and to afford a particular convenience or service",
+          "hypernyms": [
+            "oewn-00022119-n (artifact, artefact)"
+          ]
+        },
+        {
+          "id": "oewn-00579586-n",
+          "ili": "i38433",
+          "lemmas": [
+            "facility"
+          ],
+          "definition": "a service that an organization or a piece of equipment offers you",
+          "hypernyms": [
+            "oewn-00578562-n (service)"
+          ]
+        }
+      ]
+    },
+    "health facility": {
+      "group": "alternate",
+      "total_matches": 1,
+      "candidates": [
+        {
+          "id": "oewn-03745009-n",
+          "ili": "i56117",
+          "lemmas": [
+            "medical building",
+            "health facility",
+            "healthcare facility"
+          ],
+          "definition": "building where medicine is practiced",
+          "hypernyms": [
+            "oewn-02916498-n (building, edifice)"
+          ]
+        }
+      ]
+    }
+  }
+}
