@@ -12,7 +12,7 @@ Work done on 2026-12-08, reduced to the Transportation part on 2026-12-09 (D-21)
 | Identifiers | One shared `has_identifier` (UKC-38423, oewn-07285306-n) for all GTFS ids | Team (D-19) |
 | Stop | New concept *transit stop* (TTKG26-01), parent *stop* UKC-45672, oewn-08674524-n; in the course LTLO it is placed under `transport` (D-24). *Bus stop* (UKC-45118, oewn-08534954-n) is too narrow because stops also include train and cable-car stations. | Team (D-17) |
 | Transport Mode | Kept as an etype; its values align to bus UKC-15393, oewn-02927500-n, train UKC-24368, oewn-04475240-n, aerial tramway UKC-24378, oewn-04477048-n (Funivia Trento–Sardagna) | Team (D-18) |
-| Custom concept ids | `TTKG26-nn` (lecture example: `OKG25-01`). The ids 02, 07, 08, 09, 10, 15 and 18 belong to the Territory part, so there is no clash at merge time. | Team |
+| Custom concept ids | `TTKG26-nn` (lecture example: `OKG25-01`). The ids 02, 07–10, 15, 18, 20–36 belong to the Territory part, so there is no clash at merge time. | Team |
 | IRI | `http://knowdive.disi.unitn.it/etype#<Term>`; `rdfs:comment` = gloss + `(UKC-id; OEWN oewn-id [word])` or `(TTKG26-nn; UKC parent …; OEWN parent …)` | Lecture L17 |
 
 ## 2. Outputs
@@ -29,9 +29,9 @@ Work done on 2026-12-08, reduced to the Transportation part on 2026-12-09 (D-21)
 | Kind | Initially (Phase 1) | Finally | Aligned to an existing concept (UKC and WordNet) | New concepts (TTKG26) |
 |---|---|---|---|---|
 | Etypes | 6 | 6 | 1 (Route) | 5 |
-| Object properties | 5 | 5 | 1 (`has_route`) | 4 |
+| Object properties | 5 | 5 | 0| 4 |
 | Data properties | 26 distinct names | 21 | 14 | 7 |
-| **Total** | 37 | 32 | 16 | 16 |
+| **Total** | 37 | 32 | 15 | 17 |
 
 Data properties go from 26 to 21 for two reasons:
 - The 5 identifier attributes (`stopId`, `routeId`, `tripId`, `serviceId`, `routeTypeCode`) are merged into `has_identifier`.

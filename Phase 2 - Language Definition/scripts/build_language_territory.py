@@ -42,7 +42,6 @@ UKC_SEARCH = "https://ukc.datascientia.eu/api/synsets/search/{}/1"
 
 # Course LTLO parents verified from test.log (LTLO-KG.owl).
 LTLO_NS = "http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#"
-_LTLO_CODE = ("code", "OSM generic identifier/code data property")
 _LTLO_TYPE = ("type", "OSM generic type/category data property")
 
 # Dispensary and RehabilitationStructure inherit ltlo:health via :HealthFacility
@@ -67,9 +66,6 @@ LTLO_SUBCLASS_OF: dict[str, str] = {
 LTLO_DP_PARENTS: dict[str, tuple[str, str]] = {
     "has_name": ("name", "OSM name data property"),
     "has_resident_population": ("population", "OSM population data property"),
-    "has_identifier": _LTLO_CODE,
-    "has_vat_id": _LTLO_CODE,
-    "has_asl_code": _LTLO_CODE,
     "has_care_type": _LTLO_TYPE,
     "has_management_type": _LTLO_TYPE,
     "has_dispensary_type": _LTLO_TYPE,

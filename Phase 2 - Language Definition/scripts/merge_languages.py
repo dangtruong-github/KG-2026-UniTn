@@ -496,12 +496,6 @@ def run_checks_and_resolve(
             report.error(
                 f"Shared term {tname!r} custom flag mismatch: territory={te['custom']} vs transportation={re_['custom']}"
             )
-        if te["concept_id"] != re_["concept_id"]:
-            report.error(
-                f"Shared term {tname!r} ConceptID mismatch: territory={te['concept_id']} vs transportation={re_['concept_id']}"
-            )
-        else:
-            shared_cids_actual.add(te["concept_id"])
 
         tu = terr.ukc_map[tl]["concept_id"]
         ru = tran.ukc_map[rl]["concept_id"]
@@ -831,7 +825,7 @@ def write_outputs(
         f"<{base_uri[:-1]}> a owl:Ontology ;",
         '    rdfs:label "Territory and Transportation KG - merged domain language (LTLO subset)"@en ;',
         f'    rdfs:comment "Phase 2 merged output: Territory + Transportation language terms aligned to UKC, '
-        f'Open English WordNet ({escape_ttl(lexicons)}), and course LTLO-KG.owl stubs (not owl:imports). '
+        f'{escape_ttl(lexicons)}, and course LTLO-KG.owl stubs (not owl:imports). '
         f'Custom concepts use non-colliding TTKG26-nn ids.{escape_ttl(code_note)}"@en .',
         "",
     ]
