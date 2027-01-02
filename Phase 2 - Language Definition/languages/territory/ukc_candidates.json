@@ -1,0 +1,3941 @@
+{
+  "source": "https://ukc.datascientia.eu/api/synsets/search/{}/1",
+  "fetched_at": "2026-12-30T14:41:42.623590+00:00",
+  "total_queried": 36,
+  "results": {
+    "hospital": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/hospital/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 2,
+      "raw": [
+        {
+          "id": 18952,
+          "conceptId": 18969,
+          "partOfSpeech": "NOUN",
+          "gloss": "a health facility where patients receive treatment",
+          "provenance_id": 1,
+          "senses": [
+            33817,
+            33816
+          ],
+          "lemma": [
+            "hospital",
+            "infirmary"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 224,
+              "topic_name": "Buildings",
+              "top_level": "Others",
+              "concept_id": 18969
+            },
+            {
+              "topic_id": 179,
+              "topic_name": "Medicine",
+              "top_level": "Applied Science",
+              "concept_id": 18969
+            },
+            {
+              "topic_id": 192,
+              "topic_name": "Town Planning",
+              "top_level": "Applied Science",
+              "concept_id": 18969
+            }
+          ]
+        },
+        {
+          "id": 42900,
+          "conceptId": 42908,
+          "partOfSpeech": "NOUN",
+          "gloss": "a medical institution where sick or injured people are given medical or surgical care",
+          "provenance_id": 1,
+          "senses": [
+            73488
+          ],
+          "lemma": [
+            "hospital"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 179,
+              "topic_name": "Medicine",
+              "top_level": "Applied Science",
+              "concept_id": 42908
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "address": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/address/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 18,
+      "raw": [
+        {
+          "id": 26288,
+          "conceptId": 26305,
+          "partOfSpeech": "NOUN",
+          "gloss": "social skill",
+          "provenance_id": 1,
+          "senses": [
+            45754,
+            45755
+          ],
+          "lemma": [
+            "savoir-faire",
+            "address"
+          ],
+          "rank": 99992,
+          "domain": [
+            {
+              "topic_id": 282,
+              "topic_name": "Quality",
+              "top_level": "Quality",
+              "concept_id": 26305
+            }
+          ]
+        },
+        {
+          "id": 27541,
+          "conceptId": 27558,
+          "partOfSpeech": "NOUN",
+          "gloss": "the stance assumed by a golfer in preparation for hitting a golf ball",
+          "provenance_id": 1,
+          "senses": [
+            48207
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99993
+        },
+        {
+          "id": 33627,
+          "conceptId": 33637,
+          "partOfSpeech": "NOUN",
+          "gloss": "(computer science) the code that identifies where a piece of information is stored",
+          "provenance_id": 1,
+          "senses": [
+            58584,
+            58583
+          ],
+          "lemma": [
+            "address",
+            "computer address"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 181,
+              "topic_name": "Computer Science",
+              "top_level": "Applied Science",
+              "concept_id": 33637
+            }
+          ]
+        },
+        {
+          "id": 35715,
+          "conceptId": 35724,
+          "partOfSpeech": "NOUN",
+          "gloss": "written directions for finding some location; written on letters or packages that are to be delivered to that location",
+          "provenance_id": 1,
+          "senses": [
+            62062,
+            62060,
+            62061
+          ],
+          "lemma": [
+            "address",
+            "destination",
+            "name and address"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 261,
+              "topic_name": "Post",
+              "top_level": "Social Science",
+              "concept_id": 35724
+            }
+          ]
+        },
+        {
+          "id": 35748,
+          "conceptId": 35757,
+          "partOfSpeech": "NOUN",
+          "gloss": "a sign in front of a house or business carrying the conventional form by which its location is described",
+          "provenance_id": 1,
+          "senses": [
+            62120
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 192,
+              "topic_name": "Town Planning",
+              "top_level": "Applied Science",
+              "concept_id": 35757
+            }
+          ]
+        },
+        {
+          "id": 37355,
+          "conceptId": 37364,
+          "partOfSpeech": "NOUN",
+          "gloss": "the manner of speaking to another individual",
+          "provenance_id": 1,
+          "senses": [
+            64654
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 170,
+              "topic_name": "Art",
+              "top_level": "Doctrines",
+              "concept_id": 37364
+            },
+            {
+              "topic_id": 140,
+              "topic_name": "Linguistics",
+              "top_level": "Doctrines",
+              "concept_id": 37364
+            }
+          ]
+        },
+        {
+          "id": 38236,
+          "conceptId": 38245,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of delivering a formal spoken communication to an audience",
+          "provenance_id": 1,
+          "senses": [
+            66158,
+            66159
+          ],
+          "lemma": [
+            "address",
+            "speech"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 38245
+            }
+          ]
+        },
+        {
+          "id": 44996,
+          "conceptId": 45004,
+          "partOfSpeech": "NOUN",
+          "gloss": "the place where a person or organization can be found or communicated with",
+          "provenance_id": 1,
+          "senses": [
+            76891
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 45004
+            }
+          ]
+        },
+        {
+          "id": 94873,
+          "conceptId": 94875,
+          "partOfSpeech": "VERB",
+          "gloss": "adjust and aim (a golf ball) at in preparation of hitting",
+          "provenance_id": 1,
+          "senses": [
+            165075
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99990
+        },
+        {
+          "id": 96915,
+          "conceptId": 96916,
+          "partOfSpeech": "VERB",
+          "gloss": "speak to",
+          "provenance_id": 1,
+          "senses": [
+            169005,
+            169006
+          ],
+          "lemma": [
+            "address",
+            "turn to"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 96916
+            }
+          ]
+        },
+        {
+          "id": 97340,
+          "conceptId": 97341,
+          "partOfSpeech": "VERB",
+          "gloss": "give a speech to",
+          "provenance_id": 1,
+          "senses": [
+            169855,
+            169854
+          ],
+          "lemma": [
+            "address",
+            "speak"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97341
+            }
+          ]
+        },
+        {
+          "id": 97347,
+          "conceptId": 97348,
+          "partOfSpeech": "VERB",
+          "gloss": "speak to someone",
+          "provenance_id": 1,
+          "senses": [
+            169864,
+            169865,
+            169863
+          ],
+          "lemma": [
+            "address",
+            "accost",
+            "come up to"
+          ],
+          "rank": 99991,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97348
+            }
+          ]
+        },
+        {
+          "id": 97348,
+          "conceptId": 97349,
+          "partOfSpeech": "VERB",
+          "gloss": "put an address on (an envelope)",
+          "provenance_id": 1,
+          "senses": [
+            169867,
+            169866
+          ],
+          "lemma": [
+            "address",
+            "direct"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 261,
+              "topic_name": "Post",
+              "top_level": "Social Science",
+              "concept_id": 97349
+            },
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97349
+            }
+          ]
+        },
+        {
+          "id": 97550,
+          "conceptId": 97551,
+          "partOfSpeech": "VERB",
+          "gloss": "deal with verbally or in some form of artistic expression",
+          "provenance_id": 1,
+          "senses": [
+            170239,
+            170238,
+            170240,
+            170237,
+            170241,
+            170242
+          ],
+          "lemma": [
+            "cover",
+            "treat",
+            "handle",
+            "plow",
+            "deal",
+            "address"
+          ],
+          "rank": 99992,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97551
+            }
+          ]
+        },
+        {
+          "id": 98183,
+          "conceptId": 98183,
+          "partOfSpeech": "VERB",
+          "gloss": "direct a question at someone",
+          "provenance_id": 1,
+          "senses": [
+            171315
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 98183
+            }
+          ]
+        },
+        {
+          "id": 98226,
+          "conceptId": 98226,
+          "partOfSpeech": "VERB",
+          "gloss": "address or apply oneself to something, direct one's efforts towards something, such as a question",
+          "provenance_id": 1,
+          "senses": [
+            171398
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 98226
+            }
+          ]
+        },
+        {
+          "id": 103734,
+          "conceptId": 103734,
+          "partOfSpeech": "VERB",
+          "gloss": "access or locate by address",
+          "provenance_id": 1,
+          "senses": [
+            181033
+          ],
+          "lemma": [
+            "address"
+          ],
+          "rank": 99993
+        },
+        {
+          "id": 105440,
+          "conceptId": 105440,
+          "partOfSpeech": "VERB",
+          "gloss": "greet, as with a prescribed form, title, or name",
+          "provenance_id": 1,
+          "senses": [
+            184229,
+            184228
+          ],
+          "lemma": [
+            "address",
+            "call"
+          ],
+          "rank": 99994
+        }
+      ],
+      "group": "exact"
+    },
+    "postal code": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/postal%20code/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 33625,
+          "conceptId": 33635,
+          "partOfSpeech": "NOUN",
+          "gloss": "a code of letters and digits added to a postal address to aid in the sorting of mail",
+          "provenance_id": 1,
+          "senses": [
+            58577,
+            58578,
+            58579,
+            58580
+          ],
+          "lemma": [
+            "zip code",
+            "zip",
+            "postcode",
+            "postal code"
+          ],
+          "domain": [
+            {
+              "topic_id": 192,
+              "topic_name": "Town Planning",
+              "top_level": "Applied Science",
+              "concept_id": 33635
+            },
+            {
+              "topic_id": 261,
+              "topic_name": "Post",
+              "top_level": "Social Science",
+              "concept_id": 33635
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "telephone": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/telephone/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 3,
+      "raw": [
+        {
+          "id": 23969,
+          "conceptId": 23986,
+          "partOfSpeech": "NOUN",
+          "gloss": "electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds",
+          "provenance_id": 1,
+          "senses": [
+            41691,
+            41689,
+            41690
+          ],
+          "lemma": [
+            "telephone",
+            "phone",
+            "telephone set"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 206,
+              "topic_name": "Electricity",
+              "top_level": "Pure Science",
+              "concept_id": 23986
+            },
+            {
+              "topic_id": 263,
+              "topic_name": "Furniture",
+              "top_level": "Applied Science",
+              "concept_id": 23986
+            },
+            {
+              "topic_id": 273,
+              "topic_name": "Telephony",
+              "top_level": "Social Science",
+              "concept_id": 23986
+            }
+          ]
+        },
+        {
+          "id": 33218,
+          "conceptId": 33232,
+          "partOfSpeech": "NOUN",
+          "gloss": "transmitting speech at a distance",
+          "provenance_id": 1,
+          "senses": [
+            57916,
+            57915
+          ],
+          "lemma": [
+            "telephone",
+            "telephony"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 141,
+              "topic_name": "Telecommunication",
+              "top_level": "Social Science",
+              "concept_id": 33232
+            }
+          ]
+        },
+        {
+          "id": 96442,
+          "conceptId": 96443,
+          "partOfSpeech": "VERB",
+          "gloss": "get or try to get into communication (with someone) by telephone",
+          "provenance_id": 1,
+          "senses": [
+            167943,
+            167946,
+            167942,
+            167944,
+            167945
+          ],
+          "lemma": [
+            "call",
+            "telephone",
+            "call up",
+            "phone",
+            "ring"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 273,
+              "topic_name": "Telephony",
+              "top_level": "Social Science",
+              "concept_id": 96443
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "fax": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/fax/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 2,
+      "raw": [
+        {
+          "id": 17606,
+          "conceptId": 17623,
+          "partOfSpeech": "NOUN",
+          "gloss": "duplicator that transmits the copy by wire or radio",
+          "provenance_id": 1,
+          "senses": [
+            31690,
+            31692,
+            31691
+          ],
+          "lemma": [
+            "facsimile",
+            "facsimile machine",
+            "fax"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 253,
+              "topic_name": "Publishing",
+              "top_level": "Social Science",
+              "concept_id": 17623
+            }
+          ]
+        },
+        {
+          "id": 97433,
+          "conceptId": 97434,
+          "partOfSpeech": "VERB",
+          "gloss": "send something via a facsimile machine",
+          "provenance_id": 1,
+          "senses": [
+            170002,
+            170001,
+            170003
+          ],
+          "lemma": [
+            "fax",
+            "telefax",
+            "facsimile"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 141,
+              "topic_name": "Telecommunication",
+              "top_level": "Social Science",
+              "concept_id": 97434
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "email": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/email/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 2,
+      "raw": [
+        {
+          "id": 33256,
+          "conceptId": 33270,
+          "partOfSpeech": "NOUN",
+          "gloss": "(computer science) a system of world-wide electronic communication in which a computer user can compose a message at one terminal that is generated at the recipient's terminal when he logs in",
+          "provenance_id": 1,
+          "senses": [
+            57980,
+            57979,
+            57978
+          ],
+          "lemma": [
+            "electronic mail",
+            "e-mail",
+            "email"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 181,
+              "topic_name": "Computer Science",
+              "top_level": "Applied Science",
+              "concept_id": 33270
+            }
+          ]
+        },
+        {
+          "id": 97544,
+          "conceptId": 97545,
+          "partOfSpeech": "VERB",
+          "gloss": "communicate electronically on the computer",
+          "provenance_id": 1,
+          "senses": [
+            170228,
+            170227,
+            170229
+          ],
+          "lemma": [
+            "e-mail",
+            "email",
+            "netmail"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 141,
+              "topic_name": "Telecommunication",
+              "top_level": "Social Science",
+              "concept_id": 97545
+            },
+            {
+              "topic_id": 181,
+              "topic_name": "Computer Science",
+              "top_level": "Applied Science",
+              "concept_id": 97545
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "website": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/website/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 33640,
+          "conceptId": 33650,
+          "partOfSpeech": "NOUN",
+          "gloss": "a computer connected to the internet that maintains a series of web pages on the World Wide Web",
+          "provenance_id": 1,
+          "senses": [
+            58608,
+            58606,
+            58609,
+            58607
+          ],
+          "lemma": [
+            "web site",
+            "website",
+            "internet site",
+            "site"
+          ],
+          "rank": 99999
+        }
+      ],
+      "group": "exact"
+    },
+    "area": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/area/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 6,
+      "raw": [
+        {
+          "id": 14264,
+          "conceptId": 14281,
+          "partOfSpeech": "NOUN",
+          "gloss": "a part of a structure having some specific characteristic or function",
+          "provenance_id": 1,
+          "senses": [
+            26097
+          ],
+          "lemma": [
+            "area"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 14281
+            }
+          ]
+        },
+        {
+          "id": 27767,
+          "conceptId": 27784,
+          "partOfSpeech": "NOUN",
+          "gloss": "the extent of a 2-dimensional surface enclosed within a boundary",
+          "provenance_id": 1,
+          "senses": [
+            48624,
+            48625,
+            48626
+          ],
+          "lemma": [
+            "area",
+            "expanse",
+            "surface area"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 27784
+            }
+          ]
+        },
+        {
+          "id": 28224,
+          "conceptId": 28241,
+          "partOfSpeech": "NOUN",
+          "gloss": "a part of an animal that has a special function or is supplied by a given artery or nerve",
+          "provenance_id": 1,
+          "senses": [
+            49359,
+            49358
+          ],
+          "lemma": [
+            "area",
+            "region"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 178,
+              "topic_name": "Anatomy",
+              "top_level": "Pure Science",
+              "concept_id": 28241
+            }
+          ]
+        },
+        {
+          "id": 32103,
+          "conceptId": 32117,
+          "partOfSpeech": "NOUN",
+          "gloss": "a subject of study",
+          "provenance_id": 1,
+          "senses": [
+            56254
+          ],
+          "lemma": [
+            "area"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 32117
+            }
+          ]
+        },
+        {
+          "id": 45021,
+          "conceptId": 45029,
+          "partOfSpeech": "NOUN",
+          "gloss": "a particular geographical region of indefinite boundary (usually serving some special purpose or distinguished by its people or culture or geography)",
+          "provenance_id": 1,
+          "senses": [
+            76940,
+            76941
+          ],
+          "lemma": [
+            "area",
+            "country"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 202,
+              "topic_name": "Geography",
+              "top_level": "Pure Science",
+              "concept_id": 45029
+            }
+          ]
+        },
+        {
+          "id": 69461,
+          "conceptId": 69466,
+          "partOfSpeech": "NOUN",
+          "gloss": "a particular environment or walk of life",
+          "provenance_id": 1,
+          "senses": [
+            122592,
+            122589,
+            122590,
+            122593,
+            122591,
+            122588
+          ],
+          "lemma": [
+            "sphere",
+            "domain",
+            "area",
+            "orbit",
+            "field",
+            "arena"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 69466
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "population": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/population/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 5,
+      "raw": [
+        {
+          "id": 6376,
+          "conceptId": 6393,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of populating (causing to live in a place)",
+          "provenance_id": 1,
+          "senses": [
+            10621
+          ],
+          "lemma": [
+            "population"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 6393
+            }
+          ]
+        },
+        {
+          "id": 32209,
+          "conceptId": 32223,
+          "partOfSpeech": "NOUN",
+          "gloss": "(statistics) the entire aggregation of items from which samples can be drawn",
+          "provenance_id": 1,
+          "senses": [
+            56406,
+            56407
+          ],
+          "lemma": [
+            "population",
+            "universe"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 288,
+              "topic_name": "Statistics",
+              "top_level": "Others",
+              "concept_id": 32223
+            }
+          ]
+        },
+        {
+          "id": 43467,
+          "conceptId": 43475,
+          "partOfSpeech": "NOUN",
+          "gloss": "a group of organisms of the same species populating a given area",
+          "provenance_id": 1,
+          "senses": [
+            74488
+          ],
+          "lemma": [
+            "population"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 202,
+              "topic_name": "Geography",
+              "top_level": "Pure Science",
+              "concept_id": 43475
+            }
+          ]
+        },
+        {
+          "id": 43472,
+          "conceptId": 43480,
+          "partOfSpeech": "NOUN",
+          "gloss": "the people who inhabit a territory or state",
+          "provenance_id": 1,
+          "senses": [
+            74498
+          ],
+          "lemma": [
+            "population"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 202,
+              "topic_name": "Geography",
+              "top_level": "Pure Science",
+              "concept_id": 43480
+            }
+          ]
+        },
+        {
+          "id": 65563,
+          "conceptId": 65570,
+          "partOfSpeech": "NOUN",
+          "gloss": "the number of inhabitants (either the total number or the number of a particular race or class) in a given place (country or city etc.)",
+          "provenance_id": 1,
+          "senses": [
+            116040
+          ],
+          "lemma": [
+            "population"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 147,
+              "topic_name": "Administration",
+              "top_level": "Social Science",
+              "concept_id": 65570
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "year": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/year/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 4,
+      "raw": [
+        {
+          "id": 43756,
+          "conceptId": 43764,
+          "partOfSpeech": "NOUN",
+          "gloss": "a body of students who graduate together",
+          "provenance_id": 1,
+          "senses": [
+            74980,
+            74981
+          ],
+          "lemma": [
+            "class",
+            "year"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 157,
+              "topic_name": "School",
+              "top_level": "Social Science",
+              "concept_id": 43764
+            }
+          ]
+        },
+        {
+          "id": 73230,
+          "conceptId": 73235,
+          "partOfSpeech": "NOUN",
+          "gloss": "the period of time that it takes for a planet (as, e.g., Earth or Mars) to make a complete revolution around the sun",
+          "provenance_id": 1,
+          "senses": [
+            128718
+          ],
+          "lemma": [
+            "year"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 138,
+              "topic_name": "Time Period",
+              "top_level": "Time Period",
+              "concept_id": 73235
+            }
+          ]
+        },
+        {
+          "id": 73243,
+          "conceptId": 73248,
+          "partOfSpeech": "NOUN",
+          "gloss": "a period of time containing 365 (or 366) days",
+          "provenance_id": 1,
+          "senses": [
+            128744,
+            128743,
+            128745
+          ],
+          "lemma": [
+            "year",
+            "twelvemonth",
+            "yr"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 138,
+              "topic_name": "Time Period",
+              "top_level": "Time Period",
+              "concept_id": 73248
+            }
+          ]
+        },
+        {
+          "id": 73245,
+          "conceptId": 73250,
+          "partOfSpeech": "NOUN",
+          "gloss": "a period of time occupying a regular part of a calendar year that is used for some particular activity",
+          "provenance_id": 1,
+          "senses": [
+            128747
+          ],
+          "lemma": [
+            "year"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 138,
+              "topic_name": "Time Period",
+              "top_level": "Time Period",
+              "concept_id": 73250
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "municipality": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/municipality/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 2,
+      "raw": [
+        {
+          "id": 43680,
+          "conceptId": 43688,
+          "partOfSpeech": "NOUN",
+          "gloss": "people living in a town or city having local self-government",
+          "provenance_id": 1,
+          "senses": [
+            74858
+          ],
+          "lemma": [
+            "municipality"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 43688
+            }
+          ]
+        },
+        {
+          "id": 45529,
+          "conceptId": 45537,
+          "partOfSpeech": "NOUN",
+          "gloss": "an urban district having corporate status and powers of self-government",
+          "provenance_id": 1,
+          "senses": [
+            77777
+          ],
+          "lemma": [
+            "municipality"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 192,
+              "topic_name": "Town Planning",
+              "top_level": "Applied Science",
+              "concept_id": 45537
+            },
+            {
+              "topic_id": 147,
+              "topic_name": "Administration",
+              "top_level": "Social Science",
+              "concept_id": 45537
+            },
+            {
+              "topic_id": 202,
+              "topic_name": "Geography",
+              "top_level": "Pure Science",
+              "concept_id": 45537
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "medical facility": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/medical%20facility/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 337028,
+          "conceptId": 110428,
+          "partOfSpeech": "NOUN",
+          "gloss": "a health facility",
+          "provenance_id": 25,
+          "senses": [
+            519248
+          ],
+          "lemma": [
+            "Medical facility"
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "pharmacy": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/pharmacy/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 2,
+      "raw": [
+        {
+          "id": 17260,
+          "conceptId": 17277,
+          "partOfSpeech": "NOUN",
+          "gloss": "a retail shop where medicine and other articles are sold",
+          "provenance_id": 1,
+          "senses": [
+            31140,
+            31141,
+            31142,
+            31139,
+            31143
+          ],
+          "lemma": [
+            "drugstore",
+            "apothecary's shop",
+            "chemist's",
+            "chemist's shop",
+            "pharmacy"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 164,
+              "topic_name": "Commerce",
+              "top_level": "Social Science",
+              "concept_id": 17277
+            }
+          ]
+        },
+        {
+          "id": 32312,
+          "conceptId": 32326,
+          "partOfSpeech": "NOUN",
+          "gloss": "the art and science of preparing and dispensing drugs and medicines,",
+          "provenance_id": 1,
+          "senses": [
+            56575,
+            56574
+          ],
+          "lemma": [
+            "pharmacy",
+            "pharmaceutics"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 179,
+              "topic_name": "Medicine",
+              "top_level": "Applied Science",
+              "concept_id": 32326
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "care facility": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/care%20facility/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 0,
+      "raw": [],
+      "group": "exact"
+    },
+    "rehabilitation": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/rehabilitation/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 4,
+      "raw": [
+        {
+          "id": 1253,
+          "conceptId": 1270,
+          "partOfSpeech": "NOUN",
+          "gloss": "the conversion of wasteland into land suitable for use of habitation or cultivation",
+          "provenance_id": 1,
+          "senses": [
+            2183,
+            2184,
+            2182
+          ],
+          "lemma": [
+            "reclamation",
+            "renewal",
+            "rehabilitation"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 1270
+            }
+          ]
+        },
+        {
+          "id": 1948,
+          "conceptId": 1965,
+          "partOfSpeech": "NOUN",
+          "gloss": "the restoration of someone to a useful place in society",
+          "provenance_id": 1,
+          "senses": [
+            3362
+          ],
+          "lemma": [
+            "rehabilitation"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 1965
+            }
+          ]
+        },
+        {
+          "id": 3525,
+          "conceptId": 3542,
+          "partOfSpeech": "NOUN",
+          "gloss": "the treatment of physical disabilities by massage and electrotherapy and exercises",
+          "provenance_id": 1,
+          "senses": [
+            5780
+          ],
+          "lemma": [
+            "rehabilitation"
+          ],
+          "rank": 99996
+        },
+        {
+          "id": 6281,
+          "conceptId": 6298,
+          "partOfSpeech": "NOUN",
+          "gloss": "vindication of a person's character and the re-establishment of that person's reputation",
+          "provenance_id": 1,
+          "senses": [
+            10472
+          ],
+          "lemma": [
+            "rehabilitation"
+          ],
+          "rank": 99997
+        }
+      ],
+      "group": "exact"
+    },
+    "contact": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/contact/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 11,
+      "raw": [
+        {
+          "id": 69,
+          "conceptId": 86,
+          "partOfSpeech": "NOUN",
+          "gloss": "close interaction",
+          "provenance_id": 1,
+          "senses": [
+            111
+          ],
+          "lemma": [
+            "contact"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 86
+            }
+          ]
+        },
+        {
+          "id": 512,
+          "conceptId": 529,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of touching physically",
+          "provenance_id": 1,
+          "senses": [
+            914,
+            913
+          ],
+          "lemma": [
+            "contact",
+            "physical contact"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 529
+            }
+          ]
+        },
+        {
+          "id": 16357,
+          "conceptId": 16374,
+          "partOfSpeech": "NOUN",
+          "gloss": "(electronics) a junction where things (as two electrical conductors) touch or are in physical contact",
+          "provenance_id": 1,
+          "senses": [
+            29641,
+            29642
+          ],
+          "lemma": [
+            "contact",
+            "tangency"
+          ],
+          "rank": 99993,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 16374
+            }
+          ]
+        },
+        {
+          "id": 16358,
+          "conceptId": 16375,
+          "partOfSpeech": "NOUN",
+          "gloss": "a thin curved glass or plastic lens designed to fit over the cornea in order to correct vision or to deliver medication",
+          "provenance_id": 1,
+          "senses": [
+            29644,
+            29643
+          ],
+          "lemma": [
+            "contact",
+            "contact lens"
+          ],
+          "rank": 99991,
+          "domain": [
+            {
+              "topic_id": 230,
+              "topic_name": "Optics",
+              "top_level": "Pure Science",
+              "concept_id": 16375
+            }
+          ]
+        },
+        {
+          "id": 33162,
+          "conceptId": 33176,
+          "partOfSpeech": "NOUN",
+          "gloss": "a channel for communication between groups",
+          "provenance_id": 1,
+          "senses": [
+            57813,
+            57815,
+            57814,
+            57816
+          ],
+          "lemma": [
+            "liaison",
+            "link",
+            "contact",
+            "inter-group communication"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 141,
+              "topic_name": "Telecommunication",
+              "top_level": "Social Science",
+              "concept_id": 33176
+            }
+          ]
+        },
+        {
+          "id": 38465,
+          "conceptId": 38474,
+          "partOfSpeech": "NOUN",
+          "gloss": "a communicative interaction",
+          "provenance_id": 1,
+          "senses": [
+            66570,
+            66569
+          ],
+          "lemma": [
+            "contact",
+            "touch"
+          ],
+          "rank": 99992,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 38474
+            }
+          ]
+        },
+        {
+          "id": 38773,
+          "conceptId": 38781,
+          "partOfSpeech": "NOUN",
+          "gloss": "the physical coming together of two or more things",
+          "provenance_id": 1,
+          "senses": [
+            67067,
+            67068,
+            67069
+          ],
+          "lemma": [
+            "contact",
+            "impinging",
+            "striking"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 38781
+            }
+          ]
+        },
+        {
+          "id": 48892,
+          "conceptId": 48900,
+          "partOfSpeech": "NOUN",
+          "gloss": "a person who is in a position to give you special assistance",
+          "provenance_id": 1,
+          "senses": [
+            82993,
+            82994
+          ],
+          "lemma": [
+            "contact",
+            "middleman"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 131,
+              "topic_name": "Person",
+              "top_level": "Person",
+              "concept_id": 48900
+            }
+          ]
+        },
+        {
+          "id": 68973,
+          "conceptId": 68978,
+          "partOfSpeech": "NOUN",
+          "gloss": "the state or condition of touching or of being in immediate proximity",
+          "provenance_id": 1,
+          "senses": [
+            121742
+          ],
+          "lemma": [
+            "contact"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 68978
+            }
+          ]
+        },
+        {
+          "id": 96229,
+          "conceptId": 96230,
+          "partOfSpeech": "VERB",
+          "gloss": "be in or establish communication with",
+          "provenance_id": 1,
+          "senses": [
+            167561,
+            167559,
+            167560,
+            167558
+          ],
+          "lemma": [
+            "reach",
+            "get through",
+            "get hold of",
+            "contact"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 96230
+            }
+          ]
+        },
+        {
+          "id": 98456,
+          "conceptId": 98456,
+          "partOfSpeech": "VERB",
+          "gloss": "be in direct physical contact with; make contact",
+          "provenance_id": 1,
+          "senses": [
+            171845,
+            171843,
+            171844,
+            171842
+          ],
+          "lemma": [
+            "touch",
+            "adjoin",
+            "meet",
+            "contact"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 98456
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "service": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/service/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 17,
+      "raw": [
+        {
+          "id": 369,
+          "conceptId": 386,
+          "partOfSpeech": "NOUN",
+          "gloss": "the performance of duties by a waiter or servant",
+          "provenance_id": 1,
+          "senses": [
+            650
+          ],
+          "lemma": [
+            "service"
+          ],
+          "rank": 99993,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 386
+            }
+          ]
+        },
+        {
+          "id": 1248,
+          "conceptId": 1265,
+          "partOfSpeech": "NOUN",
+          "gloss": "periodic maintenance on a car or machine",
+          "provenance_id": 1,
+          "senses": [
+            2172,
+            2173,
+            2174
+          ],
+          "lemma": [
+            "overhaul",
+            "inspection and repair",
+            "service"
+          ],
+          "rank": 99992,
+          "domain": [
+            {
+              "topic_id": 146,
+              "topic_name": "Transport",
+              "top_level": "Social Science",
+              "concept_id": 1265
+            }
+          ]
+        },
+        {
+          "id": 1525,
+          "conceptId": 1542,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of delivering a writ or summons upon someone",
+          "provenance_id": 1,
+          "senses": [
+            2629,
+            2630,
+            2628
+          ],
+          "lemma": [
+            "service",
+            "serving",
+            "service of process"
+          ],
+          "rank": 99989,
+          "domain": [
+            {
+              "topic_id": 158,
+              "topic_name": "Law",
+              "top_level": "Social Science",
+              "concept_id": 1542
+            }
+          ]
+        },
+        {
+          "id": 2816,
+          "conceptId": 2833,
+          "partOfSpeech": "NOUN",
+          "gloss": "(sports) a stroke that puts the ball in play",
+          "provenance_id": 1,
+          "senses": [
+            4758,
+            4759
+          ],
+          "lemma": [
+            "serve",
+            "service"
+          ],
+          "rank": 99990,
+          "domain": [
+            {
+              "topic_id": 160,
+              "topic_name": "Tennis",
+              "top_level": "Free Time",
+              "concept_id": 2833
+            },
+            {
+              "topic_id": 220,
+              "topic_name": "Table Tennis",
+              "top_level": "Free Time",
+              "concept_id": 2833
+            }
+          ]
+        },
+        {
+          "id": 2863,
+          "conceptId": 2880,
+          "partOfSpeech": "NOUN",
+          "gloss": "work done by one person or group that benefits another",
+          "provenance_id": 1,
+          "senses": [
+            4834
+          ],
+          "lemma": [
+            "service"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 2880
+            }
+          ]
+        },
+        {
+          "id": 2874,
+          "conceptId": 2891,
+          "partOfSpeech": "NOUN",
+          "gloss": "(law) the acts performed by an English feudal tenant for the benefit of his lord which formed the consideration for the property granted to him",
+          "provenance_id": 1,
+          "senses": [
+            4847
+          ],
+          "lemma": [
+            "service"
+          ],
+          "rank": 99985,
+          "domain": [
+            {
+              "topic_id": 158,
+              "topic_name": "Law",
+              "top_level": "Social Science",
+              "concept_id": 2891
+            },
+            {
+              "topic_id": 184,
+              "topic_name": "History",
+              "top_level": "Doctrines",
+              "concept_id": 2891
+            }
+          ]
+        },
+        {
+          "id": 2904,
+          "conceptId": 2921,
+          "partOfSpeech": "NOUN",
+          "gloss": "employment in or work for another",
+          "provenance_id": 1,
+          "senses": [
+            4896
+          ],
+          "lemma": [
+            "service"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 2921
+            }
+          ]
+        },
+        {
+          "id": 4286,
+          "conceptId": 4303,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of mating by male animals",
+          "provenance_id": 1,
+          "senses": [
+            7160,
+            7161
+          ],
+          "lemma": [
+            "servicing",
+            "service"
+          ],
+          "rank": 99986,
+          "domain": [
+            {
+              "topic_id": 173,
+              "topic_name": "Physiology",
+              "top_level": "Pure Science",
+              "concept_id": 4303
+            },
+            {
+              "topic_id": 156,
+              "topic_name": "Sexuality",
+              "top_level": "Social Science",
+              "concept_id": 4303
+            }
+          ]
+        },
+        {
+          "id": 5195,
+          "conceptId": 5212,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of public worship following prescribed rules",
+          "provenance_id": 1,
+          "senses": [
+            8653,
+            8651,
+            8652
+          ],
+          "lemma": [
+            "service",
+            "religious service",
+            "divine service"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 153,
+              "topic_name": "Religion",
+              "top_level": "Doctrines",
+              "concept_id": 5212
+            }
+          ]
+        },
+        {
+          "id": 6106,
+          "conceptId": 6123,
+          "partOfSpeech": "NOUN",
+          "gloss": "an act of help or assistance",
+          "provenance_id": 1,
+          "senses": [
+            10173
+          ],
+          "lemma": [
+            "service"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 6123
+            }
+          ]
+        },
+        {
+          "id": 22619,
+          "conceptId": 22636,
+          "partOfSpeech": "NOUN",
+          "gloss": "tableware consisting of a complete set of articles (silver or dishware) for use at table",
+          "provenance_id": 1,
+          "senses": [
+            39700,
+            39699
+          ],
+          "lemma": [
+            "service",
+            "table service"
+          ],
+          "rank": 99991,
+          "domain": [
+            {
+              "topic_id": 188,
+              "topic_name": "Gastronomy",
+              "top_level": "Applied Science",
+              "concept_id": 22636
+            }
+          ]
+        },
+        {
+          "id": 27871,
+          "conceptId": 27888,
+          "partOfSpeech": "NOUN",
+          "gloss": "a means of serving",
+          "provenance_id": 1,
+          "senses": [
+            48801,
+            48802,
+            48800
+          ],
+          "lemma": [
+            "avail",
+            "help",
+            "service"
+          ],
+          "rank": 99987,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 27888
+            }
+          ]
+        },
+        {
+          "id": 43511,
+          "conceptId": 43519,
+          "partOfSpeech": "NOUN",
+          "gloss": "a company or agency that performs a public service; subject to government regulation",
+          "provenance_id": 1,
+          "senses": [
+            74570
+          ],
+          "lemma": [
+            "service"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 43519
+            }
+          ]
+        },
+        {
+          "id": 43568,
+          "conceptId": 43576,
+          "partOfSpeech": "NOUN",
+          "gloss": "a force that is a branch of the armed forces",
+          "provenance_id": 1,
+          "senses": [
+            74682,
+            74681,
+            74680
+          ],
+          "lemma": [
+            "military service",
+            "armed service",
+            "service"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 154,
+              "topic_name": "Military",
+              "top_level": "Social Science",
+              "concept_id": 43576
+            }
+          ]
+        },
+        {
+          "id": 94839,
+          "conceptId": 94841,
+          "partOfSpeech": "VERB",
+          "gloss": "make fit for use",
+          "provenance_id": 1,
+          "senses": [
+            165004
+          ],
+          "lemma": [
+            "service"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 94841
+            }
+          ]
+        },
+        {
+          "id": 99670,
+          "conceptId": 99670,
+          "partOfSpeech": "VERB",
+          "gloss": "mate with",
+          "provenance_id": 1,
+          "senses": [
+            173766,
+            173765
+          ],
+          "lemma": [
+            "serve",
+            "service"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 132,
+              "topic_name": "Animals",
+              "top_level": "Animal",
+              "concept_id": 99670
+            },
+            {
+              "topic_id": 156,
+              "topic_name": "Sexuality",
+              "top_level": "Social Science",
+              "concept_id": 99670
+            }
+          ]
+        },
+        {
+          "id": 105151,
+          "conceptId": 105151,
+          "partOfSpeech": "VERB",
+          "gloss": "be used by; as of a utility",
+          "provenance_id": 1,
+          "senses": [
+            183633,
+            183634
+          ],
+          "lemma": [
+            "service",
+            "serve"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 105151
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "statistic": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/statistic/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 32185,
+          "conceptId": 32199,
+          "partOfSpeech": "NOUN",
+          "gloss": "a datum that can be represented numerically",
+          "provenance_id": 1,
+          "senses": [
+            56369
+          ],
+          "lemma": [
+            "statistic"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 236,
+              "topic_name": "Mathematics",
+              "top_level": "Pure Science",
+              "concept_id": 32199
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "type": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/type/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 8,
+      "raw": [
+        {
+          "id": 24570,
+          "conceptId": 24587,
+          "partOfSpeech": "NOUN",
+          "gloss": "a small metal block bearing a raised character on one end; produces a printed character when inked and pressed on paper",
+          "provenance_id": 1,
+          "senses": [
+            42660
+          ],
+          "lemma": [
+            "type"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 253,
+              "topic_name": "Publishing",
+              "top_level": "Social Science",
+              "concept_id": 24587
+            }
+          ]
+        },
+        {
+          "id": 31347,
+          "conceptId": 31362,
+          "partOfSpeech": "NOUN",
+          "gloss": "a subdivision of a particular kind of thing",
+          "provenance_id": 1,
+          "senses": [
+            54987
+          ],
+          "lemma": [
+            "type"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 31362
+            }
+          ]
+        },
+        {
+          "id": 35759,
+          "conceptId": 35768,
+          "partOfSpeech": "NOUN",
+          "gloss": "all of the tokens of the same symbol",
+          "provenance_id": 1,
+          "senses": [
+            62139
+          ],
+          "lemma": [
+            "type"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 35768
+            }
+          ]
+        },
+        {
+          "id": 35919,
+          "conceptId": 35928,
+          "partOfSpeech": "NOUN",
+          "gloss": "printed characters",
+          "provenance_id": 1,
+          "senses": [
+            62398
+          ],
+          "lemma": [
+            "type"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 253,
+              "topic_name": "Publishing",
+              "top_level": "Social Science",
+              "concept_id": 35928
+            }
+          ]
+        },
+        {
+          "id": 43172,
+          "conceptId": 43180,
+          "partOfSpeech": "NOUN",
+          "gloss": "(biology) the taxonomic group whose characteristics are used to define the next higher taxon",
+          "provenance_id": 1,
+          "senses": [
+            73931
+          ],
+          "lemma": [
+            "type"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 130,
+              "topic_name": "Biology",
+              "top_level": "Pure Science",
+              "concept_id": 43180
+            }
+          ]
+        },
+        {
+          "id": 48622,
+          "conceptId": 48630,
+          "partOfSpeech": "NOUN",
+          "gloss": "a person of a specified kind (usually with many eccentricities)",
+          "provenance_id": 1,
+          "senses": [
+            82536,
+            82537,
+            82535,
+            82534
+          ],
+          "lemma": [
+            "character",
+            "eccentric",
+            "type",
+            "case"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 131,
+              "topic_name": "Person",
+              "top_level": "Person",
+              "concept_id": 48630
+            }
+          ]
+        },
+        {
+          "id": 95665,
+          "conceptId": 95667,
+          "partOfSpeech": "VERB",
+          "gloss": "identify as belonging to a certain type",
+          "provenance_id": 1,
+          "senses": [
+            166450,
+            166449
+          ],
+          "lemma": [
+            "type",
+            "typecast"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 95667
+            }
+          ]
+        },
+        {
+          "id": 97417,
+          "conceptId": 97418,
+          "partOfSpeech": "VERB",
+          "gloss": "write by means of a keyboard with types",
+          "provenance_id": 1,
+          "senses": [
+            169978,
+            169977
+          ],
+          "lemma": [
+            "type",
+            "typewrite"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 253,
+              "topic_name": "Publishing",
+              "top_level": "Social Science",
+              "concept_id": 97418
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "management": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/management/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 2,
+      "raw": [
+        {
+          "id": 5726,
+          "conceptId": 5743,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of managing something",
+          "provenance_id": 1,
+          "senses": [
+            9531,
+            9532
+          ],
+          "lemma": [
+            "management",
+            "direction"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 5743
+            }
+          ]
+        },
+        {
+          "id": 44483,
+          "conceptId": 44491,
+          "partOfSpeech": "NOUN",
+          "gloss": "those in charge of running a business",
+          "provenance_id": 1,
+          "senses": [
+            76092
+          ],
+          "lemma": [
+            "management"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 147,
+              "topic_name": "Administration",
+              "top_level": "Social Science",
+              "concept_id": 44491
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "capacity": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/capacity/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 9,
+      "raw": [
+        {
+          "id": 3630,
+          "conceptId": 3647,
+          "partOfSpeech": "NOUN",
+          "gloss": "a specified function",
+          "provenance_id": 1,
+          "senses": [
+            5946
+          ],
+          "lemma": [
+            "capacity"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 3647
+            }
+          ]
+        },
+        {
+          "id": 4613,
+          "conceptId": 4630,
+          "partOfSpeech": "NOUN",
+          "gloss": "the maximum production possible",
+          "provenance_id": 1,
+          "senses": [
+            7701
+          ],
+          "lemma": [
+            "capacity"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 166,
+              "topic_name": "Enterprise",
+              "top_level": "Social Science",
+              "concept_id": 4630
+            }
+          ]
+        },
+        {
+          "id": 27292,
+          "conceptId": 27309,
+          "partOfSpeech": "NOUN",
+          "gloss": "tolerance for alcohol",
+          "provenance_id": 1,
+          "senses": [
+            47749
+          ],
+          "lemma": [
+            "capacity"
+          ],
+          "rank": 99991
+        },
+        {
+          "id": 28136,
+          "conceptId": 28153,
+          "partOfSpeech": "NOUN",
+          "gloss": "ability to perform or produce",
+          "provenance_id": 1,
+          "senses": [
+            49204
+          ],
+          "lemma": [
+            "capacity"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 28153
+            }
+          ]
+        },
+        {
+          "id": 30252,
+          "conceptId": 30269,
+          "partOfSpeech": "NOUN",
+          "gloss": "the power to learn or retain knowledge; in law, the ability to understand the facts and significance of your behavior",
+          "provenance_id": 1,
+          "senses": [
+            53044,
+            53043
+          ],
+          "lemma": [
+            "capacity",
+            "mental ability"
+          ],
+          "rank": 99992,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 30269
+            }
+          ]
+        },
+        {
+          "id": 53980,
+          "conceptId": 53987,
+          "partOfSpeech": "NOUN",
+          "gloss": "an electrical phenomenon whereby an electric charge is stored",
+          "provenance_id": 1,
+          "senses": [
+            91582,
+            91583,
+            91581
+          ],
+          "lemma": [
+            "capacitance",
+            "electrical capacity",
+            "capacity"
+          ],
+          "rank": 99993,
+          "domain": [
+            {
+              "topic_id": 206,
+              "topic_name": "Electricity",
+              "top_level": "Pure Science",
+              "concept_id": 53987
+            }
+          ]
+        },
+        {
+          "id": 65406,
+          "conceptId": 65413,
+          "partOfSpeech": "NOUN",
+          "gloss": "(computer science) the amount of information  (in bytes) that can be stored on a disk drive",
+          "provenance_id": 1,
+          "senses": [
+            115710
+          ],
+          "lemma": [
+            "capacity"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 181,
+              "topic_name": "Computer Science",
+              "top_level": "Applied Science",
+              "concept_id": 65413
+            }
+          ]
+        },
+        {
+          "id": 65561,
+          "conceptId": 65568,
+          "partOfSpeech": "NOUN",
+          "gloss": "the amount that can be contained",
+          "provenance_id": 1,
+          "senses": [
+            116037,
+            116038
+          ],
+          "lemma": [
+            "capacity",
+            "content"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 142,
+              "topic_name": "Metrology",
+              "top_level": "Metrology",
+              "concept_id": 65568
+            }
+          ]
+        },
+        {
+          "id": 69549,
+          "conceptId": 69554,
+          "partOfSpeech": "NOUN",
+          "gloss": "the susceptibility of something to a particular treatment",
+          "provenance_id": 1,
+          "senses": [
+            122733,
+            122734
+          ],
+          "lemma": [
+            "capability",
+            "capacity"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 69554
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "count": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/count/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 11,
+      "raw": [
+        {
+          "id": 3194,
+          "conceptId": 3211,
+          "partOfSpeech": "NOUN",
+          "gloss": "the act of counting",
+          "provenance_id": 1,
+          "senses": [
+            5310,
+            5311,
+            5312,
+            5308,
+            5309,
+            5307
+          ],
+          "lemma": [
+            "count",
+            "counting",
+            "numeration",
+            "enumeration",
+            "reckoning",
+            "tally"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 3211
+            }
+          ]
+        },
+        {
+          "id": 48950,
+          "conceptId": 48958,
+          "partOfSpeech": "NOUN",
+          "gloss": "a nobleman (in various countries) having rank equal to a British earl",
+          "provenance_id": 1,
+          "senses": [
+            83101
+          ],
+          "lemma": [
+            "count"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 266,
+              "topic_name": "Heraldry",
+              "top_level": "Doctrines",
+              "concept_id": 48958
+            }
+          ]
+        },
+        {
+          "id": 64387,
+          "conceptId": 64394,
+          "partOfSpeech": "NOUN",
+          "gloss": "the total number counted",
+          "provenance_id": 1,
+          "senses": [
+            114011
+          ],
+          "lemma": [
+            "count"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 236,
+              "topic_name": "Mathematics",
+              "top_level": "Pure Science",
+              "concept_id": 64394
+            }
+          ]
+        },
+        {
+          "id": 95958,
+          "conceptId": 95960,
+          "partOfSpeech": "VERB",
+          "gloss": "include as if by counting",
+          "provenance_id": 1,
+          "senses": [
+            167041
+          ],
+          "lemma": [
+            "count"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 95960
+            }
+          ]
+        },
+        {
+          "id": 96086,
+          "conceptId": 96088,
+          "partOfSpeech": "VERB",
+          "gloss": "take account of",
+          "provenance_id": 1,
+          "senses": [
+            167281,
+            167282
+          ],
+          "lemma": [
+            "reckon",
+            "count"
+          ],
+          "rank": 99992,
+          "domain": [
+            {
+              "topic_id": 236,
+              "topic_name": "Mathematics",
+              "top_level": "Pure Science",
+              "concept_id": 96088
+            }
+          ]
+        },
+        {
+          "id": 96087,
+          "conceptId": 96089,
+          "partOfSpeech": "VERB",
+          "gloss": "have faith or confidence in",
+          "provenance_id": 1,
+          "senses": [
+            167285,
+            167288,
+            167284,
+            167287,
+            167283,
+            167286
+          ],
+          "lemma": [
+            "count",
+            "bet",
+            "depend",
+            "look",
+            "calculate",
+            "reckon"
+          ],
+          "rank": 99993
+        },
+        {
+          "id": 97151,
+          "conceptId": 97152,
+          "partOfSpeech": "VERB",
+          "gloss": "name or recite the numbers",
+          "provenance_id": 1,
+          "senses": [
+            169472
+          ],
+          "lemma": [
+            "count"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97152
+            }
+          ]
+        },
+        {
+          "id": 97152,
+          "conceptId": 97153,
+          "partOfSpeech": "VERB",
+          "gloss": "determine the number or amount of",
+          "provenance_id": 1,
+          "senses": [
+            169475,
+            169476,
+            169473,
+            169474
+          ],
+          "lemma": [
+            "count",
+            "number",
+            "enumerate",
+            "numerate"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97153
+            }
+          ]
+        },
+        {
+          "id": 97162,
+          "conceptId": 97163,
+          "partOfSpeech": "VERB",
+          "gloss": "show consideration for; take into account",
+          "provenance_id": 1,
+          "senses": [
+            169504,
+            169503,
+            169502
+          ],
+          "lemma": [
+            "consider",
+            "count",
+            "weigh"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97163
+            }
+          ]
+        },
+        {
+          "id": 105637,
+          "conceptId": 105637,
+          "partOfSpeech": "VERB",
+          "gloss": "have weight; have import, carry weight",
+          "provenance_id": 1,
+          "senses": [
+            184633,
+            184632,
+            184634
+          ],
+          "lemma": [
+            "count",
+            "matter",
+            "weigh"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 105637
+            }
+          ]
+        },
+        {
+          "id": 106070,
+          "conceptId": 106070,
+          "partOfSpeech": "VERB",
+          "gloss": "put into a group",
+          "provenance_id": 1,
+          "senses": [
+            185470,
+            185469
+          ],
+          "lemma": [
+            "count",
+            "number"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 270,
+              "topic_name": "Pure Science",
+              "top_level": "Pure Science",
+              "concept_id": 106070
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "duration": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/duration/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 3,
+      "raw": [
+        {
+          "id": 27380,
+          "conceptId": 27397,
+          "partOfSpeech": "NOUN",
+          "gloss": "continuance in time",
+          "provenance_id": 1,
+          "senses": [
+            47914,
+            47915
+          ],
+          "lemma": [
+            "duration",
+            "length"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 27397
+            }
+          ]
+        },
+        {
+          "id": 72853,
+          "conceptId": 72858,
+          "partOfSpeech": "NOUN",
+          "gloss": "the property of enduring or continuing in time",
+          "provenance_id": 1,
+          "senses": [
+            128013,
+            128014
+          ],
+          "lemma": [
+            "duration",
+            "continuance"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 138,
+              "topic_name": "Time Period",
+              "top_level": "Time Period",
+              "concept_id": 72858
+            }
+          ]
+        },
+        {
+          "id": 72854,
+          "conceptId": 72859,
+          "partOfSpeech": "NOUN",
+          "gloss": "the period of time during which something continues",
+          "provenance_id": 1,
+          "senses": [
+            128016,
+            128015
+          ],
+          "lemma": [
+            "duration",
+            "continuance"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 138,
+              "topic_name": "Time Period",
+              "top_level": "Time Period",
+              "concept_id": 72859
+            }
+          ]
+        }
+      ],
+      "group": "exact"
+    },
+    "identifier": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/identifier/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 38414,
+          "conceptId": 38423,
+          "partOfSpeech": "NOUN",
+          "gloss": "a symbol that establishes the identity of the one bearing it",
+          "provenance_id": 1,
+          "senses": [
+            66499
+          ],
+          "lemma": [
+            "identifier"
+          ],
+          "rank": 99999
+        }
+      ],
+      "group": "exact",
+      "reused_id_check": {
+        "expected": "UKC-38423",
+        "id_field_match": true,
+        "token_match": true
+      }
+    },
+    "name": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/name/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 15,
+      "raw": [
+        {
+          "id": 5757,
+          "conceptId": 5774,
+          "partOfSpeech": "NOUN",
+          "gloss": "by the sanction or authority of",
+          "provenance_id": 1,
+          "senses": [
+            9582
+          ],
+          "lemma": [
+            "name"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 5774
+            }
+          ]
+        },
+        {
+          "id": 33506,
+          "conceptId": 2,
+          "partOfSpeech": "NOUN",
+          "gloss": "a language unit by which a person or thing is known",
+          "provenance_id": 1,
+          "senses": [
+            58376
+          ],
+          "lemma": [
+            "name"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 140,
+              "topic_name": "Linguistics",
+              "top_level": "Doctrines",
+              "concept_id": 2
+            }
+          ]
+        },
+        {
+          "id": 35405,
+          "conceptId": 35415,
+          "partOfSpeech": "NOUN",
+          "gloss": "a defamatory or abusive word or phrase",
+          "provenance_id": 1,
+          "senses": [
+            61486,
+            61487
+          ],
+          "lemma": [
+            "name",
+            "epithet"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 35415
+            }
+          ]
+        },
+        {
+          "id": 42692,
+          "conceptId": 42700,
+          "partOfSpeech": "NOUN",
+          "gloss": "family based on male descent",
+          "provenance_id": 1,
+          "senses": [
+            73184,
+            73185
+          ],
+          "lemma": [
+            "name",
+            "gens"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 42700
+            }
+          ]
+        },
+        {
+          "id": 51196,
+          "conceptId": 51203,
+          "partOfSpeech": "NOUN",
+          "gloss": "a well-known or notable person",
+          "provenance_id": 1,
+          "senses": [
+            86999,
+            86997,
+            86998
+          ],
+          "lemma": [
+            "name",
+            "figure",
+            "public figure"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 131,
+              "topic_name": "Person",
+              "top_level": "Person",
+              "concept_id": 51203
+            }
+          ]
+        },
+        {
+          "id": 69077,
+          "conceptId": 69082,
+          "partOfSpeech": "NOUN",
+          "gloss": "a person's reputation",
+          "provenance_id": 1,
+          "senses": [
+            121905
+          ],
+          "lemma": [
+            "name"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 139,
+              "topic_name": "Sociology",
+              "top_level": "Social Science",
+              "concept_id": 69082
+            }
+          ]
+        },
+        {
+          "id": 95778,
+          "conceptId": 95780,
+          "partOfSpeech": "VERB",
+          "gloss": "determine or distinguish the nature of a problem or an illness through a diagnostic analysis",
+          "provenance_id": 1,
+          "senses": [
+            166710,
+            166711
+          ],
+          "lemma": [
+            "diagnose",
+            "name"
+          ],
+          "rank": 99991,
+          "domain": [
+            {
+              "topic_id": 179,
+              "topic_name": "Medicine",
+              "top_level": "Applied Science",
+              "concept_id": 95780
+            }
+          ]
+        },
+        {
+          "id": 95810,
+          "conceptId": 95812,
+          "partOfSpeech": "VERB",
+          "gloss": "identify as in botany or biology, for example",
+          "provenance_id": 1,
+          "senses": [
+            166769,
+            166768,
+            166767,
+            166764,
+            166765,
+            166770,
+            166766
+          ],
+          "lemma": [
+            "identify",
+            "discover",
+            "key",
+            "key out",
+            "distinguish",
+            "describe",
+            "name"
+          ],
+          "rank": 99994,
+          "domain": [
+            {
+              "topic_id": 133,
+              "topic_name": "Plants",
+              "top_level": "Plants",
+              "concept_id": 95812
+            },
+            {
+              "topic_id": 130,
+              "topic_name": "Biology",
+              "top_level": "Pure Science",
+              "concept_id": 95812
+            }
+          ]
+        },
+        {
+          "id": 97143,
+          "conceptId": 97144,
+          "partOfSpeech": "VERB",
+          "gloss": "give or make a list of; name individually; give the names of",
+          "provenance_id": 1,
+          "senses": [
+            169455,
+            169454
+          ],
+          "lemma": [
+            "list",
+            "name"
+          ],
+          "rank": 99992,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97144
+            },
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97144
+            }
+          ]
+        },
+        {
+          "id": 97148,
+          "conceptId": 97149,
+          "partOfSpeech": "VERB",
+          "gloss": "mention and identify by name",
+          "provenance_id": 1,
+          "senses": [
+            169469
+          ],
+          "lemma": [
+            "name"
+          ],
+          "rank": 99995,
+          "domain": [
+            {
+              "topic_id": 236,
+              "topic_name": "Mathematics",
+              "top_level": "Pure Science",
+              "concept_id": 97149
+            }
+          ]
+        },
+        {
+          "id": 97506,
+          "conceptId": 97507,
+          "partOfSpeech": "VERB",
+          "gloss": "make reference to",
+          "provenance_id": 1,
+          "senses": [
+            170156,
+            170154,
+            170157,
+            170153,
+            170158,
+            170155
+          ],
+          "lemma": [
+            "mention",
+            "advert",
+            "bring up",
+            "cite",
+            "name",
+            "refer"
+          ],
+          "rank": 99993,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97507
+            }
+          ]
+        },
+        {
+          "id": 97515,
+          "conceptId": 97516,
+          "partOfSpeech": "VERB",
+          "gloss": "give the name or identifying characteristics of; refer to by name or some other identifying characteristic property",
+          "provenance_id": 1,
+          "senses": [
+            170175,
+            170174
+          ],
+          "lemma": [
+            "name",
+            "identify"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97516
+            }
+          ]
+        },
+        {
+          "id": 97527,
+          "conceptId": 97528,
+          "partOfSpeech": "VERB",
+          "gloss": "assign a specified (usually proper) proper name to",
+          "provenance_id": 1,
+          "senses": [
+            170201,
+            170202
+          ],
+          "lemma": [
+            "name",
+            "call"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 97528
+            }
+          ]
+        },
+        {
+          "id": 104473,
+          "conceptId": 104473,
+          "partOfSpeech": "VERB",
+          "gloss": "create and charge with a task or function",
+          "provenance_id": 1,
+          "senses": [
+            182280,
+            182281,
+            182279,
+            182278
+          ],
+          "lemma": [
+            "appoint",
+            "name",
+            "nominate",
+            "constitute"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 147,
+              "topic_name": "Administration",
+              "top_level": "Social Science",
+              "concept_id": 104473
+            }
+          ]
+        },
+        {
+          "id": 104475,
+          "conceptId": 104475,
+          "partOfSpeech": "VERB",
+          "gloss": "charge with a function; charge to be",
+          "provenance_id": 1,
+          "senses": [
+            182283,
+            182285,
+            182284
+          ],
+          "lemma": [
+            "name",
+            "nominate",
+            "make"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 104475
+            }
+          ]
+        }
+      ],
+      "group": "exact",
+      "reused_id_check": {
+        "expected": "UKC-2",
+        "id_field_match": true,
+        "token_match": true
+      }
+    },
+    "latitude": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/latitude/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 4,
+      "raw": [
+        {
+          "id": 27761,
+          "conceptId": 27778,
+          "partOfSpeech": "NOUN",
+          "gloss": "scope for freedom of e.g. action or thought; freedom from restriction",
+          "provenance_id": 1,
+          "senses": [
+            48614
+          ],
+          "lemma": [
+            "latitude"
+          ],
+          "rank": 99996,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 27778
+            }
+          ]
+        },
+        {
+          "id": 45415,
+          "conceptId": 45423,
+          "partOfSpeech": "NOUN",
+          "gloss": "the angular distance between an imaginary line around a heavenly body parallel to its equator and the equator itself",
+          "provenance_id": 1,
+          "senses": [
+            77601
+          ],
+          "lemma": [
+            "latitude"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 149,
+              "topic_name": "Astronomy",
+              "top_level": "Pure Science",
+              "concept_id": 45423
+            }
+          ]
+        },
+        {
+          "id": 45416,
+          "conceptId": 45424,
+          "partOfSpeech": "NOUN",
+          "gloss": "an imaginary line around the Earth parallel to the equator",
+          "provenance_id": 1,
+          "senses": [
+            77605,
+            77602,
+            77603,
+            77604
+          ],
+          "lemma": [
+            "latitude",
+            "line of latitude",
+            "parallel of latitude",
+            "parallel"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 202,
+              "topic_name": "Geography",
+              "top_level": "Pure Science",
+              "concept_id": 45424
+            }
+          ]
+        },
+        {
+          "id": 66694,
+          "conceptId": 66699,
+          "partOfSpeech": "NOUN",
+          "gloss": "freedom from normal restraints in conduct",
+          "provenance_id": 1,
+          "senses": [
+            117905
+          ],
+          "lemma": [
+            "latitude"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 66699
+            }
+          ]
+        }
+      ],
+      "group": "exact",
+      "reused_id_check": {
+        "expected": "UKC-45423",
+        "id_field_match": true,
+        "token_match": true
+      }
+    },
+    "longitude": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/longitude/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 45421,
+          "conceptId": 45429,
+          "partOfSpeech": "NOUN",
+          "gloss": "the angular distance between a point on any meridian and the prime meridian at Greenwich",
+          "provenance_id": 1,
+          "senses": [
+            77617
+          ],
+          "lemma": [
+            "longitude"
+          ],
+          "rank": 99999
+        }
+      ],
+      "group": "exact",
+      "reused_id_check": {
+        "expected": "UKC-45429",
+        "id_field_match": true,
+        "token_match": true
+      }
+    },
+    "phone number": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/phone%20number/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 33997,
+          "conceptId": 34007,
+          "partOfSpeech": "NOUN",
+          "gloss": "the number is used in calling a particular telephone",
+          "provenance_id": 1,
+          "senses": [
+            59139,
+            59140,
+            59138
+          ],
+          "lemma": [
+            "phone number",
+            "telephone number",
+            "number"
+          ],
+          "domain": [
+            {
+              "topic_id": 273,
+              "topic_name": "Telephony",
+              "top_level": "Social Science",
+              "concept_id": 34007
+            }
+          ]
+        }
+      ],
+      "group": "alternate"
+    },
+    "telephone number": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/telephone%20number/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 33997,
+          "conceptId": 34007,
+          "partOfSpeech": "NOUN",
+          "gloss": "the number is used in calling a particular telephone",
+          "provenance_id": 1,
+          "senses": [
+            59139,
+            59140,
+            59138
+          ],
+          "lemma": [
+            "phone number",
+            "telephone number",
+            "number"
+          ],
+          "domain": [
+            {
+              "topic_id": 273,
+              "topic_name": "Telephony",
+              "top_level": "Social Science",
+              "concept_id": 34007
+            }
+          ]
+        }
+      ],
+      "group": "alternate"
+    },
+    "email address": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/email%20address/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 0,
+      "raw": [],
+      "group": "alternate"
+    },
+    "zip code": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/zip%20code/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 33625,
+          "conceptId": 33635,
+          "partOfSpeech": "NOUN",
+          "gloss": "a code of letters and digits added to a postal address to aid in the sorting of mail",
+          "provenance_id": 1,
+          "senses": [
+            58577,
+            58578,
+            58579,
+            58580
+          ],
+          "lemma": [
+            "zip code",
+            "zip",
+            "postcode",
+            "postal code"
+          ],
+          "domain": [
+            {
+              "topic_id": 192,
+              "topic_name": "Town Planning",
+              "top_level": "Applied Science",
+              "concept_id": 33635
+            },
+            {
+              "topic_id": 261,
+              "topic_name": "Post",
+              "top_level": "Social Science",
+              "concept_id": 33635
+            }
+          ]
+        }
+      ],
+      "group": "alternate"
+    },
+    "facility": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/facility/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 5,
+      "raw": [
+        {
+          "id": 2868,
+          "conceptId": 2885,
+          "partOfSpeech": "NOUN",
+          "gloss": "a service that an organization or a piece of equipment offers you",
+          "provenance_id": 1,
+          "senses": [
+            4840
+          ],
+          "lemma": [
+            "facility"
+          ],
+          "rank": 99995
+        },
+        {
+          "id": 2907,
+          "conceptId": 2924,
+          "partOfSpeech": "NOUN",
+          "gloss": "something designed and created to serve a particular function and to afford a particular convenience or service",
+          "provenance_id": 1,
+          "senses": [
+            4900
+          ],
+          "lemma": [
+            "facility"
+          ],
+          "rank": 99996
+        },
+        {
+          "id": 17602,
+          "conceptId": 17619,
+          "partOfSpeech": "NOUN",
+          "gloss": "a building or place that provides a particular service or is used for a particular industry",
+          "provenance_id": 1,
+          "senses": [
+            31684,
+            31683
+          ],
+          "lemma": [
+            "facility",
+            "installation"
+          ],
+          "rank": 99999,
+          "domain": [
+            {
+              "topic_id": 148,
+              "topic_name": "Economy",
+              "top_level": "Social Science",
+              "concept_id": 17619
+            }
+          ]
+        },
+        {
+          "id": 25653,
+          "conceptId": 25670,
+          "partOfSpeech": "NOUN",
+          "gloss": "a natural effortlessness",
+          "provenance_id": 1,
+          "senses": [
+            44579,
+            44578
+          ],
+          "lemma": [
+            "facility",
+            "readiness"
+          ],
+          "rank": 99997,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 25670
+            }
+          ]
+        },
+        {
+          "id": 30362,
+          "conceptId": 30379,
+          "partOfSpeech": "NOUN",
+          "gloss": "skillful performance or ability without difficulty",
+          "provenance_id": 1,
+          "senses": [
+            53239,
+            53235,
+            53237,
+            53238,
+            53236
+          ],
+          "lemma": [
+            "adeptness",
+            "adroitness",
+            "deftness",
+            "facility",
+            "quickness"
+          ],
+          "rank": 99998,
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 30379
+            }
+          ]
+        }
+      ],
+      "group": "alternate"
+    },
+    "health facility": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/health%20facility/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 20104,
+          "conceptId": 20121,
+          "partOfSpeech": "NOUN",
+          "gloss": "building where medicine is practiced",
+          "provenance_id": 1,
+          "senses": [
+            35668,
+            35667,
+            35666
+          ],
+          "lemma": [
+            "medical building",
+            "health facility",
+            "healthcare facility"
+          ],
+          "domain": [
+            {
+              "topic_id": 224,
+              "topic_name": "Buildings",
+              "top_level": "Others",
+              "concept_id": 20121
+            },
+            {
+              "topic_id": 179,
+              "topic_name": "Medicine",
+              "top_level": "Applied Science",
+              "concept_id": 20121
+            },
+            {
+              "topic_id": 192,
+              "topic_name": "Town Planning",
+              "top_level": "Applied Science",
+              "concept_id": 20121
+            }
+          ]
+        }
+      ],
+      "group": "alternate"
+    },
+    "nursing home": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/nursing%20home/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 18879,
+          "conceptId": 18896,
+          "partOfSpeech": "NOUN",
+          "gloss": "an institution where people are cared for",
+          "provenance_id": 1,
+          "senses": [
+            33696,
+            33697,
+            33695
+          ],
+          "lemma": [
+            "home",
+            "nursing home",
+            "rest home"
+          ],
+          "domain": [
+            {
+              "topic_id": 129,
+              "topic_name": "Factotum",
+              "top_level": "Factotum",
+              "concept_id": 18896
+            }
+          ]
+        }
+      ],
+      "group": "alternate"
+    },
+    "url": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/url/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 1,
+      "raw": [
+        {
+          "id": 33637,
+          "conceptId": 33647,
+          "partOfSpeech": "NOUN",
+          "gloss": "the address of a web page on the world wide web",
+          "provenance_id": 1,
+          "senses": [
+            58600,
+            58601,
+            58599
+          ],
+          "lemma": [
+            "url",
+            "uniform resource locator",
+            "universal resource locator"
+          ],
+          "rank": 99999
+        }
+      ],
+      "group": "alternate"
+    },
+    "fax number": {
+      "url": "https://ukc.datascientia.eu/api/synsets/search/fax%20number/1",
+      "status": "ok",
+      "http_code": 200,
+      "content_type": "application/json; charset=utf-8",
+      "match_count": 0,
+      "raw": [],
+      "group": "alternate"
+    }
+  }
+}

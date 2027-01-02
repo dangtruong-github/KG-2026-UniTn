@@ -1,150 +1,44 @@
 """Build the Phase 2 language artefacts for the Territory part (dual UKC + OEWN).
 
-Outputs (in languages/territory/):
-  Language_Resource_Table.csv   one row per term with dual UKC and OEWN columns
+Inputs (JSON config files in DATA_DIR, defaulting to languages/territory/):
+  terms_territory.json          term definitions and kind labels
+  ukc_territory.json            UKC lookup mappings, fetch date, and reused IDs
+  oewn_territory.json           OEWN lookup mappings and lexicon metadata
+
+Outputs (in OUT_DIR, defaulting to languages/territory/):
+  Language_Resource_Table.csv   one row per term (OEWN columns/notes optional via --oewn / --no-oewn)
   TT_Language.ttl               domain language as OWL (Turtle), to open in Protege
 
 Dual alignment policy:
-  - UKC placeholders ("UKC-TODO") and reused Transportation UKC IDs (UKC-2, UKC-38423,
-    UKC-45423, UKC-45429) are preserved verbatim for backfill when ukc.datascientia.eu
-    returns.
+  - UKC placeholders ("UKC-TODO") and reused Transportation UKC IDs (e.g. UKC-2,
+    UKC-38423, UKC-45423, UKC-45429) are preserved verbatim in the source JSON for
+    backfill when ukc.datascientia.eu returns.
   - Open English WordNet (https://en-word.net/) substitutes as the active lexical
-    resource via OEWN_MAP (keyed by lemma, one entry per unique concept).
+    resource via oewn_territory.json (keyed by lemma, one entry per unique concept).
 
 Run:
   python3 scripts/build_language_territory.py
+  python3 scripts/build_language_territory.py --no-oewn
+  python3 scripts/build_language_territory.py --data-dir path/to/jsons --out-dir languages/territory --oewn
 """
+import argparse
 import csv
+import json
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 _HERE = Path(__file__).resolve().parent
 DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
-OUT_DIR = DEFAULT_BASE_DIR / "languages" / "territory"
+DEFAULT_DATA_DIR = DEFAULT_BASE_DIR / "languages" / "territory"
+DEFAULT_OUT_DIR = DEFAULT_BASE_DIR / "languages" / "territory"
+
+TERMS_FILE = "terms_mappings.json"
+UKC_FILE = "ukc_mappings.json"
+OEWN_FILE = "oewn_mappings.json"
+
 BASE = "http://knowdive.disi.unitn.it/etype#"
 UKC_SEARCH = "https://ukc.datascientia.eu/api/synsets/search/{}/1"
-OEWN_HOME = "https://en-word.net/"
-OEWN_LEXICON = "oewn:2025+"
-
-# (term, kind, phase-1 name, gloss, concept id, UKC lemma searched / parent, custom?, dataset columns)
-# kind: E = etype, O = object property, D = data property
-TERMS = [
-    # ---------------- etypes ----------------
-    ("Municipality", "E", "Municipality", "an administrative division of Trentino with a defined territorial boundary",
-     "TTKG26-02", "parent UKC-TODO municipality", True, "T1 istat_limiti_2026_g.zip"),
-    ("HealthFacility", "E", "Health Facility", "any physical location providing healthcare or pharmaceutical services",
-     "TTKG26-07", "parent UKC-TODO medical facility", True, "T3/T4/T5 health_facilities_all.csv"),
-    ("Hospital", "E", "Hospital", "a healthcare facility providing comprehensive medical and inpatient care",
-     "UKC-TODO", "hospital", False, "T3 apss_ospedali.csv"),
-    ("Dispensary", "E", "Dispensary", "a facility for dispensing medication (pharmacy or parapharmacy)",
-     "TTKG26-08", "parent UKC-TODO pharmacy", True, "T4 apss_farmacie.csv / apss_parafarmacie.csv"),
-    ("CareStructure", "E", "Care Structure", "a residential or semi-residential facility providing long-term or specialized care",
-     "TTKG26-09", "parent UKC-TODO care facility", True, "T5 apss_strutture_sanitarie.csv"),
-    ("RehabilitationStructure", "E", "Rehabilitation Structure", "a facility providing therapeutic and rehabilitation services",
-     "TTKG26-10", "parent UKC-TODO rehabilitation", True, "T5 RIASTRUT001.csv"),
-    ("ContactInformation", "E", "Contact Information", "contact details (phone, fax, email, website) for reaching a health facility",
-     "TTKG26-20", "parent UKC-TODO contact", True, "T3/T5 contact_information.csv"),
-    ("CareService", "E", "Care Service", "a type of specialized healthcare assistance offered by a care structure",
-     "TTKG26-21", "parent UKC-TODO service", True, "T5 lookup_care_services.csv"),
-    ("CapacityStatistics", "E", "Capacity Statistics", "annual bed, user, assistance day, admission, and discharge counts for a care structure",
-     "TTKG26-22", "parent UKC-TODO statistic", True, "T5 t5_capacity_statistics.csv"),
-    ("PopulationStatistics", "E", "Population Statistics", "annual resident population counts (total, male, female) for a municipality",
-     "TTKG26-23", "parent UKC-TODO population", True, "T2 demo_istat_posas_2025_comuni.zip"),
-
-    # ---------------- object properties ----------------
-    ("has_municipality", "O", "locatedIn", "the municipality in which a health facility is located",
-     "TTKG26-32", "parent UKC-TODO municipality", True, "T3/T4/T5 istatCode"),
-    ("has_contact_information", "O", "hasContact", "contact details associated with a health facility",
-     "TTKG26-33", "parent UKC-TODO contact", True, "contact_information.facilityId"),
-    ("has_care_service", "O", "hasService", "specialized care service offered by a care structure",
-     "TTKG26-34", "parent UKC-TODO service", True, "t5_facility_care_services.csv"),
-    ("has_capacity_statistics", "O", "hasCapacity", "annual capacity metrics recorded for a care structure",
-     "TTKG26-35", "parent UKC-TODO statistic", True, "t5_capacity_statistics.facilityId"),
-    ("has_population_statistics", "O", "hasPopulation", "annual demographic metrics recorded for a municipality",
-     "TTKG26-36", "parent UKC-TODO population", True, "t2_population_statistics.istatCode"),
-
-    # ---------------- data properties ----------------
-    ("has_identifier", "D", "facilityId / istatCode", "a symbol that establishes the identity of the one bearing it",
-     "UKC-38423", "identifier", False, "facilityId; istatCode"),
-    ("has_name", "D", "name", "a language unit by which a person or thing is known",
-     "UKC-2", "name", False, "name; municipalityName; serviceNameEn"),
-    ("has_latitude", "D", "latitude", "the angular distance north or south of the equator",
-     "UKC-45423", "latitude", False, "latitude; centroidLat"),
-    ("has_longitude", "D", "longitude", "the angular distance east or west of the prime meridian",
-     "UKC-45429", "longitude", False, "longitude; centroidLon"),
-    ("has_address", "D", "address", "the street address of a facility",
-     "UKC-TODO", "address", False, "address"),
-    ("has_postal_code", "D", "cap", "the postal code (CAP) of a facility address",
-     "UKC-TODO", "postal code", False, "cap"),
-    ("has_phone", "D", "phone", "the telephone number of a facility",
-     "UKC-TODO", "telephone", False, "phone"),
-    ("has_fax", "D", "fax", "the fax number of a facility",
-     "UKC-TODO", "fax", False, "fax"),
-    ("has_email", "D", "email", "the institutional email address of a facility (personal emails redacted)",
-     "UKC-TODO", "email", False, "email"),
-    ("has_website", "D", "website", "the official website URL of a facility",
-     "UKC-TODO", "website", False, "website"),
-    ("has_vat_id", "D", "vatId", "the Italian fiscal VAT identifier (Partita IVA) of a facility",
-     "TTKG26-15", "parent UKC-38423 identifier", True, "vatId"),
-    ("has_care_type", "D", "careType", "the care setting classification (residential, semi-residential, etc.)",
-     "TTKG26-18", "parent UKC-TODO type", True, "careType"),
-    ("has_management_type", "D", "managementTypeCode", "the administrative management model (direct public, non-direct, private, classified)",
-     "TTKG26-24", "parent UKC-TODO management", True, "managementTypeCode"),
-    ("has_asl_code", "D", "aslCode", "the local health authority (ASL/APSS) identifier code",
-     "TTKG26-25", "parent UKC-38423 identifier", True, "aslCode"),
-    ("has_dispensary_type", "D", "dispensaryType", "the category of dispensary (ordinary pharmacy, dispensary, parapharmacy, etc.)",
-     "TTKG26-26", "parent UKC-TODO type", True, "dispensaryType; dispensaryCategory"),
-    ("has_area_km2", "D", "areaKm2", "the surface area of a municipality in square kilometers",
-     "UKC-TODO", "area", False, "areaKm2"),
-    ("has_resident_population", "D", "residentPopulation", "total number of residents in a municipality for a reference year",
-     "UKC-TODO", "population", False, "residentPopulation"),
-    ("has_num_beds", "D", "numBeds", "total number of beds or places in a care structure",
-     "TTKG26-27", "parent UKC-TODO capacity", True, "numBeds"),
-    ("has_num_users", "D", "numUsers", "total number of assisted users in a care structure",
-     "TTKG26-28", "parent UKC-TODO count", True, "numUsers"),
-    ("has_num_assistance_days", "D", "numAssistanceDays", "total number of assistance days provided in a reference year",
-     "TTKG26-29", "parent UKC-TODO duration", True, "numAssistanceDays"),
-    ("has_num_admissions", "D", "numAdmissions", "total number of admissions during a reference year",
-     "TTKG26-30", "parent UKC-TODO count", True, "numAdmissions"),
-    ("has_num_discharges", "D", "numDischarges", "total number of discharges during a reference year",
-     "TTKG26-31", "parent UKC-TODO count", True, "numDischarges"),
-    ("has_reference_year", "D", "referenceYear", "the calendar year to which statistical data refers",
-     "UKC-TODO", "year", False, "referenceYear"),
-]
-
-# Dual OEWN alignment table (27 unique lemmas -> (synset_id, ili_id, synset_url, matched_lemma)).
-# Populated from local oewn_candidates.json (lexicon: oewn:2025+).
-# Browser URL format: https://en-word.net/view/synset/<offset-pos>
-# (spot-check oewn-83993005-n in a browser, as it is an OEWN-native synset with no legacy ILI).
-OEWN_MAP: dict[str, tuple[str, str, str, str]] = {
-    "address":          ("oewn-06800007-n", "i72154",             "https://en-word.net/view/synset/06800007-n", "address"),
-    "area":             ("oewn-05135784-n", "i63937",             "https://en-word.net/view/synset/05135784-n", "area"),
-    "capacity":         ("oewn-13801586-n", "i109322",            "https://en-word.net/view/synset/13801586-n", "capacity"),
-    "care facility":    ("oewn-03745009-n", "i56117",             "https://en-word.net/view/synset/03745009-n", "health facility"),
-    "contact":          ("oewn-06271913-n", "i69410",             "https://en-word.net/view/synset/06271913-n", "contact"),
-    "count":            ("oewn-13612964-n", "i108120",            "https://en-word.net/view/synset/13612964-n", "count"),
-    "duration":         ("oewn-15158573-n", "i116723",            "https://en-word.net/view/synset/15158573-n", "duration"),
-    "email":            ("oewn-83993005-n", "none (OEWN-native)", "https://en-word.net/view/synset/83993005-n", "email"),
-    "fax":              ("oewn-03321050-n", "i53562",             "https://en-word.net/view/synset/03321050-n", "fax"),
-    "hospital":         ("oewn-03545775-n", "i54936",             "https://en-word.net/view/synset/03545775-n", "hospital"),
-    "identifier":       ("oewn-07285306-n", "i74891",             "https://en-word.net/view/synset/07285306-n", "identifier"),
-    "latitude":         ("oewn-08613087-n", "i82148",             "https://en-word.net/view/synset/08613087-n", "latitude"),
-    "longitude":        ("oewn-08614224-n", "i82155",             "https://en-word.net/view/synset/08614224-n", "longitude"),
-    "management":       ("oewn-01135602-n", "i41343",             "https://en-word.net/view/synset/01135602-n", "management"),
-    "medical facility": ("oewn-03745009-n", "i56117",             "https://en-word.net/view/synset/03745009-n", "health facility"),
-    "municipality":     ("oewn-08643858-n", "i82317",             "https://en-word.net/view/synset/08643858-n", "municipality"),
-    "name":             ("oewn-06344646-n", "i69761",             "https://en-word.net/view/synset/06344646-n", "name"),
-    "pharmacy":         ("oewn-03254045-n", "i53208",             "https://en-word.net/view/synset/03254045-n", "pharmacy"),
-    "population":       ("oewn-13802016-n", "i109324",            "https://en-word.net/view/synset/13802016-n", "population"),
-    "postal code":      ("oewn-06367112-n", "i69881",             "https://en-word.net/view/synset/06367112-n", "postal code"),
-    "rehabilitation":   ("oewn-00701513-n", "i39118",             "https://en-word.net/view/synset/00701513-n", "rehabilitation"),
-    "service":          ("oewn-01212066-n", "i41723",             "https://en-word.net/view/synset/01212066-n", "service"),
-    "statistic":        ("oewn-06030848-n", "i68423",             "https://en-word.net/view/synset/06030848-n", "statistic"),
-    "telephone":        ("oewn-06437781-n", "i70266",             "https://en-word.net/view/synset/06437781-n", "phone number"),
-    "type":             ("oewn-05848697-n", "i67565",             "https://en-word.net/view/synset/05848697-n", "type"),
-    "website":          ("oewn-06370600-n", "i69898",             "https://en-word.net/view/synset/06370600-n", "website"),
-    "year":             ("oewn-15228587-n", "i117116",            "https://en-word.net/view/synset/15228587-n", "year"),
-}
 
 # Course LTLO parents verified from test.log (LTLO-KG.owl).
 LTLO_NS = "http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#"
@@ -185,15 +79,100 @@ LTLO_LABELS: dict[str, str] = {
     "places": "place",
 }
 
-SUBCLASS_OF = {
+SUBCLASS_OF: dict[str, str] = {
     "Hospital": "HealthFacility",
     "Dispensary": "HealthFacility",
     "CareStructure": "HealthFacility",
     "RehabilitationStructure": "HealthFacility",
 }
 
-KIND = {"E": "etype", "O": "object property", "D": "data property"}
-OWL_KIND = {"E": "owl:Class", "O": "owl:ObjectProperty", "D": "owl:DatatypeProperty"}
+OWL_KIND: dict[str, str] = {
+    "E": "owl:Class",
+    "O": "owl:ObjectProperty",
+    "D": "owl:DatatypeProperty",
+}
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing required JSON config file: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected top-level JSON object in {path}")
+    return data
+
+
+def load_inputs(data_dir: Path) -> tuple[
+    list[dict[str, Any]],
+    dict[str, str],
+    dict[str, dict[str, Any]],
+    str,
+    set[str],
+    dict[str, dict[str, Any]],
+    str,
+    str,
+]:
+    terms_cfg = load_json(data_dir / TERMS_FILE)
+    ukc_cfg = load_json(data_dir / UKC_FILE)
+    oewn_cfg = load_json(data_dir / OEWN_FILE)
+
+    for key in ("kind_labels", "terms"):
+        if key not in terms_cfg:
+            raise KeyError(f"{TERMS_FILE} missing required key: {key!r}")
+    for key in ("fetch_date", "reused_ukc", "mappings"):
+        if key not in ukc_cfg:
+            raise KeyError(f"{UKC_FILE} missing required key: {key!r}")
+    for key in ("lexicon", "source_home", "mappings"):
+        if key not in oewn_cfg:
+            raise KeyError(f"{OEWN_FILE} missing required key: {key!r}")
+
+    terms = terms_cfg["terms"]
+    kind_labels = terms_cfg["kind_labels"]
+    ukc_map = ukc_cfg["mappings"]
+    ukc_fetch_date = ukc_cfg["fetch_date"]
+    reused_ukc = set(ukc_cfg["reused_ukc"])
+    oewn_map = oewn_cfg["mappings"]
+    oewn_lexicon = oewn_cfg["lexicon"]
+    oewn_home = oewn_cfg["source_home"]
+
+    if not terms:
+        raise ValueError(f"{TERMS_FILE} contains no terms")
+
+    if set(ukc_map) != set(oewn_map):
+        diff = sorted(set(ukc_map) ^ set(oewn_map))
+        raise ValueError(f"Key mismatch between {UKC_FILE} and {OEWN_FILE}: {diff}")
+
+    # Validate required fields on entries before building outputs
+    required_term_keys = {
+        "term", "kind", "phase1_name", "gloss", "concept_id",
+        "ukc_ref", "custom", "dataset_columns",
+    }
+    for entry in terms:
+        missing = required_term_keys - set(entry)
+        if missing:
+            raise KeyError(f"Term entry {entry.get('term', '<unknown>')} missing keys: {sorted(missing)}")
+        if entry["kind"] not in kind_labels or entry["kind"] not in OWL_KIND:
+            raise ValueError(f"Unknown kind {entry['kind']!r} for term {entry['term']!r}")
+        lemma = entry.get("query_lemma") or (
+            entry["ukc_ref"].split(" ", 2)[-1]
+            if entry["ukc_ref"].startswith("parent")
+            else entry["ukc_ref"]
+        )
+        if lemma not in ukc_map:
+            raise KeyError(f"Lemma {lemma!r} (term {entry['term']!r}) missing from {UKC_FILE}")
+        if lemma not in oewn_map:
+            raise KeyError(f"Lemma {lemma!r} (term {entry['term']!r}) missing from {OEWN_FILE}")
+
+    for lemma, ukc_entry in ukc_map.items():
+        flag = ukc_entry.get("reused_from_transportation")
+        expected = ukc_entry["concept_id"] in reused_ukc
+        if flag is not None and bool(flag) != expected:
+            raise ValueError(
+                f"{UKC_FILE} mismatch for {lemma!r}: reused_from_transportation={flag} "
+                f"but concept_id {ukc_entry['concept_id']!r} in reused_ukc is {expected}"
+            )
+
+    return terms, kind_labels, ukc_map, ukc_fetch_date, reused_ukc, oewn_map, oewn_lexicon, oewn_home
 
 
 def label(term: str) -> str:
@@ -205,9 +184,49 @@ def label(term: str) -> str:
     return out
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build Phase 2 Territory language artefacts from JSON configs.")
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=DEFAULT_DATA_DIR,
+        help="Directory containing terms_territory.json, ukc_territory.json, and oewn_territory.json",
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=DEFAULT_OUT_DIR,
+        help="Directory where Language_Resource_Table.csv and TT_Language.ttl will be written",
+    )
+    parser.add_argument(
+        "--oewn",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Include or exclude OEWN columns and verification notes in the CSV output (default: --oewn; TTL output is unaffected)",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    args = parse_args()
+    data_dir = args.data_dir.resolve()
+    out_dir = args.out_dir.resolve()
+    include_oewn = args.oewn
+
+    (
+        terms,
+        kind_labels,
+        ukc_map,
+        ukc_fetch_date,
+        reused_ukc,
+        oewn_map,
+        oewn_lexicon,
+        oewn_home,
+    ) = load_inputs(data_dir)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
+    pending_oewn = 0
     ttl = [
         f"@prefix : <{BASE}> .",
         "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
@@ -217,7 +236,7 @@ def main() -> None:
         f"<{BASE[:-1]}> a owl:Ontology ;",
         '    rdfs:label "Territory and Transportation KG - Territory part - domain language (LTLO subset)"@en ;',
         f'    rdfs:comment "Phase 2 output: language terms aligned to LTLO-KG.owl with dual UKC (UKC-TODO preserved) '
-        f'and Open English WordNet ({OEWN_LEXICON}, en-word.net) references. Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .',
+        f'and Open English WordNet ({oewn_lexicon}, en-word.net) references. Custom concepts use TTKG26-nn ids without colliding with Transportation."@en .',
         "",
     ]
 
@@ -242,13 +261,41 @@ def main() -> None:
             "",
         ]
 
-    for term, k, p1, gloss, cid, ref, custom, cols in TERMS:
-        lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
-        ukc_parent = ref.split(" ")[1] if ref.startswith("parent") else cid
-        oewn_id, oewn_ili, oewn_url, oewn_lemma = OEWN_MAP[lemma]
+    for entry in terms:
+        term = entry["term"]
+        k = entry["kind"]
+        p1 = entry["phase1_name"]
+        gloss = entry["gloss"]
+        cid = entry["concept_id"]
+        ref = entry["ukc_ref"]
+        custom = entry["custom"]
+        cols = "; ".join(entry["dataset_columns"])
+        lemma = entry.get("query_lemma") or (ref.split(" ", 2)[-1] if ref.startswith("parent") else ref)
+
+        ukc = ukc_map[lemma]
+        ukc_cid = ukc["concept_id"]
+        ukc_lemma = ukc["matched_lemma"]
+        ukc_query = ukc["search_query"]
+        ukc_prov = ukc["provenance_id"]
+        resolved_cid = cid if custom else ukc_cid
+        resolved_ukc_parent = ukc_cid if custom else resolved_cid
+        ukc_tag = ukc_lemma if ukc_lemma.lower() == lemma.lower() else f"{ukc_lemma}; queried: {lemma}"
+        ukc_via = f" via '{ukc_lemma}'" if ukc_lemma.lower() != lemma.lower() else ""
+        ukc_prov_note = f", prov={ukc_prov}" if ukc_prov != 1 else ""
+
+        oewn = oewn_map[lemma]
+        oewn_id = oewn["synset_id"]
+        if oewn["ili_id"] is not None:
+            oewn_ili = oewn["ili_id"]
+        elif oewn.get("is_oewn_native"):
+            oewn_ili = "none (OEWN-native)"
+        else:
+            oewn_ili = "none"
+        oewn_url = oewn["synset_url"]
+        oewn_lemma = oewn["matched_lemma"]
         oewn_tag = oewn_lemma if oewn_lemma == lemma else f"{oewn_lemma}; queried: {lemma}"
         oewn_field = f"parent {oewn_id} ({oewn_tag})" if custom else f"{oewn_id} ({oewn_tag})"
-        oewn_link = oewn_url or OEWN_HOME
+        oewn_link = oewn_url or oewn_home
 
         ltlo_ref = LTLO_PARENTS.get(term) or LTLO_DP_PARENTS.get(term)
         if ltlo_ref:
@@ -259,45 +306,51 @@ def main() -> None:
             ltlo_str = ""
 
         # Dual verification status
-        if cid.startswith("UKC-") and cid != "UKC-TODO":
-            ukc_status = "Reused from Transportation script (UKC API 2026-12-08)"
-        elif custom and ukc_parent.startswith("UKC-") and ukc_parent != "UKC-TODO":
-            ukc_status = f"Parent {ukc_parent} reused from Transportation script (UKC API 2026-12-08)"
+        if not custom and resolved_cid in reused_ukc:
+            ukc_status = f"Reused from Transportation script; confirmed live in UKC API ({ukc_fetch_date})"
+        elif custom and resolved_ukc_parent in reused_ukc:
+            ukc_status = f"Parent {resolved_ukc_parent} reused from Transportation script; confirmed live in UKC API ({ukc_fetch_date})"
+        elif not custom:
+            ukc_status = f"Verified in UKC API ({ukc_fetch_date}{ukc_prov_note}){ukc_via}"
         else:
-            ukc_status = "Pending UKC API verification"
+            ukc_status = f"Parent {resolved_ukc_parent}{ukc_via} verified in UKC API ({ukc_fetch_date}{ukc_prov_note})"
 
         if oewn_id != "OEWN-TODO":
             via = f" via '{oewn_lemma}'" if oewn_lemma != lemma else ""
             oewn_status = (
-                f"Parent {oewn_id}{via} verified in OEWN ({OEWN_LEXICON})"
-                if custom else f"Verified in OEWN ({OEWN_LEXICON}){via}"
+                f"Parent {oewn_id}{via} verified in OEWN ({oewn_lexicon})"
+                if custom else f"Verified in OEWN ({oewn_lexicon}){via}"
             )
         else:
             oewn_status = "Pending OEWN alignment"
+            pending_oewn += 1
 
-        rows.append({
+        row = {
             "Term": term,
-            "Kind (etype / object property / data property)": KIND[k],
+            "Kind (etype / object property / data property)": kind_labels[k],
             "Phase 1 name": p1,
             "Gloss": gloss,
-            "Parent concept in LTLO / UKC": ltlo_str + (ukc_parent if custom else f"{cid} ({lemma})"),
-            "ConceptID": cid,
-            "Source link": UKC_SEARCH.format(lemma.split("/")[0].replace(" ", "%20")),
-            "OEWN SynsetID": oewn_field,
-            "OEWN ILI": oewn_ili,
-            "OEWN Source link": oewn_link,
+            "Parent concept in LTLO / UKC": ltlo_str + (resolved_ukc_parent if custom else f"{resolved_cid} ({ukc_tag})"),
+            "ConceptID": resolved_cid,
+            "Source link": UKC_SEARCH.format(ukc_query.replace(" ", "%20")),
+        }
+        if include_oewn:
+            row["OEWN SynsetID"] = oewn_field
+            row["OEWN ILI"] = oewn_ili
+            row["OEWN Source link"] = oewn_link
+        row.update({
             "Custom (new) term?": "yes" if custom else "no",
             "Dataset columns": cols,
-            "Verified by": f"{ukc_status}; {oewn_status}",
+            "Verified by": f"{ukc_status}; {oewn_status}" if include_oewn else ukc_status,
         })
+        rows.append(row)
 
-        # Turtle comment keeps both UKC and OEWN references
         g = gloss.replace('"', '\\"')
         oewn_c_tag = oewn_lemma if oewn_lemma == lemma else f"{oewn_lemma}; queried: {lemma}"
         if custom:
-            comment_meta = f"{cid}; UKC parent {ukc_parent}; OEWN parent {oewn_id} [{oewn_c_tag}]"
+            comment_meta = f"{resolved_cid}; UKC parent {resolved_ukc_parent} [{ukc_tag}{ukc_prov_note}]; OEWN parent {oewn_id} [{oewn_c_tag}]"
         else:
-            comment_meta = f"{cid}; OEWN {oewn_id} [{oewn_c_tag}]"
+            comment_meta = f"{resolved_cid} [{ukc_tag}{ukc_prov_note}]; OEWN {oewn_id} [{oewn_c_tag}]"
         lines = [f":{term} a {OWL_KIND[k]} ;"]
         if term in SUBCLASS_OF:
             lines.append(f"    rdfs:subClassOf :{SUBCLASS_OF[term]} ;")
@@ -313,35 +366,40 @@ def main() -> None:
             "",
         ]
 
-    csv_path = OUT_DIR / "Language_Resource_Table.csv"
+    csv_path = out_dir / "Language_Resource_Table.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
 
-    ttl_text = "\n".join(ttl)
-    ttl_path = OUT_DIR / "TT_Language.ttl"
-    ttl_path.write_text(ttl_text, encoding="utf-8")
+    ttl_path = out_dir / "TT_Language.ttl"
+    ttl_path.write_text("\n".join(ttl), encoding="utf-8")
 
     # Sanity checks
-    id_counts = Counter(t[4] for t in TERMS if t[4] != "UKC-TODO")
+    id_counts = Counter(r["ConceptID"] for r in rows)
     dups = {cid: cnt for cid, cnt in id_counts.items() if cnt > 1}
-    term_kinds = {t[0]: t[1] for t in TERMS}
+    assert not dups, f"Duplicate ConceptIDs found: {dups}"
+    assert all(r["ConceptID"] != "UKC-TODO" for r in rows), "Unresolved UKC-TODO ConceptID"
+    assert all("UKC-TODO" not in r["Parent concept in LTLO / UKC"] for r in rows), "Unresolved UKC-TODO parent"
+    assert pending_oewn == 0, "Unresolved OEWN-TODO"
+    if include_oewn:
+        assert all("OEWN-TODO" not in r["OEWN SynsetID"] for r in rows), "Unresolved OEWN-TODO"
+    term_kinds = {t["term"]: t["kind"] for t in terms}
     assert all(term_kinds[t] == "E" for t in LTLO_PARENTS), "Non-etype in LTLO_PARENTS"
     assert all(term_kinds[t] == "D" for t in LTLO_DP_PARENTS), "Non-DP in LTLO_DP_PARENTS"
     ltlo_cls_names = {n for n, _ in LTLO_PARENTS.values()}
     assert all(c in ltlo_cls_names and p in ltlo_cls_names for c, p in LTLO_SUBCLASS_OF.items()), "Missing LTLO stub"
 
-    n = {k: sum(1 for t in TERMS if t[1] == k) for k in "EOD"}
-    c = {k: sum(1 for t in TERMS if t[1] == k and t[6]) for k in "EOD"}
+    n = {k: sum(1 for t in terms if t["kind"] == k) for k in kind_labels}
+    c = {k: sum(1 for t in terms if t["kind"] == k and t["custom"]) for k in kind_labels}
     pending_ukc = sum(1 for r in rows if "Pending UKC API verification" in r["Verified by"])
-    pending_oewn = sum(1 for r in rows if "Pending OEWN alignment" in r["Verified by"])
     print(
-        f"Wrote {csv_path.name} and {ttl_path.name} to {OUT_DIR}\n"
-        f"terms: {len(TERMS)}  etypes {n['E']} (custom {c['E']}), object props {n['O']} (custom {c['O']}), "
+        f"Wrote {csv_path.name} and {ttl_path.name} to {out_dir}\n"
+        f"terms: {len(terms)}  etypes {n['E']} (custom {c['E']}), object props {n['O']} (custom {c['O']}), "
         f"data props {n['D']} (custom {c['D']})\n"
+        f"csv OEWN: {'included' if include_oewn else 'excluded'} | "
         f"duplicate ConceptIDs: {dups or 'none'} | pending UKC: {pending_ukc} | pending OEWN: {pending_oewn} "
-        f"({len(OEWN_MAP)} unique lemmas)"
+        f"({len(oewn_map)} unique lemmas)"
     )
 
 
