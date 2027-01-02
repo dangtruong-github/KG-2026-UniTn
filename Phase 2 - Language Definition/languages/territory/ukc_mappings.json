@@ -1,0 +1,227 @@
+{
+  "fetch_date": "2026-12-30",
+  "reused_ukc": [
+    "UKC-2",
+    "UKC-38423",
+    "UKC-45423",
+    "UKC-45429"
+  ],
+  "mappings": {
+    "address": {
+      "concept_id": "UKC-35724",
+      "synset_id": 35715,
+      "matched_lemma": "address",
+      "search_query": "address",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "area": {
+      "concept_id": "UKC-27784",
+      "synset_id": 27767,
+      "matched_lemma": "area",
+      "search_query": "area",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "capacity": {
+      "concept_id": "UKC-65568",
+      "synset_id": 65561,
+      "matched_lemma": "capacity",
+      "search_query": "capacity",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "care facility": {
+      "concept_id": "UKC-18896",
+      "synset_id": 18879,
+      "matched_lemma": "nursing home",
+      "search_query": "nursing home",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "contact": {
+      "concept_id": "UKC-33176",
+      "synset_id": 33162,
+      "matched_lemma": "contact",
+      "search_query": "contact",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "count": {
+      "concept_id": "UKC-64394",
+      "synset_id": 64387,
+      "matched_lemma": "count",
+      "search_query": "count",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "duration": {
+      "concept_id": "UKC-72859",
+      "synset_id": 72854,
+      "matched_lemma": "duration",
+      "search_query": "duration",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "email": {
+      "concept_id": "UKC-33270",
+      "synset_id": 33256,
+      "matched_lemma": "email",
+      "search_query": "email",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "fax": {
+      "concept_id": "UKC-17623",
+      "synset_id": 17606,
+      "matched_lemma": "fax",
+      "search_query": "fax",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "hospital": {
+      "concept_id": "UKC-18969",
+      "synset_id": 18952,
+      "matched_lemma": "hospital",
+      "search_query": "hospital",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "identifier": {
+      "concept_id": "UKC-38423",
+      "synset_id": 38414,
+      "matched_lemma": "identifier",
+      "search_query": "identifier",
+      "provenance_id": 1,
+      "reused_from_transportation": true
+    },
+    "latitude": {
+      "concept_id": "UKC-45423",
+      "synset_id": 45415,
+      "matched_lemma": "latitude",
+      "search_query": "latitude",
+      "provenance_id": 1,
+      "reused_from_transportation": true
+    },
+    "longitude": {
+      "concept_id": "UKC-45429",
+      "synset_id": 45421,
+      "matched_lemma": "longitude",
+      "search_query": "longitude",
+      "provenance_id": 1,
+      "reused_from_transportation": true
+    },
+    "management": {
+      "concept_id": "UKC-5743",
+      "synset_id": 5726,
+      "matched_lemma": "management",
+      "search_query": "management",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "medical facility": {
+      "concept_id": "UKC-110428",
+      "synset_id": 337028,
+      "matched_lemma": "Medical facility",
+      "search_query": "medical facility",
+      "provenance_id": 25,
+      "reused_from_transportation": false
+    },
+    "municipality": {
+      "concept_id": "UKC-45537",
+      "synset_id": 45529,
+      "matched_lemma": "municipality",
+      "search_query": "municipality",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "name": {
+      "concept_id": "UKC-2",
+      "synset_id": 33506,
+      "matched_lemma": "name",
+      "search_query": "name",
+      "provenance_id": 1,
+      "reused_from_transportation": true
+    },
+    "pharmacy": {
+      "concept_id": "UKC-17277",
+      "synset_id": 17260,
+      "matched_lemma": "pharmacy",
+      "search_query": "pharmacy",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "population": {
+      "concept_id": "UKC-65570",
+      "synset_id": 65563,
+      "matched_lemma": "population",
+      "search_query": "population",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "postal code": {
+      "concept_id": "UKC-33635",
+      "synset_id": 33625,
+      "matched_lemma": "postal code",
+      "search_query": "postal code",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "rehabilitation": {
+      "concept_id": "UKC-3542",
+      "synset_id": 3525,
+      "matched_lemma": "rehabilitation",
+      "search_query": "rehabilitation",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "service": {
+      "concept_id": "UKC-6123",
+      "synset_id": 6106,
+      "matched_lemma": "service",
+      "search_query": "service",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "statistic": {
+      "concept_id": "UKC-32199",
+      "synset_id": 32185,
+      "matched_lemma": "statistic",
+      "search_query": "statistic",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "telephone": {
+      "concept_id": "UKC-34007",
+      "synset_id": 33997,
+      "matched_lemma": "phone number",
+      "search_query": "phone number",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "type": {
+      "concept_id": "UKC-31362",
+      "synset_id": 31347,
+      "matched_lemma": "type",
+      "search_query": "type",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "website": {
+      "concept_id": "UKC-33650",
+      "synset_id": 33640,
+      "matched_lemma": "website",
+      "search_query": "website",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    },
+    "year": {
+      "concept_id": "UKC-73248",
+      "synset_id": 73243,
+      "matched_lemma": "year",
+      "search_query": "year",
+      "provenance_id": 1,
+      "reused_from_transportation": false
+    }
+  }
+}

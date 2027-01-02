@@ -1,0 +1,196 @@
+{
+  "lexicon": "oewn:2025+",
+  "source_home": "https://en-word.net/",
+  "source_file": "oewn_candidates.json",
+  "mappings": {
+    "address": {
+      "synset_id": "oewn-06800007-n",
+      "ili_id": "i72154",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06800007-n",
+      "matched_lemma": "address"
+    },
+    "area": {
+      "synset_id": "oewn-05135784-n",
+      "ili_id": "i63937",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/05135784-n",
+      "matched_lemma": "area"
+    },
+    "capacity": {
+      "synset_id": "oewn-13801586-n",
+      "ili_id": "i109322",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/13801586-n",
+      "matched_lemma": "capacity"
+    },
+    "care facility": {
+      "synset_id": "oewn-03745009-n",
+      "ili_id": "i56117",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/03745009-n",
+      "matched_lemma": "health facility"
+    },
+    "contact": {
+      "synset_id": "oewn-06271913-n",
+      "ili_id": "i69410",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06271913-n",
+      "matched_lemma": "contact"
+    },
+    "count": {
+      "synset_id": "oewn-13612964-n",
+      "ili_id": "i108120",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/13612964-n",
+      "matched_lemma": "count"
+    },
+    "duration": {
+      "synset_id": "oewn-15158573-n",
+      "ili_id": "i116723",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15158573-n",
+      "matched_lemma": "duration"
+    },
+    "email": {
+      "synset_id": "oewn-83993005-n",
+      "ili_id": null,
+      "is_oewn_native": true,
+      "synset_url": "https://en-word.net/view/synset/83993005-n",
+      "matched_lemma": "email"
+    },
+    "fax": {
+      "synset_id": "oewn-03321050-n",
+      "ili_id": "i53562",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/03321050-n",
+      "matched_lemma": "fax"
+    },
+    "hospital": {
+      "synset_id": "oewn-03545775-n",
+      "ili_id": "i54936",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/03545775-n",
+      "matched_lemma": "hospital"
+    },
+    "identifier": {
+      "synset_id": "oewn-07285306-n",
+      "ili_id": "i74891",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/07285306-n",
+      "matched_lemma": "identifier"
+    },
+    "latitude": {
+      "synset_id": "oewn-08613087-n",
+      "ili_id": "i82148",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08613087-n",
+      "matched_lemma": "latitude"
+    },
+    "longitude": {
+      "synset_id": "oewn-08614224-n",
+      "ili_id": "i82155",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08614224-n",
+      "matched_lemma": "longitude"
+    },
+    "management": {
+      "synset_id": "oewn-01135602-n",
+      "ili_id": "i41343",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/01135602-n",
+      "matched_lemma": "management"
+    },
+    "medical facility": {
+      "synset_id": "oewn-03745009-n",
+      "ili_id": "i56117",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/03745009-n",
+      "matched_lemma": "health facility"
+    },
+    "municipality": {
+      "synset_id": "oewn-08643858-n",
+      "ili_id": "i82317",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08643858-n",
+      "matched_lemma": "municipality"
+    },
+    "name": {
+      "synset_id": "oewn-06344646-n",
+      "ili_id": "i69761",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06344646-n",
+      "matched_lemma": "name"
+    },
+    "pharmacy": {
+      "synset_id": "oewn-03254045-n",
+      "ili_id": "i53208",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/03254045-n",
+      "matched_lemma": "pharmacy"
+    },
+    "population": {
+      "synset_id": "oewn-13802016-n",
+      "ili_id": "i109324",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/13802016-n",
+      "matched_lemma": "population"
+    },
+    "postal code": {
+      "synset_id": "oewn-06367112-n",
+      "ili_id": "i69881",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06367112-n",
+      "matched_lemma": "postal code"
+    },
+    "rehabilitation": {
+      "synset_id": "oewn-00701513-n",
+      "ili_id": "i39118",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/00701513-n",
+      "matched_lemma": "rehabilitation"
+    },
+    "service": {
+      "synset_id": "oewn-01212066-n",
+      "ili_id": "i41723",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/01212066-n",
+      "matched_lemma": "service"
+    },
+    "statistic": {
+      "synset_id": "oewn-06030848-n",
+      "ili_id": "i68423",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06030848-n",
+      "matched_lemma": "statistic"
+    },
+    "telephone": {
+      "synset_id": "oewn-06437781-n",
+      "ili_id": "i70266",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06437781-n",
+      "matched_lemma": "phone number"
+    },
+    "type": {
+      "synset_id": "oewn-05848697-n",
+      "ili_id": "i67565",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/05848697-n",
+      "matched_lemma": "type"
+    },
+    "website": {
+      "synset_id": "oewn-06370600-n",
+      "ili_id": "i69898",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06370600-n",
+      "matched_lemma": "website"
+    },
+    "year": {
+      "synset_id": "oewn-15228587-n",
+      "ili_id": "i117116",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15228587-n",
+      "matched_lemma": "year"
+    }
+  }
+}

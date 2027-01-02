@@ -1,0 +1,509 @@
+{
+  "kind_labels": {
+    "E": "etype",
+    "O": "object property",
+    "D": "data property"
+  },
+  "terms": [
+    {
+      "term": "Municipality",
+      "kind": "E",
+      "phase1_name": "Municipality",
+      "gloss": "an administrative division of Trentino with a defined territorial boundary",
+      "concept_id": "TTKG26-02",
+      "ukc_ref": "parent UKC-TODO municipality",
+      "query_lemma": "municipality",
+      "custom": true,
+      "dataset_columns": [
+        "T1 istat_limiti_2026_g.zip"
+      ]
+    },
+    {
+      "term": "HealthFacility",
+      "kind": "E",
+      "phase1_name": "Health Facility",
+      "gloss": "any physical location providing healthcare or pharmaceutical services",
+      "concept_id": "TTKG26-07",
+      "ukc_ref": "parent UKC-TODO medical facility",
+      "query_lemma": "medical facility",
+      "custom": true,
+      "dataset_columns": [
+        "T3/T4/T5 health_facilities_all.csv"
+      ]
+    },
+    {
+      "term": "Hospital",
+      "kind": "E",
+      "phase1_name": "Hospital",
+      "gloss": "a healthcare facility providing comprehensive medical and inpatient care",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "hospital",
+      "query_lemma": "hospital",
+      "custom": false,
+      "dataset_columns": [
+        "T3 apss_ospedali.csv"
+      ]
+    },
+    {
+      "term": "Dispensary",
+      "kind": "E",
+      "phase1_name": "Dispensary",
+      "gloss": "a facility for dispensing medication (pharmacy or parapharmacy)",
+      "concept_id": "TTKG26-08",
+      "ukc_ref": "parent UKC-TODO pharmacy",
+      "query_lemma": "pharmacy",
+      "custom": true,
+      "dataset_columns": [
+        "T4 apss_farmacie.csv / apss_parafarmacie.csv"
+      ]
+    },
+    {
+      "term": "CareStructure",
+      "kind": "E",
+      "phase1_name": "Care Structure",
+      "gloss": "a residential or semi-residential facility providing long-term or specialized care",
+      "concept_id": "TTKG26-09",
+      "ukc_ref": "parent UKC-TODO care facility",
+      "query_lemma": "care facility",
+      "custom": true,
+      "dataset_columns": [
+        "T5 apss_strutture_sanitarie.csv"
+      ]
+    },
+    {
+      "term": "RehabilitationStructure",
+      "kind": "E",
+      "phase1_name": "Rehabilitation Structure",
+      "gloss": "a facility providing therapeutic and rehabilitation services",
+      "concept_id": "TTKG26-10",
+      "ukc_ref": "parent UKC-TODO rehabilitation",
+      "query_lemma": "rehabilitation",
+      "custom": true,
+      "dataset_columns": [
+        "T5 RIASTRUT001.csv"
+      ]
+    },
+    {
+      "term": "ContactInformation",
+      "kind": "E",
+      "phase1_name": "Contact Information",
+      "gloss": "contact details (phone, fax, email, website) for reaching a health facility",
+      "concept_id": "TTKG26-20",
+      "ukc_ref": "parent UKC-TODO contact",
+      "query_lemma": "contact",
+      "custom": true,
+      "dataset_columns": [
+        "T3/T5 contact_information.csv"
+      ]
+    },
+    {
+      "term": "CareService",
+      "kind": "E",
+      "phase1_name": "Care Service",
+      "gloss": "a type of specialized healthcare assistance offered by a care structure",
+      "concept_id": "TTKG26-21",
+      "ukc_ref": "parent UKC-TODO service",
+      "query_lemma": "service",
+      "custom": true,
+      "dataset_columns": [
+        "T5 lookup_care_services.csv"
+      ]
+    },
+    {
+      "term": "CapacityStatistics",
+      "kind": "E",
+      "phase1_name": "Capacity Statistics",
+      "gloss": "annual bed, user, assistance day, admission, and discharge counts for a care structure",
+      "concept_id": "TTKG26-22",
+      "ukc_ref": "parent UKC-TODO statistic",
+      "query_lemma": "statistic",
+      "custom": true,
+      "dataset_columns": [
+        "T5 t5_capacity_statistics.csv"
+      ]
+    },
+    {
+      "term": "PopulationStatistics",
+      "kind": "E",
+      "phase1_name": "Population Statistics",
+      "gloss": "annual resident population counts (total, male, female) for a municipality",
+      "concept_id": "TTKG26-23",
+      "ukc_ref": "parent UKC-TODO population",
+      "query_lemma": "population",
+      "custom": true,
+      "dataset_columns": [
+        "T2 demo_istat_posas_2025_comuni.zip"
+      ]
+    },
+    {
+      "term": "has_municipality",
+      "kind": "O",
+      "phase1_name": "locatedIn",
+      "gloss": "the municipality in which a health facility is located",
+      "concept_id": "TTKG26-32",
+      "ukc_ref": "parent UKC-TODO municipality",
+      "query_lemma": "municipality",
+      "custom": true,
+      "dataset_columns": [
+        "T3/T4/T5 istatCode"
+      ]
+    },
+    {
+      "term": "has_contact_information",
+      "kind": "O",
+      "phase1_name": "hasContact",
+      "gloss": "contact details associated with a health facility",
+      "concept_id": "TTKG26-33",
+      "ukc_ref": "parent UKC-TODO contact",
+      "query_lemma": "contact",
+      "custom": true,
+      "dataset_columns": [
+        "contact_information.facilityId"
+      ]
+    },
+    {
+      "term": "has_care_service",
+      "kind": "O",
+      "phase1_name": "hasService",
+      "gloss": "specialized care service offered by a care structure",
+      "concept_id": "TTKG26-34",
+      "ukc_ref": "parent UKC-TODO service",
+      "query_lemma": "service",
+      "custom": true,
+      "dataset_columns": [
+        "t5_facility_care_services.csv"
+      ]
+    },
+    {
+      "term": "has_capacity_statistics",
+      "kind": "O",
+      "phase1_name": "hasCapacity",
+      "gloss": "annual capacity metrics recorded for a care structure",
+      "concept_id": "TTKG26-35",
+      "ukc_ref": "parent UKC-TODO statistic",
+      "query_lemma": "statistic",
+      "custom": true,
+      "dataset_columns": [
+        "t5_capacity_statistics.facilityId"
+      ]
+    },
+    {
+      "term": "has_population_statistics",
+      "kind": "O",
+      "phase1_name": "hasPopulation",
+      "gloss": "annual demographic metrics recorded for a municipality",
+      "concept_id": "TTKG26-36",
+      "ukc_ref": "parent UKC-TODO population",
+      "query_lemma": "population",
+      "custom": true,
+      "dataset_columns": [
+        "t2_population_statistics.istatCode"
+      ]
+    },
+    {
+      "term": "has_identifier",
+      "kind": "D",
+      "phase1_name": "facilityId / istatCode",
+      "gloss": "a symbol that establishes the identity of the one bearing it",
+      "concept_id": "UKC-38423",
+      "ukc_ref": "identifier",
+      "query_lemma": "identifier",
+      "custom": false,
+      "dataset_columns": [
+        "facilityId",
+        "istatCode"
+      ]
+    },
+    {
+      "term": "has_name",
+      "kind": "D",
+      "phase1_name": "name",
+      "gloss": "a language unit by which a person or thing is known",
+      "concept_id": "UKC-2",
+      "ukc_ref": "name",
+      "query_lemma": "name",
+      "custom": false,
+      "dataset_columns": [
+        "name",
+        "municipalityName",
+        "serviceNameEn"
+      ]
+    },
+    {
+      "term": "has_latitude",
+      "kind": "D",
+      "phase1_name": "latitude",
+      "gloss": "the angular distance north or south of the equator",
+      "concept_id": "UKC-45423",
+      "ukc_ref": "latitude",
+      "query_lemma": "latitude",
+      "custom": false,
+      "dataset_columns": [
+        "latitude",
+        "centroidLat"
+      ]
+    },
+    {
+      "term": "has_longitude",
+      "kind": "D",
+      "phase1_name": "longitude",
+      "gloss": "the angular distance east or west of the prime meridian",
+      "concept_id": "UKC-45429",
+      "ukc_ref": "longitude",
+      "query_lemma": "longitude",
+      "custom": false,
+      "dataset_columns": [
+        "longitude",
+        "centroidLon"
+      ]
+    },
+    {
+      "term": "has_address",
+      "kind": "D",
+      "phase1_name": "address",
+      "gloss": "the street address of a facility",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "address",
+      "query_lemma": "address",
+      "custom": false,
+      "dataset_columns": [
+        "address"
+      ]
+    },
+    {
+      "term": "has_postal_code",
+      "kind": "D",
+      "phase1_name": "cap",
+      "gloss": "the postal code (CAP) of a facility address",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "postal code",
+      "query_lemma": "postal code",
+      "custom": false,
+      "dataset_columns": [
+        "cap"
+      ]
+    },
+    {
+      "term": "has_phone",
+      "kind": "D",
+      "phase1_name": "phone",
+      "gloss": "the telephone number of a facility",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "telephone",
+      "query_lemma": "telephone",
+      "custom": false,
+      "dataset_columns": [
+        "phone"
+      ]
+    },
+    {
+      "term": "has_fax",
+      "kind": "D",
+      "phase1_name": "fax",
+      "gloss": "the fax number of a facility",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "fax",
+      "query_lemma": "fax",
+      "custom": false,
+      "dataset_columns": [
+        "fax"
+      ]
+    },
+    {
+      "term": "has_email",
+      "kind": "D",
+      "phase1_name": "email",
+      "gloss": "the institutional email address of a facility (personal emails redacted)",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "email",
+      "query_lemma": "email",
+      "custom": false,
+      "dataset_columns": [
+        "email"
+      ]
+    },
+    {
+      "term": "has_website",
+      "kind": "D",
+      "phase1_name": "website",
+      "gloss": "the official website URL of a facility",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "website",
+      "query_lemma": "website",
+      "custom": false,
+      "dataset_columns": [
+        "website"
+      ]
+    },
+    {
+      "term": "has_vat_id",
+      "kind": "D",
+      "phase1_name": "vatId",
+      "gloss": "the Italian fiscal VAT identifier (Partita IVA) of a facility",
+      "concept_id": "TTKG26-15",
+      "ukc_ref": "parent UKC-38423 identifier",
+      "query_lemma": "identifier",
+      "custom": true,
+      "dataset_columns": [
+        "vatId"
+      ]
+    },
+    {
+      "term": "has_care_type",
+      "kind": "D",
+      "phase1_name": "careType",
+      "gloss": "the care setting classification (residential, semi-residential, etc.)",
+      "concept_id": "TTKG26-18",
+      "ukc_ref": "parent UKC-TODO type",
+      "query_lemma": "type",
+      "custom": true,
+      "dataset_columns": [
+        "careType"
+      ]
+    },
+    {
+      "term": "has_management_type",
+      "kind": "D",
+      "phase1_name": "managementTypeCode",
+      "gloss": "the administrative management model (direct public, non-direct, private, classified)",
+      "concept_id": "TTKG26-24",
+      "ukc_ref": "parent UKC-TODO management",
+      "query_lemma": "management",
+      "custom": true,
+      "dataset_columns": [
+        "managementTypeCode"
+      ]
+    },
+    {
+      "term": "has_asl_code",
+      "kind": "D",
+      "phase1_name": "aslCode",
+      "gloss": "the local health authority (ASL/APSS) identifier code",
+      "concept_id": "TTKG26-25",
+      "ukc_ref": "parent UKC-38423 identifier",
+      "query_lemma": "identifier",
+      "custom": true,
+      "dataset_columns": [
+        "aslCode"
+      ]
+    },
+    {
+      "term": "has_dispensary_type",
+      "kind": "D",
+      "phase1_name": "dispensaryType",
+      "gloss": "the category of dispensary (ordinary pharmacy, dispensary, parapharmacy, etc.)",
+      "concept_id": "TTKG26-26",
+      "ukc_ref": "parent UKC-TODO type",
+      "query_lemma": "type",
+      "custom": true,
+      "dataset_columns": [
+        "dispensaryType",
+        "dispensaryCategory"
+      ]
+    },
+    {
+      "term": "has_area_km2",
+      "kind": "D",
+      "phase1_name": "areaKm2",
+      "gloss": "the surface area of a municipality in square kilometers",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "area",
+      "query_lemma": "area",
+      "custom": false,
+      "dataset_columns": [
+        "areaKm2"
+      ]
+    },
+    {
+      "term": "has_resident_population",
+      "kind": "D",
+      "phase1_name": "residentPopulation",
+      "gloss": "total number of residents in a municipality for a reference year",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "population",
+      "query_lemma": "population",
+      "custom": false,
+      "dataset_columns": [
+        "residentPopulation"
+      ]
+    },
+    {
+      "term": "has_num_beds",
+      "kind": "D",
+      "phase1_name": "numBeds",
+      "gloss": "total number of beds or places in a care structure",
+      "concept_id": "TTKG26-27",
+      "ukc_ref": "parent UKC-TODO capacity",
+      "query_lemma": "capacity",
+      "custom": true,
+      "dataset_columns": [
+        "numBeds"
+      ]
+    },
+    {
+      "term": "has_num_users",
+      "kind": "D",
+      "phase1_name": "numUsers",
+      "gloss": "total number of assisted users in a care structure",
+      "concept_id": "TTKG26-28",
+      "ukc_ref": "parent UKC-TODO count",
+      "query_lemma": "count",
+      "custom": true,
+      "dataset_columns": [
+        "numUsers"
+      ]
+    },
+    {
+      "term": "has_num_assistance_days",
+      "kind": "D",
+      "phase1_name": "numAssistanceDays",
+      "gloss": "total number of assistance days provided in a reference year",
+      "concept_id": "TTKG26-29",
+      "ukc_ref": "parent UKC-TODO duration",
+      "query_lemma": "duration",
+      "custom": true,
+      "dataset_columns": [
+        "numAssistanceDays"
+      ]
+    },
+    {
+      "term": "has_num_admissions",
+      "kind": "D",
+      "phase1_name": "numAdmissions",
+      "gloss": "total number of admissions during a reference year",
+      "concept_id": "TTKG26-30",
+      "ukc_ref": "parent UKC-TODO count",
+      "query_lemma": "count",
+      "custom": true,
+      "dataset_columns": [
+        "numAdmissions"
+      ]
+    },
+    {
+      "term": "has_num_discharges",
+      "kind": "D",
+      "phase1_name": "numDischarges",
+      "gloss": "total number of discharges during a reference year",
+      "concept_id": "TTKG26-31",
+      "ukc_ref": "parent UKC-TODO count",
+      "query_lemma": "count",
+      "custom": true,
+      "dataset_columns": [
+        "numDischarges"
+      ]
+    },
+    {
+      "term": "has_reference_year",
+      "kind": "D",
+      "phase1_name": "referenceYear",
+      "gloss": "the calendar year to which statistical data refers",
+      "concept_id": "UKC-TODO",
+      "ukc_ref": "year",
+      "query_lemma": "year",
+      "custom": false,
+      "dataset_columns": [
+        "referenceYear"
+      ]
+    }
+  ]
+}
