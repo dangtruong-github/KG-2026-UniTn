@@ -1,7 +1,12 @@
-"""Build the Phase 2 language artefacts from one term list (single source of truth).
+"""Build the Phase 2 language artefacts for the Transportation part (dual UKC + OEWN).
 
-Outputs (in languages/transportation/):
-  Language_Resource_Table.csv   one row per term, with its UKC concept and its WordNet synset
+Inputs (JSON config files in DATA_DIR, defaulting to languages/transportation/):
+  terms_transportation.json     term definitions and kind labels
+  ukc_transportation.json       UKC lookup mappings, lookup/fetch dates, and shared IDs
+  oewn_transportation.json      OEWN lookup mappings and lexicon metadata
+
+Outputs (in OUT_DIR, defaulting to languages/transportation/):
+  Language_Resource_Table.csv   one row per term (OEWN columns/notes optional via --oewn / --no-oewn)
   TT_Language.ttl               domain language as OWL (Turtle), to open in Protege
 
 Every concept has two ids (D-26, same columns as the Territory part, so the two tables can be merged):
@@ -18,132 +23,145 @@ are left to the Territory part, so the numbering has gaps on purpose (no id clas
 has_name, has_identifier, has_latitude and has_longitude are also used by the Territory part: their entry in the
 TTL has to stay identical in both parts.
 
-Run:  .venv/Scripts/python "Phase 2 - Language Definition/scripts/build_language_transportation.py"
+Run:
+  .venv/Scripts/python "Phase 2 - Language Definition/scripts/build_language_transportation.py"
+  python3 scripts/build_language_transportation.py --no-oewn
+  python3 scripts/build_language_transportation.py --data-dir path/to/jsons --out-dir languages/transportation --oewn
 """
+import argparse
 import csv
+import json
 from pathlib import Path
+from typing import Any
 
-_HERE = Path(__file__).resolve().parent.parent
+_HERE = Path(__file__).resolve().parent
 DEFAULT_BASE_DIR = _HERE.parent if _HERE.name == "scripts" else _HERE
-OUT_DIR = DEFAULT_BASE_DIR / "languages" / "transportation"
+DEFAULT_DATA_DIR = DEFAULT_BASE_DIR / "languages" / "transportation"
+DEFAULT_OUT_DIR = DEFAULT_BASE_DIR / "languages" / "transportation"
+
+TERMS_FILE = "terms_mappings.json"
+UKC_FILE = "ukc_mappings.json"
+OEWN_FILE = "oewn_mappings.json"
+
 BASE = "http://knowdive.disi.unitn.it/etype#"
 UKC_SEARCH = "https://ukc.datascientia.eu/api/synsets/search/{}/1"
-OEWN_LINK = "https://en-word.net/view/synset/{}"
-
-# (term, kind, phase-1 name, gloss, concept id, UKC lemma searched / parent, custom?, dataset columns)
-# kind: E = etype, O = object property, D = data property
-TERMS = [
-    # ---------------- etypes ----------------
-    ("Stop", "E", "Stop", "a place where public transport vehicles (bus, train, cable car) stop to let passengers get on and off",
-     "TTKG26-01", "parent UKC-45672 stop", True, "D1 stops.txt"),
-    ("Route", "E", "Route", "a line providing public transit",
-     "UKC-24387", "transit line", False, "D1 routes.txt"),
-    ("TransportMode", "E", "Transport Mode", "the kind of vehicle used on a public transport route (bus, train, cable car)",
-     "TTKG26-03", "parent UKC-16402 conveyance/transport", True, "D1 routes.txt route_type"),
-    ("Trip", "E", "Trip", "one scheduled run of a public transport vehicle along a route, at given times",
-     "TTKG26-04", "parent UKC-1474 journey", True, "D1 trips.txt"),
-    ("StopTime", "E", "Stop Time", "the scheduled arrival and departure of a trip at one of its stops",
-     "TTKG26-05", "parent UKC-56 event", True, "D1 stop_times.txt"),
-    ("ServiceCalendar", "E", "Service Calendar", "the days of the week and the period of validity in which a set of trips runs",
-     "TTKG26-06", "parent UKC-34204 schedule", True, "D1 calendar.txt"),
-    # ---------------- object properties ----------------
-    ("has_transport_mode", "O", "hasMode", "the transport mode used on a route",
-     "TTKG26-03", "parent UKC-16402 conveyance/transport", True, "D1 routes.route_type"),
-    ("has_route", "O", "belongsTo", "the route a trip runs on",
-     "UKC-24387", "transit line", False, "D1 trips.route_id"),
-    ("has_service_calendar", "O", "runsOn", "the service calendar that says on which days a trip runs",
-     "TTKG26-06", "parent UKC-34204 schedule", True, "D1 trips.service_id"),
-    ("has_trip", "O", "partOf", "the trip a stop time belongs to",
-     "TTKG26-04", "parent UKC-1474 journey", True, "D1 stop_times.trip_id"),
-    ("has_stop", "O", "atStop", "the stop where a stop time takes place",
-     "TTKG26-01", "parent UKC-45672 stop", True, "D1 stop_times.stop_id"),
-    # ---------------- data properties ----------------
-    ("has_name", "D", "name", "a language unit by which a person or thing is known",
-     "UKC-2", "name", False, "stop_name; route_type (mode name)"),
-    ("has_identifier", "D", "stopId / routeId / tripId / serviceId / routeTypeCode",
-     "a symbol that establishes the identity of the one bearing it",
-     "UKC-38423", "identifier", False, "stop_id; route_id; trip_id; service_id; route_type"),
-    ("has_latitude", "D", "latitude", "the angular distance between an imaginary line around a heavenly body parallel to its equator and the equator itself",
-     "UKC-45423", "latitude", False, "stop_lat"),
-    ("has_longitude", "D", "longitude", "the angular distance between a point on any meridian and the prime meridian at Greenwich",
-     "UKC-45429", "longitude", False, "stop_lon"),
-    ("has_wheelchair_boarding", "D", "wheelchairBoarding", "whether wheelchair users can board vehicles at a stop",
-     "TTKG26-11", "parent UKC-73864 accessible", True, "stops.wheelchair_boarding (urbano only)"),
-    ("has_short_name", "D", "shortName", "the short public name of a route, usually its number (e.g. 5, B401, R35)",
-     "TTKG26-12", "parent UKC-2 name", True, "route_short_name"),
-    ("has_long_name", "D", "longName", "the full public name of a route, usually listing its main places",
-     "TTKG26-13", "parent UKC-2 name", True, "route_long_name"),
-    ("has_headsign", "D", "headsign", "the destination shown on the vehicle for a trip",
-     "TTKG26-14", "parent UKC-45287 destination", True, "trip_headsign"),
-    ("has_direction", "D", "directionId", "the spatial relation between something and the course along which it points or moves",
-     "UKC-65812", "direction", False, "direction_id"),
-    ("has_arrival_time", "D", "arrivalTime", "the time at which a public conveyance is scheduled to arrive at a given destination",
-     "UKC-73119", "arrival time", False, "arrival_time"),
-    ("has_departure_time", "D", "departureTime", "the time at which a public conveyance is scheduled to depart from a given point of origin",
-     "UKC-73120", "departure time", False, "departure_time"),
-    ("has_stop_sequence", "D", "stopSequence", "the position of a stop in the ordered list of stops of a trip",
-     "TTKG26-19", "parent UKC-44849 sequence", True, "stop_sequence"),
-    ("has_monday", "D", "monday", "the second day of the week; the first working day",
-     "UKC-73032", "monday", False, "calendar.monday"),
-    ("has_tuesday", "D", "(monday … sunday)", "the third day of the week; the second working day",
-     "UKC-73033", "tuesday", False, "calendar.tuesday"),
-    ("has_wednesday", "D", "(monday … sunday)", "the fourth day of the week; the third working day",
-     "UKC-73034", "wednesday", False, "calendar.wednesday"),
-    ("has_thursday", "D", "(monday … sunday)", "the fifth day of the week; the fourth working day",
-     "UKC-73035", "thursday", False, "calendar.thursday"),
-    ("has_friday", "D", "(monday … sunday)", "the sixth day of the week; the fifth working day",
-     "UKC-73036", "friday", False, "calendar.friday"),
-    ("has_saturday", "D", "saturday", "the seventh and last day of the week; observed as the Sabbath by Jews and some Christians",
-     "UKC-73037", "saturday", False, "calendar.saturday"),
-    ("has_sunday", "D", "sunday", "first day of the week; observed as a day of rest and worship by most Christians",
-     "UKC-73031", "sunday", False, "calendar.sunday"),
-    ("has_start_date", "D", "startDate", "the first day on which a service calendar is valid",
-     "TTKG26-16", "parent UKC-73014 date", True, "calendar.start_date"),
-    ("has_end_date", "D", "endDate", "the last day on which a service calendar is valid",
-     "TTKG26-17", "parent UKC-73014 date", True, "calendar.end_date"),
-]
-
-# UKC lemma used in TERMS -> (WordNet synset, ILI id, WordNet word)
-OEWN_MAP = {
-    "accessible":            ("oewn-00019169-a", "i90", "accessible"),
-    "arrival time":          ("oewn-15205769-n", "i116987", "arrival time"),
-    "conveyance/transport":  ("oewn-03105141-n", "i52319", "conveyance"),
-    "date":                  ("oewn-15184779-n", "i116879", "date"),
-    "departure time":        ("oewn-15205929-n", "i116988", "departure time"),
-    "destination":           ("oewn-08585406-n", "i82007", "destination"),
-    "direction":             ("oewn-13849639-n", "i109570", "direction"),
-    "event":                 ("oewn-00029677-n", "i35586", "event"),
-    "friday":                ("oewn-15189510-n", "i116904", "Friday"),
-    "identifier":            ("oewn-07285306-n", "i74891", "identifier"),
-    "journey":               ("oewn-00307252-n", "i37014", "journey"),
-    "latitude":              ("oewn-08613087-n", "i82148", "latitude"),
-    "longitude":             ("oewn-08614224-n", "i82155", "longitude"),
-    "monday":                ("oewn-15189026-n", "i116900", "Monday"),
-    "name":                  ("oewn-06344646-n", "i69761", "name"),
-    "saturday":              ("oewn-15189617-n", "i116905", "Saturday"),
-    "schedule":              ("oewn-06507319-n", "i70591", "schedule"),
-    "sequence":              ("oewn-08476263-n", "i81509", "sequence"),
-    "stop":                  ("oewn-08674524-n", "i82458", "stop"),
-    "sunday":                ("oewn-15188844-n", "i116899", "Sunday"),
-    "thursday":              ("oewn-15189401-n", "i116903", "Thursday"),
-    "transit line":          ("oewn-04479333-n", "i60479", "transit line"),
-    "tuesday":               ("oewn-15189152-n", "i116901", "Tuesday"),
-    "wednesday":             ("oewn-15189280-n", "i116902", "Wednesday"),
-}
 
 # Parents taken from the course LTLO (Phase 1 - Purpose Definition/Information Gathering/knowledge_resources/LTLO-KG.owl).
 # D-24: Stop is placed under LTLO `transport`, next to LTLO bus_stop / bus_station / railway_station / railway_halt.
 # D-26: has_name is placed under LTLO `name`, as in the Territory part. has_identifier is NOT placed under LTLO `code`:
 # that property is the 4-digit OSM feature-class code, not an identifier of one thing.
 LTLO_NS = "http://www.semanticweb.org/lixiaoyue/ontologies/2023/2/untitled-ontology-26#"
-LTLO_PARENTS = {"Stop": ("transport", "A transport related place, such as parking lot, petrol (gas) station, ...")}
-LTLO_DP_PARENTS = {"has_name": ("name", "OSM name data property")}
+LTLO_PARENTS: dict[str, tuple[str, str]] = {
+    "Stop": ("transport", "A transport related place, such as parking lot, petrol (gas) station, ..."),
+}
+LTLO_DP_PARENTS: dict[str, tuple[str, str]] = {
+    "has_name": ("name", "OSM name data property"),
+}
 
-KIND = {"E": "etype", "O": "object property", "D": "data property"}
-OWL_KIND = {"E": "owl:Class", "O": "owl:ObjectProperty", "D": "owl:DatatypeProperty"}
+OWL_KIND: dict[str, str] = {
+    "E": "owl:Class",
+    "O": "owl:ObjectProperty",
+    "D": "owl:DatatypeProperty",
+}
 
 
-def label(term):
+def load_json(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing required JSON config file: {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected top-level JSON object in {path}")
+    return data
+
+
+def load_inputs(data_dir: Path) -> tuple[
+    list[dict[str, Any]],
+    dict[str, str],
+    dict[str, dict[str, Any]],
+    str,
+    str,
+    set[str],
+    dict[str, dict[str, Any]],
+    str,
+    str,
+]:
+    terms_cfg = load_json(data_dir / TERMS_FILE)
+    ukc_cfg = load_json(data_dir / UKC_FILE)
+    oewn_cfg = load_json(data_dir / OEWN_FILE)
+
+    for key in ("kind_labels", "terms"):
+        if key not in terms_cfg:
+            raise KeyError(f"{TERMS_FILE} missing required key: {key!r}")
+    for key in ("fetch_date", "team_verified_date", "shared_ukc", "mappings"):
+        if key not in ukc_cfg:
+            raise KeyError(f"{UKC_FILE} missing required key: {key!r}")
+    for key in ("lexicon", "source_home", "mappings"):
+        if key not in oewn_cfg:
+            raise KeyError(f"{OEWN_FILE} missing required key: {key!r}")
+
+    terms = terms_cfg["terms"]
+    kind_labels = terms_cfg["kind_labels"]
+    ukc_map = ukc_cfg["mappings"]
+    ukc_fetch_date = ukc_cfg["fetch_date"]
+    team_verified_date = ukc_cfg["team_verified_date"]
+    shared_ukc = set(ukc_cfg["shared_ukc"])
+    oewn_map = oewn_cfg["mappings"]
+    oewn_lexicon = oewn_cfg["lexicon"]
+    oewn_home = oewn_cfg["source_home"]
+
+    if not terms:
+        raise ValueError(f"{TERMS_FILE} contains no terms")
+
+    if set(ukc_map) != set(oewn_map):
+        diff = sorted(set(ukc_map) ^ set(oewn_map))
+        raise ValueError(f"Key mismatch between {UKC_FILE} and {OEWN_FILE}: {diff}")
+
+    required_term_keys = {
+        "term", "kind", "phase1_name", "gloss", "concept_id",
+        "ukc_ref", "custom", "dataset_columns",
+    }
+    for entry in terms:
+        missing = required_term_keys - set(entry)
+        if missing:
+            raise KeyError(f"Term entry {entry.get('term', '<unknown>')} missing keys: {sorted(missing)}")
+        if entry["kind"] not in kind_labels or entry["kind"] not in OWL_KIND:
+            raise ValueError(f"Unknown kind {entry['kind']!r} for term {entry['term']!r}")
+        ref = entry["ukc_ref"]
+        lemma = entry.get("query_lemma") or (ref.split(" ", 2)[-1] if ref.startswith("parent") else ref)
+        if lemma not in ukc_map:
+            raise KeyError(f"Lemma {lemma!r} (term {entry['term']!r}) missing from {UKC_FILE}")
+        if lemma not in oewn_map:
+            raise KeyError(f"Lemma {lemma!r} (term {entry['term']!r}) missing from {OEWN_FILE}")
+        expected_ukc_id = ref.split(" ")[1] if ref.startswith("parent") else entry["concept_id"]
+        if expected_ukc_id != ukc_map[lemma]["concept_id"]:
+            raise ValueError(
+                f"UKC ConceptID mismatch for term {entry['term']!r} ({lemma!r}): "
+                f"terms file has {expected_ukc_id!r}, {UKC_FILE} has {ukc_map[lemma]['concept_id']!r}"
+            )
+
+    for lemma, ukc_entry in ukc_map.items():
+        flag = ukc_entry.get("shared_with_territory")
+        expected = ukc_entry["concept_id"] in shared_ukc
+        if flag is not None and bool(flag) != expected:
+            raise ValueError(
+                f"{UKC_FILE} mismatch for {lemma!r}: shared_with_territory={flag} "
+                f"but concept_id {ukc_entry['concept_id']!r} in shared_ukc is {expected}"
+            )
+
+    return (
+        terms,
+        kind_labels,
+        ukc_map,
+        ukc_fetch_date,
+        team_verified_date,
+        shared_ukc,
+        oewn_map,
+        oewn_lexicon,
+        oewn_home,
+    )
+
+
+def label(term: str) -> str:
     """Human label: HealthFacility -> health facility, has_postal_code -> has postal code."""
     if "_" in term:
         return term.replace("_", " ")
@@ -153,30 +171,100 @@ def label(term):
     return out
 
 
-def main():
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build Phase 2 Transportation language artefacts from JSON configs.")
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=DEFAULT_DATA_DIR,
+        help="Directory containing terms_transportation.json, ukc_transportation.json, and oewn_transportation.json",
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=DEFAULT_OUT_DIR,
+        help="Directory where Language_Resource_Table.csv and TT_Language.ttl will be written",
+    )
+    parser.add_argument(
+        "--oewn",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Include or exclude OEWN columns and en-word.net notes in the CSV output (default: --oewn; TTL output is unaffected)",
+    )
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    data_dir = args.data_dir.resolve()
+    out_dir = args.out_dir.resolve()
+    include_oewn = args.oewn
+
+    (
+        terms,
+        kind_labels,
+        ukc_map,
+        ukc_fetch_date,
+        team_verified_date,
+        shared_ukc,
+        oewn_map,
+        _oewn_lexicon,
+        oewn_home,
+    ) = load_inputs(data_dir)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    for term, k, p1, gloss, cid, ref, custom, cols in TERMS:
-        lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
-        parent = ref.split(" ")[1] if ref.startswith("parent") else cid
-        synset, ili, word = OEWN_MAP[lemma]
+    verified_by = (
+        f"Team ({team_verified_date}); ids found with the UKC API and the en-word.net API ({ukc_fetch_date})"
+        if include_oewn
+        else f"Team ({team_verified_date}); ids found with the UKC API ({ukc_fetch_date})"
+    )
+
+    for entry in terms:
+        term = entry["term"]
+        k = entry["kind"]
+        p1 = entry["phase1_name"]
+        gloss = entry["gloss"]
+        cid = entry["concept_id"]
+        ref = entry["ukc_ref"]
+        custom = entry["custom"]
+        cols = "; ".join(entry["dataset_columns"])
+        lemma = entry.get("query_lemma") or (ref.split(" ", 2)[-1] if ref.startswith("parent") else ref)
+
+        ukc = ukc_map[lemma]
+        parent = ukc["concept_id"] if custom else cid
+        ukc_query = ukc["search_query"]
+
+        oewn = oewn_map[lemma]
+        synset = oewn["synset_id"]
+        ili = oewn["ili_id"] if oewn["ili_id"] is not None else ("none (OEWN-native)" if oewn.get("is_oewn_native") else "none")
+        word = oewn["matched_lemma"]
+        oewn_url = oewn["synset_url"] or oewn_home
+
         ltlo = LTLO_PARENTS.get(term) or LTLO_DP_PARENTS.get(term)
-        rows.append({
+        row = {
             "Term": term,
-            "Kind (etype / object property / data property)": KIND[k],
+            "Kind (etype / object property / data property)": kind_labels[k],
             "Phase 1 name": p1,
             "Gloss": gloss,
             "Parent concept in LTLO / UKC": (f"LTLO {ltlo[0]}; " if ltlo else "")
                                             + (parent if custom else f"{cid} ({lemma})"),
             "ConceptID": cid,
-            "Source link": UKC_SEARCH.format(lemma.split("/")[0].replace(" ", "%20")),
-            "OEWN SynsetID": f"parent {synset} ({word})" if custom else f"{synset} ({word})",
-            "OEWN ILI": ili,
-            "OEWN Source link": OEWN_LINK.format(synset[len("oewn-"):]),
+            "Source link": UKC_SEARCH.format(ukc_query.replace(" ", "%20")),
+        }
+        if include_oewn:
+            row["OEWN SynsetID"] = f"parent {synset} ({word})" if custom else f"{synset} ({word})"
+            row["OEWN ILI"] = ili
+            row["OEWN Source link"] = oewn_url
+        row.update({
             "Custom (new) term?": "yes" if custom else "no",
             "Dataset columns": cols,
-            "Verified by": "Team (2026-12-31); ids found with the UKC API and the en-word.net API (2026-12-30)",
+            "Verified by": verified_by,
         })
-    with open(OUT_DIR / "Language_Resource_Table.csv", "w", newline="", encoding="utf-8") as f:
+        rows.append(row)
+
+    csv_path = out_dir / "Language_Resource_Table.csv"
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -194,19 +282,37 @@ def main():
         "",
     ]
     for name, gloss in sorted(set(LTLO_PARENTS.values())):  # declare the reused LTLO classes
-        ttl += [f"ltlo:{name} a owl:Class ;",
-                f'    rdfs:label "{name}"@en ;',
-                f'    rdfs:comment "{gloss} (course LTLO-KG.owl)"@en .', ""]
+        ttl += [
+            f"ltlo:{name} a owl:Class ;",
+            f'    rdfs:label "{name}"@en ;',
+            f'    rdfs:comment "{gloss} (course LTLO-KG.owl)"@en .',
+            "",
+        ]
     for name, gloss in sorted(set(LTLO_DP_PARENTS.values())):
-        ttl += [f"ltlo:{name} a owl:DatatypeProperty ;",
-                f'    rdfs:label "{name}"@en ;',
-                f'    rdfs:comment "{gloss} (course LTLO-KG.owl)"@en .', ""]
-    for term, k, _, gloss, cid, ref, custom, _ in TERMS:
+        ttl += [
+            f"ltlo:{name} a owl:DatatypeProperty ;",
+            f'    rdfs:label "{name}"@en ;',
+            f'    rdfs:comment "{gloss} (course LTLO-KG.owl)"@en .',
+            "",
+        ]
+    for entry in terms:
+        term = entry["term"]
+        k = entry["kind"]
+        gloss = entry["gloss"]
+        cid = entry["concept_id"]
+        ref = entry["ukc_ref"]
+        custom = entry["custom"]
         g = gloss.replace('"', '\\"')
-        lemma = ref.split(" ", 2)[-1] if ref.startswith("parent") else ref
-        synset, _, word = OEWN_MAP[lemma]
-        extra = (f"; UKC parent {ref.split(' ')[1]}; OEWN parent {synset} [{word}]" if custom
-                 else f"; OEWN {synset} [{word}]")
+        lemma = entry.get("query_lemma") or (ref.split(" ", 2)[-1] if ref.startswith("parent") else ref)
+        parent = ukc_map[lemma]["concept_id"]
+        oewn = oewn_map[lemma]
+        synset = oewn["synset_id"]
+        word = oewn["matched_lemma"]
+        extra = (
+            f"; UKC parent {parent}; OEWN parent {synset} [{word}]"
+            if custom
+            else f"; OEWN {synset} [{word}]"
+        )
         lines = [f":{term} a {OWL_KIND[k]} ;"]
         if term in LTLO_PARENTS:
             extra += f"; LTLO parent {LTLO_PARENTS[term][0]}"
@@ -214,14 +320,31 @@ def main():
         if term in LTLO_DP_PARENTS:
             extra += f"; LTLO parent {LTLO_DP_PARENTS[term][0]}"
             lines.append(f"    rdfs:subPropertyOf ltlo:{LTLO_DP_PARENTS[term][0]} ;")
-        ttl += lines + [f'    rdfs:label "{label(term)}"@en ;',
-                        f'    rdfs:comment "{g} ({cid}{extra})"@en .', ""]
-    (OUT_DIR / "TT_Language.ttl").write_text("\n".join(ttl), encoding="utf-8", newline="\n")
+        ttl += lines + [
+            f'    rdfs:label "{label(term)}"@en ;',
+            f'    rdfs:comment "{g} ({cid}{extra})"@en .',
+            "",
+        ]
+    ttl_path = out_dir / "TT_Language.ttl"
+    ttl_path.write_text("\n".join(ttl), encoding="utf-8", newline="\n")
 
-    n = {k: sum(1 for t in TERMS if t[1] == k) for k in "EOD"}
-    c = {k: sum(1 for t in TERMS if t[1] == k and t[6]) for k in "EOD"}
-    print(f"terms: {len(TERMS)}  etypes {n['E']} (custom {c['E']}), object props {n['O']} (custom {c['O']}), "
-          f"data props {n['D']} (custom {c['D']})")
+    # Sanity checks
+    term_kinds = {t["term"]: t["kind"] for t in terms}
+    assert all(term_kinds[t] == "E" for t in LTLO_PARENTS), "Non-etype in LTLO_PARENTS"
+    assert all(term_kinds[t] == "D" for t in LTLO_DP_PARENTS), "Non-DP in LTLO_DP_PARENTS"
+    assert all(r["ConceptID"] != "UKC-TODO" for r in rows), "Unresolved UKC-TODO ConceptID"
+    if include_oewn:
+        assert all("OEWN-TODO" not in r["OEWN SynsetID"] for r in rows), "Unresolved OEWN-TODO"
+
+    n = {k: sum(1 for t in terms if t["kind"] == k) for k in kind_labels}
+    c = {k: sum(1 for t in terms if t["kind"] == k and t["custom"]) for k in kind_labels}
+    print(
+        f"Wrote {csv_path.name} and {ttl_path.name} to {out_dir}\n"
+        f"terms: {len(terms)}  etypes {n['E']} (custom {c['E']}), object props {n['O']} (custom {c['O']}), "
+        f"data props {n['D']} (custom {c['D']})\n"
+        f"csv OEWN: {'included' if include_oewn else 'excluded'} | "
+        f"shared UKC IDs: {len(shared_ukc)} | unique lemmas: {len(oewn_map)}"
+    )
 
 
 if __name__ == "__main__":

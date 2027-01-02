@@ -1,0 +1,175 @@
+{
+  "lexicon": "Open English WordNet (CC-BY 4.0)",
+  "match_date": "2026-12-30",
+  "source_home": "https://en-word.net/",
+  "mappings": {
+    "accessible": {
+      "synset_id": "oewn-00019169-a",
+      "ili_id": "i90",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/00019169-a",
+      "matched_lemma": "accessible"
+    },
+    "arrival time": {
+      "synset_id": "oewn-15205769-n",
+      "ili_id": "i116987",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15205769-n",
+      "matched_lemma": "arrival time"
+    },
+    "conveyance/transport": {
+      "synset_id": "oewn-03105141-n",
+      "ili_id": "i52319",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/03105141-n",
+      "matched_lemma": "conveyance"
+    },
+    "date": {
+      "synset_id": "oewn-15184779-n",
+      "ili_id": "i116879",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15184779-n",
+      "matched_lemma": "date"
+    },
+    "departure time": {
+      "synset_id": "oewn-15205929-n",
+      "ili_id": "i116988",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15205929-n",
+      "matched_lemma": "departure time"
+    },
+    "destination": {
+      "synset_id": "oewn-08585406-n",
+      "ili_id": "i82007",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08585406-n",
+      "matched_lemma": "destination"
+    },
+    "direction": {
+      "synset_id": "oewn-13849639-n",
+      "ili_id": "i109570",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/13849639-n",
+      "matched_lemma": "direction"
+    },
+    "event": {
+      "synset_id": "oewn-00029677-n",
+      "ili_id": "i35586",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/00029677-n",
+      "matched_lemma": "event"
+    },
+    "friday": {
+      "synset_id": "oewn-15189510-n",
+      "ili_id": "i116904",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15189510-n",
+      "matched_lemma": "Friday"
+    },
+    "identifier": {
+      "synset_id": "oewn-07285306-n",
+      "ili_id": "i74891",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/07285306-n",
+      "matched_lemma": "identifier"
+    },
+    "journey": {
+      "synset_id": "oewn-00307252-n",
+      "ili_id": "i37014",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/00307252-n",
+      "matched_lemma": "journey"
+    },
+    "latitude": {
+      "synset_id": "oewn-08613087-n",
+      "ili_id": "i82148",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08613087-n",
+      "matched_lemma": "latitude"
+    },
+    "longitude": {
+      "synset_id": "oewn-08614224-n",
+      "ili_id": "i82155",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08614224-n",
+      "matched_lemma": "longitude"
+    },
+    "monday": {
+      "synset_id": "oewn-15189026-n",
+      "ili_id": "i116900",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15189026-n",
+      "matched_lemma": "Monday"
+    },
+    "name": {
+      "synset_id": "oewn-06344646-n",
+      "ili_id": "i69761",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06344646-n",
+      "matched_lemma": "name"
+    },
+    "saturday": {
+      "synset_id": "oewn-15189617-n",
+      "ili_id": "i116905",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15189617-n",
+      "matched_lemma": "Saturday"
+    },
+    "schedule": {
+      "synset_id": "oewn-06507319-n",
+      "ili_id": "i70591",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/06507319-n",
+      "matched_lemma": "schedule"
+    },
+    "sequence": {
+      "synset_id": "oewn-08476263-n",
+      "ili_id": "i81509",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08476263-n",
+      "matched_lemma": "sequence"
+    },
+    "stop": {
+      "synset_id": "oewn-08674524-n",
+      "ili_id": "i82458",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/08674524-n",
+      "matched_lemma": "stop"
+    },
+    "sunday": {
+      "synset_id": "oewn-15188844-n",
+      "ili_id": "i116899",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15188844-n",
+      "matched_lemma": "Sunday"
+    },
+    "thursday": {
+      "synset_id": "oewn-15189401-n",
+      "ili_id": "i116903",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15189401-n",
+      "matched_lemma": "Thursday"
+    },
+    "transit line": {
+      "synset_id": "oewn-04479333-n",
+      "ili_id": "i60479",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/04479333-n",
+      "matched_lemma": "transit line"
+    },
+    "tuesday": {
+      "synset_id": "oewn-15189152-n",
+      "ili_id": "i116901",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15189152-n",
+      "matched_lemma": "Tuesday"
+    },
+    "wednesday": {
+      "synset_id": "oewn-15189280-n",
+      "ili_id": "i116902",
+      "is_oewn_native": false,
+      "synset_url": "https://en-word.net/view/synset/15189280-n",
+      "matched_lemma": "Wednesday"
+    }
+  }
+}

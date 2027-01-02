@@ -1,0 +1,205 @@
+{
+  "initial_lookup_date": "2026-12-08",
+  "fetch_date": "2026-12-30",
+  "team_verified_date": "2026-12-31",
+  "shared_ukc": [
+    "UKC-2",
+    "UKC-38423",
+    "UKC-45423",
+    "UKC-45429"
+  ],
+  "mappings": {
+    "accessible": {
+      "concept_id": "UKC-73864",
+      "synset_id": null,
+      "matched_lemma": "accessible",
+      "search_query": "accessible",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "arrival time": {
+      "concept_id": "UKC-73119",
+      "synset_id": null,
+      "matched_lemma": "arrival time",
+      "search_query": "arrival time",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "conveyance/transport": {
+      "concept_id": "UKC-16402",
+      "synset_id": null,
+      "matched_lemma": "conveyance/transport",
+      "search_query": "conveyance",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "date": {
+      "concept_id": "UKC-73014",
+      "synset_id": null,
+      "matched_lemma": "date",
+      "search_query": "date",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "departure time": {
+      "concept_id": "UKC-73120",
+      "synset_id": null,
+      "matched_lemma": "departure time",
+      "search_query": "departure time",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "destination": {
+      "concept_id": "UKC-45287",
+      "synset_id": null,
+      "matched_lemma": "destination",
+      "search_query": "destination",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "direction": {
+      "concept_id": "UKC-65812",
+      "synset_id": null,
+      "matched_lemma": "direction",
+      "search_query": "direction",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "event": {
+      "concept_id": "UKC-56",
+      "synset_id": null,
+      "matched_lemma": "event",
+      "search_query": "event",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "friday": {
+      "concept_id": "UKC-73036",
+      "synset_id": null,
+      "matched_lemma": "friday",
+      "search_query": "friday",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "identifier": {
+      "concept_id": "UKC-38423",
+      "synset_id": null,
+      "matched_lemma": "identifier",
+      "search_query": "identifier",
+      "provenance_id": null,
+      "shared_with_territory": true
+    },
+    "journey": {
+      "concept_id": "UKC-1474",
+      "synset_id": null,
+      "matched_lemma": "journey",
+      "search_query": "journey",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "latitude": {
+      "concept_id": "UKC-45423",
+      "synset_id": null,
+      "matched_lemma": "latitude",
+      "search_query": "latitude",
+      "provenance_id": null,
+      "shared_with_territory": true
+    },
+    "longitude": {
+      "concept_id": "UKC-45429",
+      "synset_id": null,
+      "matched_lemma": "longitude",
+      "search_query": "longitude",
+      "provenance_id": null,
+      "shared_with_territory": true
+    },
+    "monday": {
+      "concept_id": "UKC-73032",
+      "synset_id": null,
+      "matched_lemma": "monday",
+      "search_query": "monday",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "name": {
+      "concept_id": "UKC-2",
+      "synset_id": null,
+      "matched_lemma": "name",
+      "search_query": "name",
+      "provenance_id": null,
+      "shared_with_territory": true
+    },
+    "saturday": {
+      "concept_id": "UKC-73037",
+      "synset_id": null,
+      "matched_lemma": "saturday",
+      "search_query": "saturday",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "schedule": {
+      "concept_id": "UKC-34204",
+      "synset_id": null,
+      "matched_lemma": "schedule",
+      "search_query": "schedule",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "sequence": {
+      "concept_id": "UKC-44849",
+      "synset_id": null,
+      "matched_lemma": "sequence",
+      "search_query": "sequence",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "stop": {
+      "concept_id": "UKC-45672",
+      "synset_id": null,
+      "matched_lemma": "stop",
+      "search_query": "stop",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "sunday": {
+      "concept_id": "UKC-73031",
+      "synset_id": null,
+      "matched_lemma": "sunday",
+      "search_query": "sunday",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "thursday": {
+      "concept_id": "UKC-73035",
+      "synset_id": null,
+      "matched_lemma": "thursday",
+      "search_query": "thursday",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "transit line": {
+      "concept_id": "UKC-24387",
+      "synset_id": null,
+      "matched_lemma": "transit line",
+      "search_query": "transit line",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "tuesday": {
+      "concept_id": "UKC-73033",
+      "synset_id": null,
+      "matched_lemma": "tuesday",
+      "search_query": "tuesday",
+      "provenance_id": null,
+      "shared_with_territory": false
+    },
+    "wednesday": {
+      "concept_id": "UKC-73034",
+      "synset_id": null,
+      "matched_lemma": "wednesday",
+      "search_query": "wednesday",
+      "provenance_id": null,
+      "shared_with_territory": false
+    }
+  }
+}

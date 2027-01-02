@@ -1,0 +1,430 @@
+{
+  "kind_labels": {
+    "E": "etype",
+    "O": "object property",
+    "D": "data property"
+  },
+  "terms": [
+    {
+      "term": "Stop",
+      "kind": "E",
+      "phase1_name": "Stop",
+      "gloss": "a place where public transport vehicles (bus, train, cable car) stop to let passengers get on and off",
+      "concept_id": "TTKG26-01",
+      "ukc_ref": "parent UKC-45672 stop",
+      "query_lemma": "stop",
+      "custom": true,
+      "dataset_columns": [
+        "D1 stops.txt"
+      ]
+    },
+    {
+      "term": "Route",
+      "kind": "E",
+      "phase1_name": "Route",
+      "gloss": "a line providing public transit",
+      "concept_id": "UKC-24387",
+      "ukc_ref": "transit line",
+      "query_lemma": "transit line",
+      "custom": false,
+      "dataset_columns": [
+        "D1 routes.txt"
+      ]
+    },
+    {
+      "term": "TransportMode",
+      "kind": "E",
+      "phase1_name": "Transport Mode",
+      "gloss": "the kind of vehicle used on a public transport route (bus, train, cable car)",
+      "concept_id": "TTKG26-03",
+      "ukc_ref": "parent UKC-16402 conveyance/transport",
+      "query_lemma": "conveyance/transport",
+      "custom": true,
+      "dataset_columns": [
+        "D1 routes.txt route_type"
+      ]
+    },
+    {
+      "term": "Trip",
+      "kind": "E",
+      "phase1_name": "Trip",
+      "gloss": "one scheduled run of a public transport vehicle along a route, at given times",
+      "concept_id": "TTKG26-04",
+      "ukc_ref": "parent UKC-1474 journey",
+      "query_lemma": "journey",
+      "custom": true,
+      "dataset_columns": [
+        "D1 trips.txt"
+      ]
+    },
+    {
+      "term": "StopTime",
+      "kind": "E",
+      "phase1_name": "Stop Time",
+      "gloss": "the scheduled arrival and departure of a trip at one of its stops",
+      "concept_id": "TTKG26-05",
+      "ukc_ref": "parent UKC-56 event",
+      "query_lemma": "event",
+      "custom": true,
+      "dataset_columns": [
+        "D1 stop_times.txt"
+      ]
+    },
+    {
+      "term": "ServiceCalendar",
+      "kind": "E",
+      "phase1_name": "Service Calendar",
+      "gloss": "the days of the week and the period of validity in which a set of trips runs",
+      "concept_id": "TTKG26-06",
+      "ukc_ref": "parent UKC-34204 schedule",
+      "query_lemma": "schedule",
+      "custom": true,
+      "dataset_columns": [
+        "D1 calendar.txt"
+      ]
+    },
+    {
+      "term": "has_transport_mode",
+      "kind": "O",
+      "phase1_name": "hasMode",
+      "gloss": "the transport mode used on a route",
+      "concept_id": "TTKG26-03",
+      "ukc_ref": "parent UKC-16402 conveyance/transport",
+      "query_lemma": "conveyance/transport",
+      "custom": true,
+      "dataset_columns": [
+        "D1 routes.route_type"
+      ]
+    },
+    {
+      "term": "has_route",
+      "kind": "O",
+      "phase1_name": "belongsTo",
+      "gloss": "the route a trip runs on",
+      "concept_id": "UKC-24387",
+      "ukc_ref": "transit line",
+      "query_lemma": "transit line",
+      "custom": false,
+      "dataset_columns": [
+        "D1 trips.route_id"
+      ]
+    },
+    {
+      "term": "has_service_calendar",
+      "kind": "O",
+      "phase1_name": "runsOn",
+      "gloss": "the service calendar that says on which days a trip runs",
+      "concept_id": "TTKG26-06",
+      "ukc_ref": "parent UKC-34204 schedule",
+      "query_lemma": "schedule",
+      "custom": true,
+      "dataset_columns": [
+        "D1 trips.service_id"
+      ]
+    },
+    {
+      "term": "has_trip",
+      "kind": "O",
+      "phase1_name": "partOf",
+      "gloss": "the trip a stop time belongs to",
+      "concept_id": "TTKG26-04",
+      "ukc_ref": "parent UKC-1474 journey",
+      "query_lemma": "journey",
+      "custom": true,
+      "dataset_columns": [
+        "D1 stop_times.trip_id"
+      ]
+    },
+    {
+      "term": "has_stop",
+      "kind": "O",
+      "phase1_name": "atStop",
+      "gloss": "the stop where a stop time takes place",
+      "concept_id": "TTKG26-01",
+      "ukc_ref": "parent UKC-45672 stop",
+      "query_lemma": "stop",
+      "custom": true,
+      "dataset_columns": [
+        "D1 stop_times.stop_id"
+      ]
+    },
+    {
+      "term": "has_name",
+      "kind": "D",
+      "phase1_name": "name",
+      "gloss": "a language unit by which a person or thing is known",
+      "concept_id": "UKC-2",
+      "ukc_ref": "name",
+      "query_lemma": "name",
+      "custom": false,
+      "dataset_columns": [
+        "stop_name",
+        "route_type (mode name)"
+      ]
+    },
+    {
+      "term": "has_identifier",
+      "kind": "D",
+      "phase1_name": "stopId / routeId / tripId / serviceId / routeTypeCode",
+      "gloss": "a symbol that establishes the identity of the one bearing it",
+      "concept_id": "UKC-38423",
+      "ukc_ref": "identifier",
+      "query_lemma": "identifier",
+      "custom": false,
+      "dataset_columns": [
+        "stop_id",
+        "route_id",
+        "trip_id",
+        "service_id",
+        "route_type"
+      ]
+    },
+    {
+      "term": "has_latitude",
+      "kind": "D",
+      "phase1_name": "latitude",
+      "gloss": "the angular distance between an imaginary line around a heavenly body parallel to its equator and the equator itself",
+      "concept_id": "UKC-45423",
+      "ukc_ref": "latitude",
+      "query_lemma": "latitude",
+      "custom": false,
+      "dataset_columns": [
+        "stop_lat"
+      ]
+    },
+    {
+      "term": "has_longitude",
+      "kind": "D",
+      "phase1_name": "longitude",
+      "gloss": "the angular distance between a point on any meridian and the prime meridian at Greenwich",
+      "concept_id": "UKC-45429",
+      "ukc_ref": "longitude",
+      "query_lemma": "longitude",
+      "custom": false,
+      "dataset_columns": [
+        "stop_lon"
+      ]
+    },
+    {
+      "term": "has_wheelchair_boarding",
+      "kind": "D",
+      "phase1_name": "wheelchairBoarding",
+      "gloss": "whether wheelchair users can board vehicles at a stop",
+      "concept_id": "TTKG26-11",
+      "ukc_ref": "parent UKC-73864 accessible",
+      "query_lemma": "accessible",
+      "custom": true,
+      "dataset_columns": [
+        "stops.wheelchair_boarding (urbano only)"
+      ]
+    },
+    {
+      "term": "has_short_name",
+      "kind": "D",
+      "phase1_name": "shortName",
+      "gloss": "the short public name of a route, usually its number (e.g. 5, B401, R35)",
+      "concept_id": "TTKG26-12",
+      "ukc_ref": "parent UKC-2 name",
+      "query_lemma": "name",
+      "custom": true,
+      "dataset_columns": [
+        "route_short_name"
+      ]
+    },
+    {
+      "term": "has_long_name",
+      "kind": "D",
+      "phase1_name": "longName",
+      "gloss": "the full public name of a route, usually listing its main places",
+      "concept_id": "TTKG26-13",
+      "ukc_ref": "parent UKC-2 name",
+      "query_lemma": "name",
+      "custom": true,
+      "dataset_columns": [
+        "route_long_name"
+      ]
+    },
+    {
+      "term": "has_headsign",
+      "kind": "D",
+      "phase1_name": "headsign",
+      "gloss": "the destination shown on the vehicle for a trip",
+      "concept_id": "TTKG26-14",
+      "ukc_ref": "parent UKC-45287 destination",
+      "query_lemma": "destination",
+      "custom": true,
+      "dataset_columns": [
+        "trip_headsign"
+      ]
+    },
+    {
+      "term": "has_direction",
+      "kind": "D",
+      "phase1_name": "directionId",
+      "gloss": "the spatial relation between something and the course along which it points or moves",
+      "concept_id": "UKC-65812",
+      "ukc_ref": "direction",
+      "query_lemma": "direction",
+      "custom": false,
+      "dataset_columns": [
+        "direction_id"
+      ]
+    },
+    {
+      "term": "has_arrival_time",
+      "kind": "D",
+      "phase1_name": "arrivalTime",
+      "gloss": "the time at which a public conveyance is scheduled to arrive at a given destination",
+      "concept_id": "UKC-73119",
+      "ukc_ref": "arrival time",
+      "query_lemma": "arrival time",
+      "custom": false,
+      "dataset_columns": [
+        "arrival_time"
+      ]
+    },
+    {
+      "term": "has_departure_time",
+      "kind": "D",
+      "phase1_name": "departureTime",
+      "gloss": "the time at which a public conveyance is scheduled to depart from a given point of origin",
+      "concept_id": "UKC-73120",
+      "ukc_ref": "departure time",
+      "query_lemma": "departure time",
+      "custom": false,
+      "dataset_columns": [
+        "departure_time"
+      ]
+    },
+    {
+      "term": "has_stop_sequence",
+      "kind": "D",
+      "phase1_name": "stopSequence",
+      "gloss": "the position of a stop in the ordered list of stops of a trip",
+      "concept_id": "TTKG26-19",
+      "ukc_ref": "parent UKC-44849 sequence",
+      "query_lemma": "sequence",
+      "custom": true,
+      "dataset_columns": [
+        "stop_sequence"
+      ]
+    },
+    {
+      "term": "has_monday",
+      "kind": "D",
+      "phase1_name": "monday",
+      "gloss": "the second day of the week; the first working day",
+      "concept_id": "UKC-73032",
+      "ukc_ref": "monday",
+      "query_lemma": "monday",
+      "custom": false,
+      "dataset_columns": [
+        "calendar.monday"
+      ]
+    },
+    {
+      "term": "has_tuesday",
+      "kind": "D",
+      "phase1_name": "(monday … sunday)",
+      "gloss": "the third day of the week; the second working day",
+      "concept_id": "UKC-73033",
+      "ukc_ref": "tuesday",
+      "query_lemma": "tuesday",
+      "custom": false,
+      "dataset_columns": [
+        "calendar.tuesday"
+      ]
+    },
+    {
+      "term": "has_wednesday",
+      "kind": "D",
+      "phase1_name": "(monday … sunday)",
+      "gloss": "the fourth day of the week; the third working day",
+      "concept_id": "UKC-73034",
+      "ukc_ref": "wednesday",
+      "query_lemma": "wednesday",
+      "custom": false,
+      "dataset_columns": [
+        "calendar.wednesday"
+      ]
+    },
+    {
+      "term": "has_thursday",
+      "kind": "D",
+      "phase1_name": "(monday … sunday)",
+      "gloss": "the fifth day of the week; the fourth working day",
+      "concept_id": "UKC-73035",
+      "ukc_ref": "thursday",
+      "query_lemma": "thursday",
+      "custom": false,
+      "dataset_columns": [
+        "calendar.thursday"
+      ]
+    },
+    {
+      "term": "has_friday",
+      "kind": "D",
+      "phase1_name": "(monday … sunday)",
+      "gloss": "the sixth day of the week; the fifth working day",
+      "concept_id": "UKC-73036",
+      "ukc_ref": "friday",
+      "query_lemma": "friday",
+      "custom": false,
+      "dataset_columns": [
+        "calendar.friday"
+      ]
+    },
+    {
+      "term": "has_saturday",
+      "kind": "D",
+      "phase1_name": "saturday",
+      "gloss": "the seventh and last day of the week; observed as the Sabbath by Jews and some Christians",
+      "concept_id": "UKC-73037",
+      "ukc_ref": "saturday",
+      "query_lemma": "saturday",
+      "custom": false,
+      "dataset_columns": [
+        "calendar.saturday"
+      ]
+    },
+    {
+      "term": "has_sunday",
+      "kind": "D",
+      "phase1_name": "sunday",
+      "gloss": "first day of the week; observed as a day of rest and worship by most Christians",
+      "concept_id": "UKC-73031",
+      "ukc_ref": "sunday",
+      "query_lemma": "sunday",
+      "custom": false,
+      "dataset_columns": [
+        "calendar.sunday"
+      ]
+    },
+    {
+      "term": "has_start_date",
+      "kind": "D",
+      "phase1_name": "startDate",
+      "gloss": "the first day on which a service calendar is valid",
+      "concept_id": "TTKG26-16",
+      "ukc_ref": "parent UKC-73014 date",
+      "query_lemma": "date",
+      "custom": true,
+      "dataset_columns": [
+        "calendar.start_date"
+      ]
+    },
+    {
+      "term": "has_end_date",
+      "kind": "D",
+      "phase1_name": "endDate",
+      "gloss": "the last day on which a service calendar is valid",
+      "concept_id": "TTKG26-17",
+      "ukc_ref": "parent UKC-73014 date",
+      "query_lemma": "date",
+      "custom": true,
+      "dataset_columns": [
+        "calendar.end_date"
+      ]
+    }
+  ]
+}
